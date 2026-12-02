@@ -13,6 +13,10 @@ export default function AdminPage() {
     const [analyticsData, setAnalyticsData] = useState<any>(null);
     const [loadingAnalytics, setLoadingAnalytics] = useState(false);
     const [expandedVisitor, setExpandedVisitor] = useState<string | null>(null);
+    const [expandedDays, setExpandedDays] = useState<Record<string, boolean>>({});
+    const [analyticsRange, setAnalyticsRange] = useState<"today" | "week" | "month" | "year" | "all" | "custom">("month");
+    const [customFrom, setCustomFrom] = useState("");
+    const [customTo, setCustomTo] = useState("");
     const [resettingAnalytics, setResettingAnalytics] = useState(false);
     const [customClientTag, setCustomClientTag] = useState("");
     const [copiedCustomLink, setCopiedCustomLink] = useState(false);
@@ -92,10 +96,22 @@ export default function AdminPage() {
         }
     }, [session]);
 
-    const fetchAnalytics = async () => {
+    const fetchAnalytics = async (
+        rangeOverride?: "today" | "week" | "month" | "year" | "all" | "custom",
+        fromOverride?: string,
+        toOverride?: string
+    ) => {
+        const activeRange = rangeOverride || analyticsRange;
+        const activeFrom = fromOverride !== undefined ? fromOverride : customFrom;
+        const activeTo = toOverride !== undefined ? toOverride : customTo;
         setLoadingAnalytics(true);
         try {
-            const res = await fetch("/api/admin/analytics");
+            const params = new URLSearchParams({ range: activeRange });
+            if (activeRange === "custom") {
+                if (activeFrom) params.set("from", activeFrom);
+                if (activeTo) params.set("to", activeTo);
+            }
+            const res = await fetch(`/api/admin/analytics?${params.toString()}`);
             if (res.ok) {
                 const data = await res.json();
                 setAnalyticsData(data);
@@ -606,7 +622,7 @@ export default function AdminPage() {
                             </button>
                         </div>
                             <Button 
-                                onClick={fetchAnalytics}
+                                onClick={() => fetchAnalytics()}
                                 disabled={loadingAnalytics}
                                 size="sm"
                                 className="self-start sm:self-auto shrink-0 flex items-center gap-2"
@@ -658,6 +674,70 @@ export default function AdminPage() {
                             </div>
                         </div>
 
+                        {/* Filtro de Período (Hoy / Semana / Mes / Año / Desde-Hasta) */}
+                        <div className="glass-card p-4 border border-white/10 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="text-xs font-bold text-text-muted uppercase tracking-wider mr-1">📅 Período:</span>
+                                {([
+                                    { id: "today", label: "Hoy" },
+                                    { id: "week", label: "Esta semana" },
+                                    { id: "month", label: "Este mes" },
+                                    { id: "year", label: `Año ${new Date().getFullYear()}` },
+                                    { id: "all", label: "Todo" },
+                                    { id: "custom", label: "Desde – Hasta" }
+                                ] as const).map((opt) => (
+                                    <button
+                                        key={opt.id}
+                                        type="button"
+                                        onClick={() => {
+                                            setAnalyticsRange(opt.id);
+                                            if (opt.id !== "custom") {
+                                                fetchAnalytics(opt.id);
+                                            }
+                                        }}
+                                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
+                                            analyticsRange === opt.id
+                                                ? "bg-brand text-white border-brand shadow-sm"
+                                                : "bg-surface text-text-muted border-white/10 hover:text-white hover:border-white/20"
+                                        }`}
+                                    >
+                                        {opt.label}
+                                    </button>
+                                ))}
+                            </div>
+
+                            {analyticsRange === "custom" && (
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <input
+                                        type="date"
+                                        value={customFrom}
+                                        onChange={(e) => setCustomFrom(e.target.value)}
+                                        className="px-3 py-1.5 rounded-lg bg-black/60 border border-white/15 text-xs text-white focus:outline-none focus:border-brand"
+                                    />
+                                    <span className="text-xs text-text-muted">hasta</span>
+                                    <input
+                                        type="date"
+                                        value={customTo}
+                                        onChange={(e) => setCustomTo(e.target.value)}
+                                        className="px-3 py-1.5 rounded-lg bg-black/60 border border-white/15 text-xs text-white focus:outline-none focus:border-brand"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => fetchAnalytics("custom", customFrom, customTo)}
+                                        className="px-3.5 py-1.5 rounded-lg bg-brand hover:bg-brand-light text-white text-xs font-bold transition-all"
+                                    >
+                                        Aplicar
+                                    </button>
+                                </div>
+                            )}
+
+                            {analyticsData?.rangeLabel && (
+                                <span className="text-[11px] text-brand-light font-mono">
+                                    Mostrando: {analyticsData.rangeLabel} ({analyticsData?.summary?.periodHits ?? 0} vistas)
+                                </span>
+                            )}
+                        </div>
+
                         {/* Generador de Enlaces Personalizados para Redes / Clientes */}
                         <div className="glass-card p-6 border border-brand/20 bg-brand/5 rounded-2xl space-y-4">
                             <div className="flex items-center gap-2">
@@ -700,7 +780,7 @@ export default function AdminPage() {
                             <div className="glass-card p-6 border border-white/10 rounded-2xl space-y-6">
                                 <div>
                                     <h3 className="text-base font-bold text-white flex items-center gap-2 mb-1">
-                                        <span>🗺️</span> Principales Países (Últimos 30 Días)
+                                        <span>🗺️</span> Principales Países ({analyticsData?.rangeLabel || 'Últimos 30 Días'})
                                     </h3>
                                     <p className="text-xs text-text-muted">De dónde vienen las visitas a la página.</p>
                                 </div>
@@ -714,9 +794,9 @@ export default function AdminPage() {
                                 ) : (
                                     <div className="space-y-3">
                                         {analyticsData.topCountries.map((c: any, idx: number) => {
-                                            const totalHitsInPeriod = analyticsData.summary.monthHits || 1;
+                                            const totalHitsInPeriod = analyticsData.summary.periodHits || analyticsData.summary.monthHits || 1;
                                             const percentage = Math.round((c.count / totalHitsInPeriod) * 100);
-                                            const flag = (c.code === "ES" ? "🇪🇸" : c.code === "MX" ? "🇲🇽" : c.code === "CO" ? "🇨🇴" : c.code === "AR" ? "🇦🇷" : c.code === "CL" ? "🇨🇱" : c.code === "PE" ? "🇵🇪" : c.code === "US" ? "🇺🇸" : c.code === "VE" ? "🇻🇪" : c.code === "EC" ? "🇪🇨" : c.code === "CN" ? "🇨🇳" : c.code === "IT" ? "🇮🇹" : "🌐");
+                                            const flag = (c.code === "ES" ? "🇪🇸" : c.code === "MX" ? "🇲🇽" : c.code === "CO" ? "🇨🇴" : c.code === "AR" ? "🇦🇷" : c.code === "CL" ? "🇨🇱" : c.code === "PE" ? "🇵🇪" : c.code === "US" ? "🇺🇸" : c.code === "VE" ? "🇻🇪" : c.code === "EC" ? "🇪🇨" : c.code === "SG" ? "🇸🇬" : c.code === "CN" ? "🇨🇳" : c.code === "CA" ? "🇨🇦" : c.code === "IT" ? "🇮🇹" : "🌐");
                                             return (
                                                 <div key={idx} className="space-y-1">
                                                     <div className="flex justify-between items-center text-xs">
@@ -767,7 +847,7 @@ export default function AdminPage() {
                                         </div>
                                     ) : (
                                         analyticsData.topSources.map((s: any, idx: number) => {
-                                            const totalHitsInPeriod = analyticsData.summary.monthHits || 1;
+                                            const totalHitsInPeriod = analyticsData.summary.periodHits || analyticsData.summary.monthHits || 1;
                                             const pct = Math.round((s.count / totalHitsInPeriod) * 100);
                                             const icon = s.source.includes("Instagram") ? "📱" : s.source.includes("Facebook") ? "📘" : s.source.includes("Google") ? "🔍" : s.source.includes("WhatsApp") ? "💬" : s.source.includes("Cliente") ? "👤" : "🔗";
                                             return (
@@ -873,11 +953,69 @@ export default function AdminPage() {
                                     <div className="font-semibold text-white">No hay visitas de clientes registradas todavía.</div>
                                     <div className="text-xs">En cuanto entre un visitante desde Instagram, Google o enlace directo, aparecerá aquí con todo su recorrido.</div>
                                 </div>
-                            ) : (
-                                <div className="space-y-3">
-                                    {analyticsData.groupedVisitors.map((v: any, vIdx: number) => {
+                            ) : (() => {
+                                // Agrupar visitantes por día (YYYY-MM-DD) para comprimir la lista
+                                const byDayMap = new Map<string, { dayKey: string; dayLabel: string; visitors: any[]; totalHits: number }>();
+                                for (const v of analyticsData.groupedVisitors) {
+                                    const d = new Date(v.lastVisit);
+                                    const dayKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+                                    if (!byDayMap.has(dayKey)) {
+                                        const dayLabel = d.toLocaleDateString("es-ES", {
+                                            weekday: "long",
+                                            day: "2-digit",
+                                            month: "short",
+                                            year: "numeric"
+                                        });
+                                        byDayMap.set(dayKey, { dayKey, dayLabel, visitors: [], totalHits: 0 });
+                                    }
+                                    const group = byDayMap.get(dayKey)!;
+                                    group.visitors.push(v);
+                                    group.totalHits += v.totalHits || 1;
+                                }
+                                const dayGroups = Array.from(byDayMap.values()).sort((a, b) => b.dayKey.localeCompare(a.dayKey));
+                                const allOpen = dayGroups.length > 0 && dayGroups.every((g) => expandedDays[g.dayKey]);
+
+                                return (
+                                    <div className="space-y-3">
+                                        <div className="flex justify-end">
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    const next: Record<string, boolean> = {};
+                                                    for (const g of dayGroups) next[g.dayKey] = !allOpen;
+                                                    setExpandedDays(next);
+                                                }}
+                                                className="text-[11px] font-semibold text-brand-light hover:text-white px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 transition-all"
+                                            >
+                                                {allOpen ? "▲ Comprimir todos los días" : "▼ Expandir todos los días"}
+                                            </button>
+                                        </div>
+
+                                        {dayGroups.map((dayGroup, dIdx) => {
+                                            const isDayOpen = expandedDays[dayGroup.dayKey] ?? (dIdx === 0);
+                                            return (
+                                                <div key={dayGroup.dayKey} className="rounded-xl border border-white/10 bg-black/30 overflow-hidden">
+                                                    <div
+                                                        onClick={() => setExpandedDays((prev) => ({ ...prev, [dayGroup.dayKey]: !isDayOpen }))}
+                                                        className="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.03] transition-colors"
+                                                    >
+                                                        <div className="flex items-center gap-2.5">
+                                                            <span className="text-base">📅</span>
+                                                            <span className="font-bold text-white text-sm capitalize">{dayGroup.dayLabel}</span>
+                                                            <span className="px-2 py-0.5 rounded-full bg-brand/15 border border-brand/30 text-brand-light text-[11px] font-semibold">
+                                                                {dayGroup.visitors.length} {dayGroup.visitors.length === 1 ? "visitante" : "visitantes"} &bull; {dayGroup.totalHits} {dayGroup.totalHits === 1 ? "vista" : "vistas"}
+                                                            </span>
+                                                        </div>
+                                                        <span className="text-xs font-bold text-text-muted">
+                                                            {isDayOpen ? "▲ Comprimir día" : "▼ Ver día"}
+                                                        </span>
+                                                    </div>
+
+                                                    {isDayOpen && (
+                                                        <div className="p-3 space-y-2.5 border-t border-white/10 bg-background/40">
+                                                            {dayGroup.visitors.map((v: any, vIdx: number) => {
                                         const isExpanded = expandedVisitor === v.visitorHash;
-                                        const flag = (v.countryCode === "ES" ? "🇪🇸" : v.countryCode === "MX" ? "🇲🇽" : v.countryCode === "CO" ? "🇨🇴" : v.countryCode === "AR" ? "🇦🇷" : v.countryCode === "CL" ? "🇨🇱" : v.countryCode === "PE" ? "🇵🇪" : v.countryCode === "US" ? "🇺🇸" : v.countryCode === "VE" ? "🇻🇪" : v.countryCode === "EC" ? "🇪🇨" : v.countryCode === "CN" ? "🇨🇳" : v.countryCode === "IT" ? "🇮🇹" : "🌐");
+                                        const flag = (v.countryCode === "ES" ? "🇪🇸" : v.countryCode === "MX" ? "🇲🇽" : v.countryCode === "CO" ? "🇨🇴" : v.countryCode === "AR" ? "🇦🇷" : v.countryCode === "CL" ? "🇨🇱" : v.countryCode === "PE" ? "🇵🇪" : v.countryCode === "US" ? "🇺🇸" : v.countryCode === "VE" ? "🇻🇪" : v.countryCode === "EC" ? "🇪🇨" : v.countryCode === "SG" ? "🇸🇬" : v.countryCode === "CN" ? "🇨🇳" : v.countryCode === "CA" ? "🇨🇦" : v.countryCode === "IT" ? "🇮🇹" : "🌐");
                                         const lastSeenDate = new Date(v.lastVisit).toLocaleString("es-ES", {
                                             day: "2-digit",
                                             month: "2-digit",
@@ -993,8 +1131,14 @@ export default function AdminPage() {
                                             </div>
                                         );
                                     })}
-                                </div>
-                            )}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                );
+                            })()}
                         </div>
 
                     </div>

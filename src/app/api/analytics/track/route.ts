@@ -31,6 +31,10 @@ const COUNTRY_NAMES: Record<string, string> = {
     PT: "Portugal",
     CH: "Suiza",
     AD: "Andorra",
+    SG: "Singapur",
+    CN: "China",
+    CA: "Canadá",
+    BR: "Brasil",
 };
 
 export async function POST(req: Request) {
@@ -38,13 +42,16 @@ export async function POST(req: Request) {
         const body = await req.json().catch(() => ({}));
         const { path = "/", referrer = "", clientTag = null, userEmail = null, visitorId = null } = body;
 
-        // 1. Si es el administrador navegando o es la pantalla de login, no inflar métricas
+        // 1. Si es el administrador navegando, pantalla de login, o URLs basura 404 del dominio antiguo (2022/WordPress), no inflar métricas
         if (
             path === "/login" ||
+            path === "/contact-us" ||
+            /^\/(201\d|202[0-4])\//.test(path) ||
+            /^\/(wp-admin|wp-login|wp-content|xmlrpc|feed)/i.test(path) ||
             userEmail === "viajaconsakura@gmail.com" ||
             userEmail === "viajaconsakura"
         ) {
-            return NextResponse.json({ success: true, ignored: "admin" });
+            return NextResponse.json({ success: true, ignored: "admin_or_legacy_404" });
         }
 
         const userAgent = req.headers.get("user-agent") || "";

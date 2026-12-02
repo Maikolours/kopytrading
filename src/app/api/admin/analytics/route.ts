@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req: Request) {
     const session = await getServerSession(authOptions);
 
     if (!session?.user || (session.user as any).role !== "ADMIN") {
@@ -13,10 +13,55 @@ export async function GET() {
     }
 
     try {
+        const { searchParams } = new URL(req.url);
+        const range = searchParams.get("range") || "month";
+        const fromParam = searchParams.get("from");
+        const toParam = searchParams.get("to");
+
         const now = new Date();
         const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         const startOfWeek = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
         const startOfMonth = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+        const startOfYear = new Date(now.getFullYear(), 0, 1);
+
+        // Construir filtro de fecha según el período elegido
+        let periodWhere: any = { createdAt: { gte: startOfMonth } };
+        let rangeLabel = "Últimos 30 días";
+
+        if (range === "today") {
+            periodWhere = { createdAt: { gte: startOfToday } };
+            rangeLabel = "Hoy";
+        } else if (range === "week") {
+            periodWhere = { createdAt: { gte: startOfWeek } };
+            rangeLabel = "Últimos 7 días";
+        } else if (range === "month") {
+            periodWhere = { createdAt: { gte: startOfMonth } };
+            rangeLabel = "Últimos 30 días";
+        } else if (range === "year") {
+            periodWhere = { createdAt: { gte: startOfYear } };
+            rangeLabel = `Año ${now.getFullYear()}`;
+        } else if (range === "all") {
+            periodWhere = {};
+            rangeLabel = "Todo el histórico";
+        } else if (range === "custom") {
+            const createdAtFilter: any = {};
+            if (fromParam) {
+                const dFrom = new Date(`${fromParam}T00:00:00`);
+                if (!isNaN(dFrom.getTime())) createdAtFilter.gte = dFrom;
+            }
+            if (toParam) {
+                const dTo = new Date(`${toParam}T23:59:59.999`);
+                if (!isNaN(dTo.getTime())) createdAtFilter.lte = dTo;
+            }
+            periodWhere = Object.keys(createdAtFilter).length > 0 ? { createdAt: createdAtFilter } : {};
+            rangeLabel = fromParam && toParam
+                ? `${fromParam} a ${toParam}`
+                : fromParam
+                    ? `Desde ${fromParam}`
+                    : toParam
+                        ? `Hasta ${toParam}`
+                        : "Personalizado";
+        }
 
         // Conteos generales
         const [
@@ -25,13 +70,14 @@ export async function GET() {
             weekHits,
             monthHits,
             recentHits,
-            allHitsLast30Days
+            allHitsInPeriod
         ] = await Promise.all([
             prisma.visitorHit.count(),
             prisma.visitorHit.count({ where: { createdAt: { gte: startOfToday } } }),
             prisma.visitorHit.count({ where: { createdAt: { gte: startOfWeek } } }),
             prisma.visitorHit.count({ where: { createdAt: { gte: startOfMonth } } }),
             prisma.visitorHit.findMany({
+                where: periodWhere,
                 orderBy: { createdAt: "desc" },
                 take: 60,
                 select: {
@@ -51,8 +97,9 @@ export async function GET() {
                 }
             }),
             prisma.visitorHit.findMany({
-                where: { createdAt: { gte: startOfMonth } },
+                where: periodWhere,
                 orderBy: { createdAt: "desc" },
+                take: 5000,
                 select: {
                     id: true,
                     country: true,
@@ -72,10 +119,6 @@ export async function GET() {
         ]);
 
         // Calcular Visitantes Únicos y Métricas
-        const uniqueTodaySet = new Set<string>();
-        const uniqueWeekSet = new Set<string>();
-        const uniqueMonthSet = new Set<string>();
-
         const countryMap = new Map<string, { country: string; code: string; count: number }>();
         const cityMap = new Map<string, { city: string; country: string; count: number }>();
         const sourceMap = new Map<string, number>();
@@ -84,7 +127,7 @@ export async function GET() {
 
         // Agrupación inteligente por persona / sesión continua
         // Ordenamos cronológicamente para asociar cada navegación a su sesión correspondiente
-        const sortedHitsForGrouping = [...allHitsLast30Days].sort(
+        const sortedHitsForGrouping = [...allHitsInPeriod].sort(
             (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
         );
 
@@ -259,6 +302,8 @@ export async function GET() {
 
         return NextResponse.json({
             success: true,
+            range,
+            rangeLabel,
             summary: {
                 totalHits,
                 todayHits,
@@ -266,7 +311,9 @@ export async function GET() {
                 monthHits,
                 uniqueToday,
                 uniqueWeek,
-                uniqueMonth
+                uniqueMonth,
+                periodHits: allHitsInPeriod.length,
+                periodUnique: sessionsList.length
             },
             topCountries,
             topCities,
