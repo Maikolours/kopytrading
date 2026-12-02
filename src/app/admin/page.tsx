@@ -739,41 +739,6 @@ export default function AdminPage() {
                             )}
                         </div>
 
-                        {/* Generador de Enlaces Personalizados para Redes / Clientes */}
-                        <div className="glass-card p-6 border border-brand/20 bg-brand/5 rounded-2xl space-y-4">
-                            <div className="flex items-center gap-2">
-                                <span className="text-xl">🎯</span>
-                                <h3 className="text-base font-bold text-white">Generador de Enlaces para Instagram / Facebook / Clientes Privados</h3>
-                            </div>
-                            <p className="text-xs text-text-muted">
-                                Escribe el nombre de un cliente, post o red social (ej: <code className="text-brand-light">instagram_bio</code>, <code className="text-brand-light">carlos_trading</code>, <code className="text-brand-light">facebook_post</code>). Cuando entren por ese enlace, sabrás al instante quién es y qué está viendo.
-                            </p>
-                            <div className="flex flex-col sm:flex-row items-center gap-3">
-                                <input 
-                                    type="text" 
-                                    placeholder="Nombre del cliente o campaña (ej: carlos_trading)" 
-                                    value={customClientTag}
-                                    onChange={(e) => setCustomClientTag(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ""))}
-                                    className="w-full sm:w-80 px-4 py-2 bg-black/60 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-brand"
-                                />
-                                <div className="flex-1 w-full bg-black/40 border border-white/10 px-4 py-2 rounded-xl text-xs text-brand-light font-mono truncate">
-                                    {`https://www.kopytrading.com/?cliente=${customClientTag || "carlos_trading"}`}
-                                </div>
-                                <Button 
-                                    onClick={() => {
-                                        const url = `https://www.kopytrading.com/?cliente=${customClientTag || "carlos_trading"}`;
-                                        navigator.clipboard.writeText(url);
-                                        setCopiedCustomLink(true);
-                                        setTimeout(() => setCopiedCustomLink(false), 2500);
-                                    }}
-                                    size="sm"
-                                    className="shrink-0 w-full sm:w-auto"
-                                >
-                                    {copiedCustomLink ? "✅ ¡Copiado!" : "📋 Copiar Enlace"}
-                                </Button>
-                            </div>
-                        </div>
-
                         {/* Grids de Países, Ciudades, Fuentes y Dispositivos */}
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                             
@@ -1198,6 +1163,41 @@ export default function AdminPage() {
                                     </div>
                                 );
                             })()}
+                        </div>
+
+                        {/* Generador de Enlaces Personalizados para Redes / Clientes */}
+                        <div className="glass-card p-6 border border-brand/20 bg-brand/5 rounded-2xl space-y-4">
+                            <div className="flex items-center gap-2">
+                                <span className="text-xl">🎯</span>
+                                <h3 className="text-base font-bold text-white">Generador de Enlaces para Instagram / Facebook / Clientes Privados</h3>
+                            </div>
+                            <p className="text-xs text-text-muted">
+                                Escribe el nombre de un cliente, post o red social (ej: <code className="text-brand-light">instagram_bio</code>, <code className="text-brand-light">carlos_trading</code>, <code className="text-brand-light">facebook_post</code>). Cuando entren por ese enlace, sabrás al instante quién es y qué está viendo.
+                            </p>
+                            <div className="flex flex-col sm:flex-row items-center gap-3">
+                                <input 
+                                    type="text" 
+                                    placeholder="Nombre del cliente o campaña (ej: carlos_trading)" 
+                                    value={customClientTag}
+                                    onChange={(e) => setCustomClientTag(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ""))}
+                                    className="w-full sm:w-80 px-4 py-2 bg-black/60 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-brand"
+                                />
+                                <div className="flex-1 w-full bg-black/40 border border-white/10 px-4 py-2 rounded-xl text-xs text-brand-light font-mono truncate">
+                                    {`https://www.kopytrading.com/?cliente=${customClientTag || "carlos_trading"}`}
+                                </div>
+                                <Button 
+                                    onClick={() => {
+                                        const url = `https://www.kopytrading.com/?cliente=${customClientTag || "carlos_trading"}`;
+                                        navigator.clipboard.writeText(url);
+                                        setCopiedCustomLink(true);
+                                        setTimeout(() => setCopiedCustomLink(false), 2500);
+                                    }}
+                                    size="sm"
+                                    className="shrink-0 w-full sm:w-auto"
+                                >
+                                    {copiedCustomLink ? "✅ ¡Copiado!" : "📋 Copiar Enlace"}
+                                </Button>
+                            </div>
                         </div>
 
                     </div>
