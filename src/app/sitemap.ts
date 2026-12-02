@@ -25,18 +25,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ].map((route) => ({
         url: `${baseUrl}${route}`,
         lastModified: new Date(),
-        changeFrequency: (route === "" || route === "/academia" ? "daily" : "weekly") as const,
+        changeFrequency: (route === "" || route === "/academia" ? "daily" : "weekly") as "daily" | "weekly",
         priority: route === "" ? 1 : route === "/academia" ? 0.95 : 0.8,
     }));
 
-    // Rutas dinámicas de lecciones de la Academia
+    // Rutas dinámicas de lecciones públicas de la Academia (excluimos las VIP con candado para evitar thin content en Google/AdSense)
     const academiaLessonRoutes: MetadataRoute.Sitemap = ACADEMIA_MODULES.flatMap((mod) =>
-        mod.lessons.map((lesson) => ({
-            url: `${baseUrl}/academia/leccion/${lesson.id}`,
-            lastModified: new Date(),
-            changeFrequency: "weekly" as const,
-            priority: lesson.isVip ? 0.6 : 0.85,
-        }))
+        mod.lessons
+            .filter((lesson) => !lesson.isVip)
+            .map((lesson) => ({
+                url: `${baseUrl}/academia/leccion/${lesson.id}`,
+                lastModified: new Date(),
+                changeFrequency: "weekly" as const,
+                priority: 0.85,
+            }))
     );
 
     // Rutas dinámicas de artículos del blog
