@@ -13,6 +13,7 @@ export default function AdminPage() {
     const [analyticsData, setAnalyticsData] = useState<any>(null);
     const [loadingAnalytics, setLoadingAnalytics] = useState(false);
     const [expandedVisitor, setExpandedVisitor] = useState<string | null>(null);
+    const [expandedMonths, setExpandedMonths] = useState<Record<string, boolean>>({});
     const [expandedDays, setExpandedDays] = useState<Record<string, boolean>>({});
     const [analyticsRange, setAnalyticsRange] = useState<"today" | "week" | "month" | "year" | "all" | "custom">("month");
     const [customFrom, setCustomFrom] = useState("");
@@ -954,66 +955,119 @@ export default function AdminPage() {
                                     <div className="text-xs">En cuanto entre un visitante desde Instagram, Google o enlace directo, aparecerá aquí con todo su recorrido.</div>
                                 </div>
                             ) : (() => {
-                                // Agrupar visitantes por día (YYYY-MM-DD) para comprimir la lista
-                                const byDayMap = new Map<string, { dayKey: string; dayLabel: string; visitors: any[]; totalHits: number }>();
+                                // Agrupar jerárquicamente: MES (YYYY-MM) -> DÍA (YYYY-MM-DD) -> Visitantes
+                                // Todo comprimido por defecto para que aunque pasen 500 días solo veas carpetas limpias por mes
+                                const byMonthMap = new Map<string, {
+                                    monthKey: string;
+                                    monthLabel: string;
+                                    totalVisitors: number;
+                                    totalHits: number;
+                                    days: Map<string, { dayKey: string; dayLabel: string; visitors: any[]; totalHits: number }>;
+                                }>();
+
                                 for (const v of analyticsData.groupedVisitors) {
                                     const d = new Date(v.lastVisit);
-                                    const dayKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-                                    if (!byDayMap.has(dayKey)) {
+                                    const monthKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+                                    const dayKey = `${monthKey}-${String(d.getDate()).padStart(2, "0")}`;
+
+                                    if (!byMonthMap.has(monthKey)) {
+                                        const monthLabel = d.toLocaleDateString("es-ES", { month: "long", year: "numeric" });
+                                        byMonthMap.set(monthKey, {
+                                            monthKey,
+                                            monthLabel,
+                                            totalVisitors: 0,
+                                            totalHits: 0,
+                                            days: new Map()
+                                        });
+                                    }
+                                    const mGroup = byMonthMap.get(monthKey)!;
+                                    mGroup.totalVisitors += 1;
+                                    mGroup.totalHits += v.totalHits || 1;
+
+                                    if (!mGroup.days.has(dayKey)) {
                                         const dayLabel = d.toLocaleDateString("es-ES", {
-                                            weekday: "long",
                                             day: "2-digit",
                                             month: "short",
-                                            year: "numeric"
+                                            year: "numeric",
+                                            weekday: "short"
                                         });
-                                        byDayMap.set(dayKey, { dayKey, dayLabel, visitors: [], totalHits: 0 });
+                                        mGroup.days.set(dayKey, { dayKey, dayLabel, visitors: [], totalHits: 0 });
                                     }
-                                    const group = byDayMap.get(dayKey)!;
-                                    group.visitors.push(v);
-                                    group.totalHits += v.totalHits || 1;
+                                    const dGroup = mGroup.days.get(dayKey)!;
+                                    dGroup.visitors.push(v);
+                                    dGroup.totalHits += v.totalHits || 1;
                                 }
-                                const dayGroups = Array.from(byDayMap.values()).sort((a, b) => b.dayKey.localeCompare(a.dayKey));
-                                const allOpen = dayGroups.length > 0 && dayGroups.every((g) => expandedDays[g.dayKey]);
+
+                                const monthGroups = Array.from(byMonthMap.values()).sort((a, b) => b.monthKey.localeCompare(a.monthKey));
+                                const allMonthsOpen = monthGroups.length > 0 && monthGroups.every((m) => expandedMonths[m.monthKey]);
 
                                 return (
-                                    <div className="space-y-3">
-                                        <div className="flex justify-end">
+                                    <div className="space-y-2.5">
+                                        <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
+                                            <span className="text-[11px] text-text-muted">
+                                                Comprimido por mes ({monthGroups.length} {monthGroups.length === 1 ? "mes" : "meses"} en el período seleccionado). Pulsa un mes para ver sus días.
+                                            </span>
                                             <button
                                                 type="button"
                                                 onClick={() => {
-                                                    const next: Record<string, boolean> = {};
-                                                    for (const g of dayGroups) next[g.dayKey] = !allOpen;
-                                                    setExpandedDays(next);
+                                                    const nextM: Record<string, boolean> = {};
+                                                    for (const m of monthGroups) nextM[m.monthKey] = !allMonthsOpen;
+                                                    setExpandedMonths(nextM);
+                                                    if (allMonthsOpen) setExpandedDays({});
                                                 }}
                                                 className="text-[11px] font-semibold text-brand-light hover:text-white px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 transition-all"
                                             >
-                                                {allOpen ? "▲ Comprimir todos los días" : "▼ Expandir todos los días"}
+                                                {allMonthsOpen ? "▲ Comprimir todo" : "▼ Abrir todos los meses"}
                                             </button>
                                         </div>
 
-                                        {dayGroups.map((dayGroup, dIdx) => {
-                                            const isDayOpen = expandedDays[dayGroup.dayKey] ?? (dIdx === 0);
+                                        {monthGroups.map((mGroup) => {
+                                            const isMonthOpen = !!expandedMonths[mGroup.monthKey];
+                                            const dayGroups = Array.from(mGroup.days.values()).sort((a, b) => b.dayKey.localeCompare(a.dayKey));
+
                                             return (
-                                                <div key={dayGroup.dayKey} className="rounded-xl border border-white/10 bg-black/30 overflow-hidden">
+                                                <div key={mGroup.monthKey} className="rounded-xl border border-white/10 bg-black/40 overflow-hidden">
                                                     <div
-                                                        onClick={() => setExpandedDays((prev) => ({ ...prev, [dayGroup.dayKey]: !isDayOpen }))}
-                                                        className="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.03] transition-colors"
+                                                        onClick={() => setExpandedMonths((prev) => ({ ...prev, [mGroup.monthKey]: !isMonthOpen }))}
+                                                        className="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.04] transition-colors"
                                                     >
-                                                        <div className="flex items-center gap-2.5">
-                                                            <span className="text-base">📅</span>
-                                                            <span className="font-bold text-white text-sm capitalize">{dayGroup.dayLabel}</span>
-                                                            <span className="px-2 py-0.5 rounded-full bg-brand/15 border border-brand/30 text-brand-light text-[11px] font-semibold">
-                                                                {dayGroup.visitors.length} {dayGroup.visitors.length === 1 ? "visitante" : "visitantes"} &bull; {dayGroup.totalHits} {dayGroup.totalHits === 1 ? "vista" : "vistas"}
+                                                        <div className="flex items-center gap-2.5 flex-wrap">
+                                                            <span className="text-base">{isMonthOpen ? "📂" : "📁"}</span>
+                                                            <span className="font-bold text-white text-sm capitalize">{mGroup.monthLabel}</span>
+                                                            <span className="px-2.5 py-0.5 rounded-full bg-brand/15 border border-brand/30 text-brand-light text-[11px] font-semibold">
+                                                                {dayGroups.length} {dayGroups.length === 1 ? "día" : "días"} &bull; {mGroup.totalVisitors} {mGroup.totalVisitors === 1 ? "visitante" : "visitantes"} &bull; {mGroup.totalHits} {mGroup.totalHits === 1 ? "vista" : "vistas"}
                                                             </span>
                                                         </div>
-                                                        <span className="text-xs font-bold text-text-muted">
-                                                            {isDayOpen ? "▲ Comprimir día" : "▼ Ver día"}
+                                                        <span className="text-xs font-bold text-brand-light shrink-0">
+                                                            {isMonthOpen ? "▲ Comprimir" : "▼ Abrir mes"}
                                                         </span>
                                                     </div>
 
-                                                    {isDayOpen && (
-                                                        <div className="p-3 space-y-2.5 border-t border-white/10 bg-background/40">
-                                                            {dayGroup.visitors.map((v: any, vIdx: number) => {
+                                                    {isMonthOpen && (
+                                                        <div className="p-3 space-y-2 border-t border-white/10 bg-black/20">
+                                                            {dayGroups.map((dayGroup) => {
+                                                                const isDayOpen = !!expandedDays[dayGroup.dayKey];
+                                                                return (
+                                                                    <div key={dayGroup.dayKey} className="rounded-lg border border-white/10 bg-surface/60 overflow-hidden">
+                                                                        <div
+                                                                            onClick={() => setExpandedDays((prev) => ({ ...prev, [dayGroup.dayKey]: !isDayOpen }))}
+                                                                            className="px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.03] transition-colors"
+                                                                        >
+                                                                            <div className="flex items-center gap-2">
+                                                                                <span className="text-sm">📅</span>
+                                                                                <span className="font-semibold text-white text-xs capitalize">{dayGroup.dayLabel}</span>
+                                                                                <span className="px-2 py-0.5 rounded-full bg-white/10 text-white/80 text-[10px] font-semibold">
+                                                                                    {dayGroup.visitors.length} {dayGroup.visitors.length === 1 ? "visitante" : "visitantes"} &bull; {dayGroup.totalHits} {dayGroup.totalHits === 1 ? "vista" : "vistas"}
+                                                                                </span>
+                                                                            </div>
+                                                                            <span className="text-[11px] font-semibold text-text-muted">
+                                                                                {isDayOpen ? "▲ Ocultar" : "▼ Ver día"}
+                                                                            </span>
+                                                                        </div>
+
+                                                                        {isDayOpen && (
+                                                                            <div className="p-2.5 space-y-2 border-t border-white/10 bg-background/50">
+                                                                                {dayGroup.visitors.map((v: any, vIdx: number) => {
                                         const isExpanded = expandedVisitor === v.visitorHash;
                                         const flag = (v.countryCode === "ES" ? "🇪🇸" : v.countryCode === "MX" ? "🇲🇽" : v.countryCode === "CO" ? "🇨🇴" : v.countryCode === "AR" ? "🇦🇷" : v.countryCode === "CL" ? "🇨🇱" : v.countryCode === "PE" ? "🇵🇪" : v.countryCode === "US" ? "🇺🇸" : v.countryCode === "VE" ? "🇻🇪" : v.countryCode === "EC" ? "🇪🇨" : v.countryCode === "SG" ? "🇸🇬" : v.countryCode === "CN" ? "🇨🇳" : v.countryCode === "CA" ? "🇨🇦" : v.countryCode === "IT" ? "🇮🇹" : "🌐");
                                         const lastSeenDate = new Date(v.lastVisit).toLocaleString("es-ES", {
@@ -1131,6 +1185,11 @@ export default function AdminPage() {
                                             </div>
                                         );
                                     })}
+                                                                            </div>
+                                                                        )}
+                                                                    </div>
+                                                                );
+                                                            })}
                                                         </div>
                                                     )}
                                                 </div>
