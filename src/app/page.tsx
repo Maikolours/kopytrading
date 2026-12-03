@@ -181,40 +181,112 @@ export default function Home() {
           </div>
         </section>
 
-        {/* === BANNER PRUEBA DEMO 1€ O GRATIS CON CUPÓN === */}
-        <section className="px-4 sm:px-6 lg:px-8 mb-12">
-          <div className="max-w-5xl mx-auto">
-            <div className="relative overflow-hidden rounded-3xl border border-brand/40 bg-gradient-to-r from-brand/20 via-purple-950/40 to-amber-950/30 p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-2xl">
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-brand/5 to-transparent animate-gradient-sweep pointer-events-none" />
-              
-              <div className="flex items-center gap-6 z-10">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-400 via-brand to-purple-600 flex items-center justify-center shadow-lg shadow-brand/40 flex-shrink-0 text-3xl sm:text-4xl animate-pulse">
-                  🎁
-                </div>
-                <div className="text-left space-y-1">
-                  <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[9px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-widest">
-                    ⚙️ EN REVISIÓN · TRABAJANDO EN ACTUALIZACIÓN
+        {/* === SHOWCASE OFICIAL: MAIKO PRO GOLD YANE + MAIKO PRO ASIAN v1 CON BACKTESTS === */}
+        <section className="px-4 sm:px-6 lg:px-8 mb-16">
+          <div className="max-w-7xl mx-auto space-y-8">
+            <div className="text-center space-y-2">
+              <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-[10px] font-black px-3.5 py-1 rounded-full uppercase tracking-widest">
+                ✓ SISTEMAS OFICIALES AUDITADOS EN XAUUSD M1
+              </div>
+              <h2 className="text-2xl sm:text-4xl font-black text-white uppercase italic tracking-tight">
+                Nuestros 2 Motores Estrella: <span className="text-amber-400">YANE</span> &amp; <span className="text-cyan-400">ASIAN v1</span>
+              </h2>
+              <p className="text-xs sm:text-sm text-text-muted max-w-2xl mx-auto">
+                Dos estrategias complementarias sobre Oro (XAUUSD M1), auditadas con simulaciones Monte Carlo (0.00% riesgo de ruina) y listas para probar gratis 7 días en Demo.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* CARD 1: MAIKO PRO GOLD YANE v11.35 */}
+              <div className="rounded-[2rem] border-2 border-emerald-400/40 bg-gradient-to-b from-emerald-950/40 via-[#0d111a] to-[#080a10] p-6 sm:p-8 flex flex-col gap-5 shadow-2xl">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[9px] font-black uppercase tracking-widest mb-2">
+                      DESCARGA ABIERTA · DEMO 7 DÍAS + REAL
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-black text-white uppercase italic">MAIKO PRO GOLD YANE v11.35</h3>
+                    <p className="text-xs text-text-muted mt-1">Escudo inteligente de Techos/Suelos M15/H1/H4 + Filtro RSI H1 + Refuerzos suaves 1.5x.</p>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-white uppercase italic tracking-tight">
-                    Algoritmos MAIKO en Revisión y Actualización
-                  </h2>
-                  <p className="text-xs sm:text-sm text-text-muted font-light leading-relaxed max-w-xl">
-                    Estamos trabajando en una actualización técnica integral de nuestra suite de bots cuantitativos (tanto la versión Demo como las versiones Comerciales) para incorporar nuevas mejoras de precisión y estabilidad en MetaTrader 5. Las nuevas altas y precios se encuentran pausados temporalmente mientras finalizamos el despliegue.
-                  </p>
+                  <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-black uppercase shrink-0">XAUUSD M1</span>
+                </div>
+
+                <div className="rounded-xl overflow-hidden border border-white/10 bg-black/50 p-1">
+                  <img src="/images/backtests/backtest_2026_curva.png" alt="Backtest MAIKO PRO GOLD YANE 2026" className="w-full h-48 sm:h-56 object-contain rounded-lg" />
+                </div>
+
+                <div className="grid grid-cols-3 gap-3 text-center">
+                  <div className="bg-white/[0.03] rounded-xl p-3 border border-white/5">
+                    <div className="text-[9px] text-text-muted uppercase font-bold">Profit Factor</div>
+                    <div className="text-lg font-black text-amber-400">3.12</div>
+                  </div>
+                  <div className="bg-white/[0.03] rounded-xl p-3 border border-white/5">
+                    <div className="text-[9px] text-text-muted uppercase font-bold">Acierto</div>
+                    <div className="text-lg font-black text-emerald-400">93.18%</div>
+                  </div>
+                  <div className="bg-white/[0.03] rounded-xl p-3 border border-white/5">
+                    <div className="text-[9px] text-text-muted uppercase font-bold">Monte Carlo</div>
+                    <div className="text-lg font-black text-cyan-400">0.00% Ruina</div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 mt-auto">
+                  <Link href="/bots/cmn9hf8yc0000vhbcq9hbxk0j">
+                    <Button className="w-full bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black text-[10px] uppercase tracking-wider py-3 rounded-xl border-none">
+                      ⬇️ Probar YANE Demo
+                    </Button>
+                  </Link>
+                  <Link href="/bots/cmn9hf9440001vhbclffx9no6">
+                    <Button variant="outline" className="w-full border-amber-400/40 text-amber-300 hover:bg-amber-500/10 font-black text-[10px] uppercase tracking-wider py-3 rounded-xl">
+                      🏆 Licencia Real
+                    </Button>
+                  </Link>
                 </div>
               </div>
 
-              <div className="flex-shrink-0 z-10 w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col gap-2.5">
-                <Link href="/bots" className="w-full">
-                  <Button variant="accent" className="w-full bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-black font-black text-xs py-3.5 px-6 rounded-xl uppercase tracking-wider shadow-lg shadow-amber-500/20 border-none">
-                    Ver Estado en el Catálogo →
-                  </Button>
-                </Link>
-                <Link href="/academia" className="w-full">
-                  <Button variant="outline" className="w-full border-white/20 hover:border-white/40 text-white font-bold text-xs py-3.5 px-6 rounded-xl uppercase tracking-wider bg-white/5 backdrop-blur">
-                    🎓 Ir a la Academia
-                  </Button>
-                </Link>
+              {/* CARD 2: MAIKO PRO ASIAN v1 */}
+              <div className="rounded-[2rem] border-2 border-cyan-400/45 bg-gradient-to-b from-cyan-950/45 via-[#0d111a] to-[#080a10] p-6 sm:p-8 flex flex-col gap-5 shadow-2xl">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <span className="inline-block px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-[9px] font-black uppercase tracking-widest mb-2">
+                      NUEVO · 2 AÑOS AUDITADOS (2025–2026)
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-black text-white uppercase italic">MAIKO PRO ASIAN v1</h3>
+                    <p className="text-xs text-text-muted mt-1">Motor de madrugada (02h–10h) con reversión de picos M1, SL % + techo fijo y HUD con Historial integrado.</p>
+                  </div>
+                  <span className="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-[10px] font-black uppercase shrink-0">XAUUSD M1</span>
+                </div>
+
+                <div className="rounded-xl overflow-hidden border border-white/10 bg-black/50 p-1">
+                  <img src="/images/backtests/backtest_asian_2y_curva.png" alt="Backtest 2 Años MAIKO PRO ASIAN v1 2025-2026" className="w-full h-48 sm:h-56 object-contain rounded-lg" />
+                </div>
+
+                <div className="grid grid-cols-3 gap-3 text-center">
+                  <div className="bg-white/[0.03] rounded-xl p-3 border border-white/5">
+                    <div className="text-[9px] text-text-muted uppercase font-bold">2 Años (99%)</div>
+                    <div className="text-lg font-black text-emerald-400">+$25.485</div>
+                  </div>
+                  <div className="bg-white/[0.03] rounded-xl p-3 border border-white/5">
+                    <div className="text-[9px] text-text-muted uppercase font-bold">Recuperación</div>
+                    <div className="text-lg font-black text-amber-400">29.66x</div>
+                  </div>
+                  <div className="bg-white/[0.03] rounded-xl p-3 border border-white/5">
+                    <div className="text-[9px] text-text-muted uppercase font-bold">Monte Carlo</div>
+                    <div className="text-lg font-black text-cyan-400">0.00% Ruina</div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 mt-auto">
+                  <Link href="/bots">
+                    <Button className="w-full bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black text-[10px] uppercase tracking-wider py-3 rounded-xl border-none">
+                      ⬇️ Probar ASIAN Demo
+                    </Button>
+                  </Link>
+                  <Link href="/bots">
+                    <Button variant="outline" className="w-full border-amber-400/40 text-amber-300 hover:bg-amber-500/10 font-black text-[10px] uppercase tracking-wider py-3 rounded-xl">
+                      🏆 Ver Backtest &amp; Real
+                    </Button>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

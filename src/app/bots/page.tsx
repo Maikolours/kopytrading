@@ -119,7 +119,7 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
             <div id="bot-catalog" className="max-w-7xl mx-auto mb-8 pb-2 text-center relative">
                 <div className="mb-6">
                     {/* Título con font adaptado para móvil */}
-                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight mb-3 uppercase italic leading-tight py-1 px-2 break-words">
+                    <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight mb-2 uppercase italic leading-tight py-1 px-2 break-words">
                         Maiko{" "}
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-light to-brand tracking-normal pb-1">Algorithms</span>
                     </h1>
@@ -140,10 +140,10 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
                             <span>DEMO DISPONIBLE · SISTEMA CALIBRADO</span>
                         </div>
                         <h2 className="text-xl sm:text-2xl font-black text-white uppercase italic tracking-tight mb-2">
-                            MAIKO PRO GOLD DEMO v11.35 Vuelve a Estar 100% Operativo
+                            MAIKO PRO GOLD YANE v11.35 &amp; ASIAN v1 — Demos 7 Días en M1
                         </h2>
                         <p className="text-xs sm:text-sm text-text-muted font-light leading-relaxed max-w-3xl">
-                            Hemos completado la optimización del algoritmo en Oro (XAUUSD M5) con los parámetros institucionales ganadores (+8.020$ auditados y 11.6% Max DD). La <strong className="text-amber-400 font-bold">versión Demo está abierta y lista para descargar gratuitamente</strong>. Las licencias comerciales se encuentran en fase de homologación final.
+                            Ya puedes descargar gratis durante <strong className="text-emerald-400 font-bold">7 días en cuenta Demo</strong> nuestros dos motores oficiales en <strong className="text-amber-400 font-bold">XAUUSD M1</strong>: <strong className="text-white">MAIKO PRO GOLD YANE v11.35</strong> (escudo de techos y suelos) y <strong className="text-cyan-300">MAIKO PRO ASIAN v1</strong> (2 años auditados 2025–2026 con 0.00% riesgo de ruina en Monte Carlo).
                         </p>
                     </div>
                     <div className="shrink-0 flex flex-col sm:flex-row md:flex-col gap-2.5 w-full md:w-auto">
@@ -186,16 +186,36 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
                 </div>
             ) : (
                 <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-                    {bots.map((bot: any) => {
+                    {[...bots].sort((a: any, b: any) => {
+                        const rank = (x: any) => {
+                            const n = (x.name || "").toUpperCase();
+                            if (n.includes("YANE") && n.includes("DEMO")) return 1;
+                            if (n.includes("ASIAN") && n.includes("DEMO")) return 2;
+                            if (n.includes("YANE") && n.includes("REAL")) return 3;
+                            if (n.includes("ASIAN") && n.includes("REAL")) return 4;
+                            return 10;
+                        };
+                        return rank(a) - rank(b);
+                    }).map((bot: any) => {
                         const colors = getBotAccent(bot);
-                        const isUpcoming = bot.status === 'UPCOMING' || bot.status === 'MAINTENANCE';
-                        const isDemo = bot.name.includes('DEMO');
-                        const isOfficialPromo = bot.id === GOLD_REAL_ID || bot.id === "cmn9hf9800002vhbc5rky6dx8" || bot.name.includes('REAL') || bot.name.includes('CENT');
+                        const upperName = (bot.name || "").toUpperCase();
+                        const isLiveDemo = (upperName.includes("YANE") || upperName.includes("ASIAN")) && upperName.includes("DEMO");
+                        const isOfficialReal = (upperName.includes("YANE") || upperName.includes("ASIAN")) && upperName.includes("REAL");
+                        const isUpcoming = !isLiveDemo && !isOfficialReal;
+                        const isDemo = isLiveDemo;
+                        const isOfficialPromo = isOfficialReal;
+                        const isAsian = upperName.includes("ASIAN");
 
-                        const cardBg = isDemo ? 'bg-purple-900/20' : 'bg-white/[0.03]';
+                        const cardBg = isLiveDemo
+                            ? (isAsian
+                                ? 'bg-gradient-to-b from-cyan-950/65 via-emerald-950/35 to-[#090d14] border-cyan-400/55 shadow-[0_0_38px_rgba(6,182,212,0.22)]'
+                                : 'bg-gradient-to-b from-emerald-950/65 via-purple-950/35 to-[#090d14] border-emerald-400/55 shadow-[0_0_38px_rgba(16,185,129,0.22)]')
+                            : isOfficialReal
+                                ? 'bg-gradient-to-b from-amber-950/45 via-[#130f07] to-[#0a0c12] border-amber-400/45 shadow-[0_0_35px_rgba(245,158,11,0.18)]'
+                                : 'bg-white/[0.02] border-white/10 opacity-75 hover:opacity-100';
 
                         return (
-                             <Card key={bot.id} interactive className={`flex flex-col h-full transition-all duration-700 overflow-hidden group relative rounded-[2rem] border ${cardBg} border-white/10 hover:border-brand-light/50 hover:shadow-[0_20px_50px_rgba(168,85,247,0.15)] shadow-[0_20px_60px_rgba(0,0,0,0.6)] ${isUpcoming ? 'opacity-70 hover:opacity-100' : 'opacity-100 shadow-[0_0_40px_rgba(168,85,247,0.2)] border-brand/40'}`}>
+                             <Card key={bot.id} interactive className={`flex flex-col h-full transition-all duration-700 overflow-hidden group relative rounded-[2rem] border ${cardBg} hover:border-brand-light/60`}>
 
                                  {/* Status overlay */}
                                  {isUpcoming && (
@@ -292,30 +312,56 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
                                     </div>
                                 </CardContent>
 
-                                <CardFooter className="flex-col items-center mt-auto border-t border-white/5 pt-5 px-5 pb-5 bg-black/10 gap-3">
-                                    {isDemo ? (
+                                <CardFooter className="flex-col items-center mt-auto border-t border-white/5 pt-5 px-5 pb-5 bg-black/20 gap-3">
+                                    {isLiveDemo ? (
                                         <>
                                             <div className="text-center py-1">
-                                                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[9px] font-black uppercase tracking-widest mb-1.5 shadow-sm">
+                                                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[9px] font-black uppercase tracking-widest mb-1.5 shadow-sm">
                                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                                                    <span>100% OPERATIVO · DESCARGA ABIERTA</span>
+                                                    <span>DESCARGA ABIERTA · 7 DÍAS DEMO</span>
                                                 </div>
                                                 <div className="text-[11px] font-black text-white uppercase tracking-wider italic">
-                                                    Licencia Demo Gratuita (7 Días)
+                                                    {isAsian ? "Sesión Asia 02–10h (M1)" : "Escudo Techos/Suelos (M1)"}
                                                 </div>
-                                                <p className="text-[9px] text-amber-400/90 mt-0.5 font-medium">
-                                                    Preset ganador +8.020$ incluido
+                                                <p className="text-[9px] text-amber-300 mt-0.5 font-medium">
+                                                    {isAsian ? "2 años auditados (+$25.485 · 0% ruina)" : "Preset YANE ganador incluido"}
                                                 </p>
                                             </div>
                                             <div className="flex flex-col gap-2 w-full">
                                                 <Link href={`/bots/${bot.id}`} className="w-full">
-                                                    <Button size="sm" className="w-full font-black uppercase tracking-[0.1em] text-[10px] h-10 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 text-slate-950 hover:brightness-110 shadow-lg shadow-amber-500/30 border-none">
+                                                    <Button size="sm" className="w-full font-black uppercase tracking-[0.1em] text-[10px] h-10 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 text-slate-950 hover:brightness-110 shadow-lg shadow-emerald-500/25 border-none">
                                                         ⬇️ Descargar Demo Gratis
                                                     </Button>
                                                 </Link>
                                                 <Link href={`/bots/${bot.id}#especificaciones`} className="w-full">
                                                     <Button size="sm" variant="outline" className="w-full font-black uppercase tracking-[0.1em] text-[9px] h-8 rounded-xl border-white/20 text-white hover:text-amber-300 hover:border-amber-400/40 bg-white/[0.03]">
-                                                        Ver Especificaciones & Backtest 🔍
+                                                        Ver Backtest &amp; Monte Carlo 🔍
+                                                    </Button>
+                                                </Link>
+                                            </div>
+                                        </>
+                                    ) : isOfficialReal ? (
+                                        <>
+                                            <div className="text-center py-1">
+                                                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[9px] font-black uppercase tracking-widest mb-1.5">
+                                                    <span>🏆 LANZAMIENTO OFICIAL</span>
+                                                </div>
+                                                <div className="text-[11px] font-black text-white uppercase tracking-wider italic">
+                                                    Licencia Real &amp; Demo (${bot.price})
+                                                </div>
+                                                <p className="text-[9px] text-amber-300/90 mt-0.5">
+                                                    {isAsian ? "2 años auditados • Monte Carlo 0% ruina" : "Arquitectura YANE • Pro Manager HUD"}
+                                                </p>
+                                            </div>
+                                            <div className="flex flex-col gap-2 w-full">
+                                                <Link href={`/bots/${bot.id}`} className="w-full">
+                                                    <Button size="sm" className="w-full font-black uppercase tracking-[0.1em] text-[10px] h-10 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 text-slate-950 hover:brightness-110 shadow-lg shadow-amber-500/25 border-none">
+                                                        ⚡ Ver Licencia Oficial
+                                                    </Button>
+                                                </Link>
+                                                <Link href={`/bots/${bot.id}#especificaciones`} className="w-full">
+                                                    <Button size="sm" variant="outline" className="w-full font-black uppercase tracking-[0.1em] text-[9px] h-8 rounded-xl border-white/20 text-white hover:text-amber-300 hover:border-amber-400/40 bg-white/[0.03]">
+                                                        Ver Backtest &amp; Monte Carlo 🔍
                                                     </Button>
                                                 </Link>
                                             </div>
@@ -323,20 +369,20 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
                                     ) : (
                                         <>
                                             <div className="text-center py-1">
-                                                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[9px] font-black uppercase tracking-widest mb-1.5">
-                                                    <span>⚙️ EN REVISIÓN</span>
+                                                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-text-muted text-[9px] font-black uppercase tracking-widest mb-1.5">
+                                                    <span>🛠️ EN DESARROLLO</span>
                                                 </div>
-                                                <div className="text-[11px] font-black text-white/90 uppercase tracking-wider italic">
-                                                    Actualizando a nueva versión
+                                                <div className="text-[11px] font-black text-white/75 uppercase tracking-wider italic">
+                                                    Laboratorio KopyTrading
                                                 </div>
                                                 <p className="text-[9px] text-text-muted mt-0.5">
-                                                    Actualización en progreso
+                                                    Próximamente disponible
                                                 </p>
                                             </div>
                                             <div className="flex flex-col gap-1.5 w-full">
                                                 <Link href={`/bots/${bot.id}#especificaciones`} className="w-full">
-                                                    <Button size="sm" variant="outline" className="w-full font-black uppercase tracking-[0.1em] text-[9px] h-9 rounded-xl border-white/20 text-white hover:text-amber-300 hover:border-amber-400/40 bg-white/[0.03]">
-                                                        Ver Especificaciones 🔍
+                                                    <Button size="sm" variant="outline" className="w-full font-black uppercase tracking-[0.1em] text-[9px] h-9 rounded-xl border-white/15 text-white/70 hover:text-white bg-white/[0.02]">
+                                                        Ver Ficha 🔍
                                                     </Button>
                                                 </Link>
                                             </div>
