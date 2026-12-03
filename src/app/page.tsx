@@ -74,7 +74,7 @@ export default function Home() {
                     NUEVA GENERACIÓN <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500">YANE v11.35 &amp; ASIAN v1</span>
                   </div>
                   <p className="text-slate-300 leading-relaxed max-w-2xl text-xs sm:text-sm font-light">
-                    Nueva generación en <strong className="text-amber-400 font-semibold">XAUUSD M1</strong>: <strong className="text-white font-semibold">MAIKO PRO GOLD YANE v11.35</strong> (escudo inteligente de techos y suelos + Pro Manager) y <strong className="text-cyan-300 font-semibold">MAIKO PRO ASIAN v1</strong> (2 años auditados 2025–2026 con 0.00% riesgo de ruina en Monte Carlo). Pruébalos 7 días en Demo.
+                    Nueva generación en <strong className="text-amber-400 font-semibold">XAUUSD (M5 &amp; M1)</strong>: <strong className="text-white font-semibold">MAIKO PRO GOLD YANE v11.35 (M5)</strong> (escudo inteligente de techos y suelos + Pro Manager) y <strong className="text-cyan-300 font-semibold">MAIKO PRO ASIAN v1 (M1)</strong> (2 años auditados 2025–2026 con 0.00% riesgo de ruina en Monte Carlo). Pruébalos 7 días en Demo.
                   </p>
                 </div>
                 
@@ -109,7 +109,7 @@ export default function Home() {
               <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-tight uppercase italic break-words">
                 Trading <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-light to-accent">
-                   Algorítmico M1
+                   Algorítmico Pro
                 </span>
               </h1>
 
@@ -134,7 +134,7 @@ export default function Home() {
                   { val: "3", label: "Algoritmos Maiko" },
                   { val: "$1.000", label: "Capital Sugerido Real" },
                   { val: "$50", label: "Mínimo Cuenta Cent" },
-                  { val: "M1", label: "Gráfico Oficial Oro" },
+                  { val: "M1/M5", label: "Gráficos Oficiales Oro" },
                 ].map((s, i) => (
                   <div key={i}>
                     <p className="text-3xl font-black text-white">{s.val}</p>
@@ -154,7 +154,7 @@ export default function Home() {
                     <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-end gap-2 sm:gap-0">
                        <div className="space-y-1">
                           <div className="text-[10px] text-brand-light font-black uppercase tracking-[0.3em]">Auditoría Algorítmica</div>
-                          <div className="text-4xl font-black text-white italic tracking-tighter uppercase">XAUUSD M1</div>
+                          <div className="text-4xl font-black text-white italic tracking-tighter uppercase">XAUUSD M1·M5</div>
                        </div>
                        <div className="sm:text-right">
                           <div className="text-success font-black text-2xl tracking-tighter">100% MT5</div>
@@ -197,7 +197,7 @@ export default function Home() {
                 Nuestros 2 Motores Estrella: <span className="text-amber-400">YANE</span> &amp; <span className="text-cyan-400">ASIAN v1</span>
               </h2>
               <p className="text-xs sm:text-sm text-text-muted max-w-2xl mx-auto">
-                Dos estrategias complementarias sobre Oro (XAUUSD M1), auditadas con simulaciones Monte Carlo (0.00% riesgo de ruina) y listas para probar gratis 7 días en Demo.
+                Dos estrategias complementarias sobre Oro (XAUUSD M5 &amp; M1), auditadas con simulaciones Monte Carlo (0.00% riesgo de ruina) y listas para probar gratis 7 días en Demo.
               </p>
             </div>
 
@@ -212,7 +212,7 @@ export default function Home() {
                     <h3 className="text-xl sm:text-2xl font-black text-white uppercase italic">MAIKO PRO GOLD YANE v11.35</h3>
                     <p className="text-xs text-text-muted mt-1">Escudo inteligente de Techos/Suelos M15/H1/H4 + Filtro RSI H1 + Refuerzos suaves 1.5x.</p>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-black uppercase shrink-0">XAUUSD M1</span>
+                  <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-black uppercase shrink-0">XAUUSD M5</span>
                 </div>
 
                 <div className="rounded-xl overflow-hidden border border-white/10 bg-black/50 p-1">

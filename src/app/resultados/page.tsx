@@ -45,7 +45,7 @@ export default function ResultadosPage() {
                 <div className="text-center max-w-3xl mx-auto mb-10">
                     <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 text-[10px] font-black uppercase tracking-[0.18em] mb-3">
                         <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
-                        <span>AUDITORÍA CUANTITATIVA INSTITUCIONAL · XAUUSD M1</span>
+                        <span>AUDITORÍA CUANTITATIVA INSTITUCIONAL · XAUUSD M1 &amp; M5</span>
                     </div>
 
                     <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white uppercase italic tracking-tight mb-3 leading-tight">
@@ -53,7 +53,7 @@ export default function ResultadosPage() {
                     </h1>
 
                     <p className="text-slate-300 text-xs sm:text-sm font-light max-w-2xl mx-auto leading-relaxed mb-6">
-                        Transparencia matemática absoluta: Análisis cuantitativo de <strong className="text-cyan-300 font-semibold">MAIKO PRO ASIAN v1</strong> y <strong className="text-amber-300 font-semibold">MAIKO PRO GOLD YANE v11.35</strong> sobre ticks reales de alta resolución en XAUUSD (M1), simulación Monte Carlo de 2.000 escenarios, pruebas de estrés y comprobantes de la comunidad.
+                        Transparencia matemática absoluta: Análisis cuantitativo de <strong className="text-cyan-300 font-semibold">MAIKO PRO ASIAN v1 (M1)</strong> y <strong className="text-amber-300 font-semibold">MAIKO PRO GOLD YANE v11.35 (M5)</strong> sobre ticks reales de alta resolución en XAUUSD, simulación Monte Carlo de 2.000 escenarios, pruebas de estrés y comprobantes de la comunidad.
                     </p>
 
                     {/* Quick Section Selector Pills */}
@@ -379,13 +379,13 @@ export default function ResultadosPage() {
                 <section id="auditoria-yane" className="scroll-mt-24 pt-12 border-t border-white/10 mb-20">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-amber-500/20">
                         <div>
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-400">AUDITORÍA 02 · SCALPING INSTITUCIONAL XAUUSD · M1</span>
+                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-400">AUDITORÍA 02 · SCALPING INSTITUCIONAL XAUUSD · M5</span>
                             <h2 className="text-xl sm:text-2xl font-black text-white uppercase italic tracking-tight mt-0.5">
                                 MAIKO PRO GOLD YANE v11.35 — Auditoría Cuantitativa
                             </h2>
                         </div>
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[10px] font-black uppercase tracking-wider shrink-0">
-                            ✓ Base v11.35 Auditada · Actualizando M1
+                            ✓ Backtest Oficial M5 · 100% Ticks Reales
                         </div>
                     </div>
 
