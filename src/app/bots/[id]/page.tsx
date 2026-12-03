@@ -339,6 +339,90 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                         </div>
 
                         {/* SECCIÓN DE AUDITORÍA VISUAL DEL BACKTEST, MONTE CARLO Y STRESS TESTING */}
+                        {bot.name.toUpperCase().includes("ASIAN") ? (
+                        <div className="glass-card p-6 sm:p-8 border border-cyan-500/20 w-full overflow-hidden space-y-6">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-cyan-400">Auditoría Cuantitativa 2 Años • Sesión Asiática</div>
+                                    <h4 className="text-xl font-black text-white uppercase italic tracking-tight">Auditoría Oficial 2025–2026 (XAUUSD · M1)</h4>
+                                </div>
+                                <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black px-3 py-1.5 rounded-full uppercase tracking-widest">
+                                    ✓ Calidad 99% · 7.423 Operaciones
+                                </div>
+                            </div>
+
+                            <p className="text-xs text-text-muted font-light leading-relaxed">
+                                Auditoría cuantitativa de 2 años completos (Enero 2025 – Noviembre 2026) operando exclusivamente en sesión asiática (02:00–10:00) sobre XAUUSD M1 con reversión de picos, cierre conjunto desde precio medio y Stop Loss progresivo (% al inicio + techo máximo fijo en $). 12 de 12 meses del calendario en positivo y 0.00% de riesgo de ruina en 1.000 simulaciones Monte Carlo.
+                            </p>
+
+                            <div className="space-y-6">
+                                <div className="space-y-2">
+                                    <div className="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
+                                        <span>📈 Curva de Balance y Patrimonio 2 Años (2025–2026)</span>
+                                        <span className="text-emerald-400 font-black">+$25.485,32 (LR 0.98)</span>
+                                    </div>
+                                    <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/40 shadow-2xl p-1">
+                                        <img
+                                            src="/images/backtests/backtest_asian_2y_curva.png"
+                                            alt="Curva 2 Años MAIKO PRO ASIAN v1 (2025-2026)"
+                                            className="w-full h-auto rounded-xl object-contain hover:scale-[1.01] transition-transform duration-300"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="space-y-2">
+                                    <div className="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
+                                        <span>📊 Informe Detallado MT5 (2025–2026 • 12/12 Meses en Verde)</span>
+                                        <span className="text-amber-400 font-bold">Sharpe: 26.80 | Profit Factor: 2.66</span>
+                                    </div>
+                                    <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/40 shadow-2xl p-1">
+                                        <img
+                                            src="/images/backtests/backtest_asian_2y_informe.png"
+                                            alt="Informe Oficial MT5 MAIKO PRO ASIAN v1"
+                                            className="w-full h-auto rounded-xl object-contain hover:scale-[1.01] transition-transform duration-300"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="space-y-2">
+                                    <div className="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
+                                        <span>🎲 Simulación Monte Carlo (1.000 Escenarios • 2.929 Cadenas)</span>
+                                        <span className="text-cyan-400 font-bold">Riesgo de Ruina: 0.00%</span>
+                                    </div>
+                                    <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/40 shadow-2xl p-1">
+                                        <img
+                                            src="/images/backtests/backtest_asian_monte_carlo.png"
+                                            alt="Simulación Monte Carlo MAIKO PRO ASIAN v1"
+                                            className="w-full h-auto rounded-xl object-contain hover:scale-[1.01] transition-transform duration-300"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/5">
+                                <div className="bg-white/[0.03] p-3.5 rounded-xl border border-white/5">
+                                    <div className="text-[9px] uppercase tracking-widest text-text-muted font-bold">Beneficio 2 Años</div>
+                                    <div className="text-lg font-black text-emerald-400">+$25.485</div>
+                                    <div className="text-[9px] text-text-muted">Desde $1.000 (2025–2026)</div>
+                                </div>
+                                <div className="bg-white/[0.03] p-3.5 rounded-xl border border-white/5">
+                                    <div className="text-[9px] uppercase tracking-widest text-text-muted font-bold">Cadenas Positivas</div>
+                                    <div className="text-lg font-black text-white">98.94%</div>
+                                    <div className="text-[9px] text-text-muted">Duración media: 10m 29s</div>
+                                </div>
+                                <div className="bg-white/[0.03] p-3.5 rounded-xl border border-white/5">
+                                    <div className="text-[9px] uppercase tracking-widest text-text-muted font-bold">Recuperación</div>
+                                    <div className="text-lg font-black text-amber-400">29.66x</div>
+                                    <div className="text-[9px] text-text-muted">Profit Factor: 2.66</div>
+                                </div>
+                                <div className="bg-white/[0.03] p-3.5 rounded-xl border border-white/5">
+                                    <div className="text-[9px] uppercase tracking-widest text-text-muted font-bold">Drawdown Máx</div>
+                                    <div className="text-lg font-black text-slate-200">3.19%</div>
+                                    <div className="text-[9px] text-emerald-400/80">Riesgo Ruina: 0.00%</div>
+                                </div>
+                            </div>
+                        </div>
+                        ) : (
                         <div className="glass-card p-6 sm:p-8 border border-white/10 w-full overflow-hidden space-y-6">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div>
@@ -437,6 +521,8 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                                 </div>
                             </div>
                         </div>
+
+                        )}
 
                         <div className="glass-card p-6 sm:p-10 border border-white/10 w-full overflow-hidden">
                             <h5 className="text-xl sm:text-2xl font-black text-white mb-6 uppercase italic flex items-center gap-4">
