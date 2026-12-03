@@ -71,22 +71,27 @@ export default function Home() {
                     <span>ACTUALIZACIÓN OFICIAL COMPLETADA · DESCARGA ABIERTA</span>
                   </div>
                   <div className="text-2xl sm:text-3xl font-black text-white uppercase italic tracking-tighter mb-2">
-                    MAIKO PRO GOLD YANE v11.35 <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500">&amp; ASIAN v1 ¡YA DISPONIBLES EN M1!</span>
+                    NUEVA GENERACIÓN <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500">YANE v11.35 &amp; ASIAN v1</span>
                   </div>
                   <p className="text-slate-300 leading-relaxed max-w-2xl text-xs sm:text-sm font-light">
                     Nueva generación en <strong className="text-amber-400 font-semibold">XAUUSD M1</strong>: <strong className="text-white font-semibold">MAIKO PRO GOLD YANE v11.35</strong> (escudo inteligente de techos y suelos + Pro Manager) y <strong className="text-cyan-300 font-semibold">MAIKO PRO ASIAN v1</strong> (2 años auditados 2025–2026 con 0.00% riesgo de ruina en Monte Carlo). Pruébalos 7 días en Demo.
                   </p>
                 </div>
                 
-                <div className="flex-shrink-0 z-10 w-full md:w-auto flex flex-col sm:flex-row gap-3">
+                <div className="flex-shrink-0 z-10 w-full md:w-auto flex flex-col sm:flex-row gap-2.5">
                   <Link href="/bots/cmn9hf8yc0000vhbcq9hbxk0j">
-                    <Button variant="accent" className="w-full md:w-auto bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 hover:from-amber-400 hover:to-yellow-300 text-slate-950 px-7 py-5 h-auto font-black uppercase tracking-widest text-xs shadow-xl shadow-amber-500/30 border-none">
-                      ⬇️ Descargar Demo Gratis →
+                    <Button variant="accent" className="w-full md:w-auto bg-gradient-to-r from-emerald-400 to-teal-300 hover:brightness-110 text-slate-950 px-5 py-4 h-auto font-black uppercase tracking-wider text-xs shadow-xl shadow-emerald-500/20 border-none">
+                      ⬇️ Demo YANE (7d)
+                    </Button>
+                  </Link>
+                  <Link href="/bots/cmx7mhb0c0000vhx4vgdkaaxr">
+                    <Button variant="accent" className="w-full md:w-auto bg-gradient-to-r from-cyan-400 to-sky-300 hover:brightness-110 text-slate-950 px-5 py-4 h-auto font-black uppercase tracking-wider text-xs shadow-xl shadow-cyan-500/20 border-none">
+                      ⬇️ Demo ASIAN (7d)
                     </Button>
                   </Link>
                   <Link href="/resultados">
-                    <Button variant="outline" className="w-full md:w-auto border-amber-500/40 text-amber-300 hover:bg-amber-500/10 px-5 py-5 h-auto font-black uppercase tracking-widest text-xs">
-                      📊 Ver Backtest & Auditoría
+                    <Button variant="outline" className="w-full md:w-auto border-amber-500/40 text-amber-300 hover:bg-amber-500/10 px-4 py-4 h-auto font-black uppercase tracking-wider text-xs">
+                      📊 Auditoría
                     </Button>
                   </Link>
                 </div>
@@ -276,14 +281,14 @@ export default function Home() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 mt-auto">
-                  <Link href="/bots">
-                    <Button className="w-full bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black text-[10px] uppercase tracking-wider py-3 rounded-xl border-none">
+                  <Link href="/bots/cmx7mhb0c0000vhx4vgdkaaxr">
+                    <Button className="w-full bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black text-[10px] uppercase tracking-wider py-3 rounded-xl border-none">
                       ⬇️ Probar ASIAN Demo
                     </Button>
                   </Link>
-                  <Link href="/bots">
+                  <Link href="/bots/cmx7mhb6f0001vhx4dyhx8e4a">
                     <Button variant="outline" className="w-full border-amber-400/40 text-amber-300 hover:bg-amber-500/10 font-black text-[10px] uppercase tracking-wider py-3 rounded-xl">
-                      🏆 Ver Backtest &amp; Real
+                      🏆 Licencia Real
                     </Button>
                   </Link>
                 </div>

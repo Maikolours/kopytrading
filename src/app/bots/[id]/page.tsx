@@ -421,6 +421,30 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                                     <div className="text-[9px] text-emerald-400/80">Riesgo Ruina: 0.00%</div>
                                 </div>
                             </div>
+
+                            {/* Comparativa 1 Año (2026) vs 2 Años (2025-2026) */}
+                            <div className="pt-4 border-t border-white/10 space-y-3">
+                                <div className="text-[11px] font-black uppercase tracking-widest text-amber-400">📊 Comparativa Histórica: 1 Año (2026) vs 2 Años (2025–2026)</div>
+                                <div className="overflow-x-auto rounded-xl border border-white/10 bg-black/30">
+                                    <table className="w-full text-left text-xs">
+                                        <thead className="bg-white/[0.04] text-text-muted uppercase text-[10px]">
+                                            <tr>
+                                                <th className="p-3">Métrica Auditada (XAUUSD M1 · 02–10h)</th>
+                                                <th className="p-3 text-right text-cyan-300">1 Año (2026)</th>
+                                                <th className="p-3 text-right text-emerald-300">2 Años (2025–2026)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-white/5 text-white/90">
+                                            <tr><td className="p-3 text-text-muted">Beneficio Neto (desde $1.000)</td><td className="p-3 text-right font-bold text-emerald-400">+$19.470,34</td><td className="p-3 text-right font-bold text-emerald-400">+$25.485,32</td></tr>
+                                            <tr><td className="p-3 text-text-muted">Factor de Beneficio (Profit Factor)</td><td className="p-3 text-right font-bold">3.14</td><td className="p-3 text-right font-bold">2.66</td></tr>
+                                            <tr><td className="p-3 text-text-muted">Factor de Recuperación</td><td className="p-3 text-right font-bold text-amber-400">20.97x</td><td className="p-3 text-right font-bold text-amber-400">29.66x</td></tr>
+                                            <tr><td className="p-3 text-text-muted">Rectitud Curva (LR Correlation)</td><td className="p-3 text-right font-bold">0.96</td><td className="p-3 text-right font-bold">0.98</td></tr>
+                                            <tr><td className="p-3 text-text-muted">Drawdown Máx. Equidad</td><td className="p-3 text-right font-bold">4.43%</td><td className="p-3 text-right font-bold">3.19%</td></tr>
+                                            <tr><td className="p-3 text-text-muted">Riesgo de Ruina (Monte Carlo)</td><td className="p-3 text-right font-bold text-cyan-400">0.00%</td><td className="p-3 text-right font-bold text-cyan-400">0.00%</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
                         ) : (
                         <div className="glass-card p-6 sm:p-8 border border-white/10 w-full overflow-hidden space-y-6">
