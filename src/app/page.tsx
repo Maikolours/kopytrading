@@ -71,10 +71,10 @@ export default function Home() {
                     <span>ACTUALIZACIÓN OFICIAL COMPLETADA · DESCARGA ABIERTA</span>
                   </div>
                   <div className="text-2xl sm:text-3xl font-black text-white uppercase italic tracking-tighter mb-2">
-                    MAIKO PRO GOLD DEMO <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500">¡VUELVE A ESTAR 100% OPERATIVO!</span>
+                    MAIKO PRO GOLD YANE v11.35 <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500">&amp; ASIAN v1 ¡YA DISPONIBLES EN M1!</span>
                   </div>
                   <p className="text-slate-300 leading-relaxed max-w-2xl text-xs sm:text-sm font-light">
-                    Calibración de alta precisión M5 finalizada. La versión Demo con el preset institucional ganador (<strong className="text-amber-400 font-semibold">+8.020$ auditados con 10% Stop Loss, solo 11.6% Drawdown y PF 3.12</strong>) ya está abierta al público para su descarga inmediata.
+                    Nueva generación en <strong className="text-amber-400 font-semibold">XAUUSD M1</strong>: <strong className="text-white font-semibold">MAIKO PRO GOLD YANE v11.35</strong> (escudo inteligente de techos y suelos + Pro Manager) y <strong className="text-cyan-300 font-semibold">MAIKO PRO ASIAN v1</strong> (2 años auditados 2025–2026 con 0.00% riesgo de ruina en Monte Carlo). Pruébalos 7 días en Demo.
                   </p>
                 </div>
                 
@@ -104,7 +104,7 @@ export default function Home() {
               <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-tight uppercase italic break-words">
                 Trading <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-light to-accent">
-                   Algorítmico M5
+                   Algorítmico M1
                 </span>
               </h1>
 
@@ -129,7 +129,7 @@ export default function Home() {
                   { val: "3", label: "Algoritmos Maiko" },
                   { val: "$1.000", label: "Capital Sugerido Real" },
                   { val: "$50", label: "Mínimo Cuenta Cent" },
-                  { val: "M5", label: "Gráfico Oficial Oro" },
+                  { val: "M1", label: "Gráfico Oficial Oro" },
                 ].map((s, i) => (
                   <div key={i}>
                     <p className="text-3xl font-black text-white">{s.val}</p>
@@ -149,7 +149,7 @@ export default function Home() {
                     <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-end gap-2 sm:gap-0">
                        <div className="space-y-1">
                           <div className="text-[10px] text-brand-light font-black uppercase tracking-[0.3em]">Auditoría Algorítmica</div>
-                          <div className="text-4xl font-black text-white italic tracking-tighter uppercase">XAUUSD M5</div>
+                          <div className="text-4xl font-black text-white italic tracking-tighter uppercase">XAUUSD M1</div>
                        </div>
                        <div className="sm:text-right">
                           <div className="text-success font-black text-2xl tracking-tighter">100% MT5</div>
@@ -164,7 +164,7 @@ export default function Home() {
                     <div className="grid grid-cols-2 gap-4">
                        <div className="bg-white/[0.03] border border-white/5 p-4 rounded-3xl hover:bg-white/10 transition-colors group/item">
                           <div className="text-[10px] text-white/30 uppercase font-black tracking-widest mb-1 group-hover/item:text-brand-light transition-colors">Estrategia</div>
-                          <div className="text-sm font-bold text-white uppercase italic">Scalping M5</div>
+                          <div className="text-sm font-bold text-white uppercase italic">Precisión M1</div>
                        </div>
                        <div className="bg-white/[0.03] border border-white/5 p-4 rounded-3xl hover:bg-white/10 transition-colors group/item">
                           <div className="text-[10px] text-white/30 uppercase font-black tracking-widest mb-1 group-hover/item:text-success transition-colors">Riesgo</div>
