@@ -140,10 +140,10 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
                             <span>DEMO DISPONIBLE · SISTEMA CALIBRADO</span>
                         </div>
                         <h2 className="text-xl sm:text-2xl font-black text-white uppercase italic tracking-tight mb-2">
-                            MAIKO PRO GOLD YANE v11.35 &amp; ASIAN v1 — Demos 7 Días en M1
+                            MAIKO PRO GOLD YANE v11.35 (M5) &amp; ASIAN v1 (M1) — Demos 7 Días + Oferta Real $150
                         </h2>
                         <p className="text-xs sm:text-sm text-text-muted font-light leading-relaxed max-w-3xl">
-                            Ya puedes descargar gratis durante <strong className="text-emerald-400 font-bold">7 días en cuenta Demo</strong> nuestros dos motores oficiales en <strong className="text-amber-400 font-bold">XAUUSD M1</strong>: <strong className="text-white">MAIKO PRO GOLD YANE v11.35</strong> (escudo de techos y suelos) y <strong className="text-cyan-300">MAIKO PRO ASIAN v1</strong> (2 años auditados 2025–2026 con 0.00% riesgo de ruina en Monte Carlo).
+                            Descarga gratis durante <strong className="text-emerald-400 font-bold">7 días en cuenta Demo</strong> o aprovecha el <strong className="text-amber-400 font-bold">precio especial de diciembre ($150 en lugar de $299)</strong> para las versiones Reales en <strong className="text-white">XAUUSD</strong>: <strong className="text-white">YANE v11.35 (M5)</strong> y <strong className="text-cyan-300">ASIAN v1 (M1)</strong>.
                         </p>
                     </div>
                     <div className="shrink-0 flex flex-col sm:flex-row md:flex-col gap-2.5 w-full md:w-auto">
@@ -208,11 +208,11 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
 
                         const cardBg = isLiveDemo
                             ? (isAsian
-                                ? 'bg-gradient-to-b from-cyan-950/65 via-emerald-950/35 to-[#090d14] border-cyan-400/55 shadow-[0_0_38px_rgba(6,182,212,0.22)]'
-                                : 'bg-gradient-to-b from-emerald-950/65 via-purple-950/35 to-[#090d14] border-emerald-400/55 shadow-[0_0_38px_rgba(16,185,129,0.22)]')
+                                ? 'bg-gradient-to-b from-cyan-950/80 via-teal-950/45 to-[#081217] border-2 border-cyan-400/70 shadow-[0_0_40px_rgba(6,182,212,0.25)]'
+                                : 'bg-gradient-to-b from-emerald-950/80 via-teal-950/45 to-[#081410] border-2 border-emerald-400/70 shadow-[0_0_40px_rgba(16,185,129,0.25)]')
                             : isOfficialReal
-                                ? 'bg-gradient-to-b from-amber-950/45 via-[#130f07] to-[#0a0c12] border-amber-400/45 shadow-[0_0_35px_rgba(245,158,11,0.18)]'
-                                : 'bg-white/[0.02] border-white/10 opacity-75 hover:opacity-100';
+                                ? 'bg-gradient-to-b from-amber-900/60 via-[#1f1405] to-[#0c0803] border-2 border-amber-400/80 shadow-[0_0_48px_rgba(245,158,11,0.32)]'
+                                : 'bg-white/[0.015] border-white/5 opacity-55 grayscale-[35%] hover:opacity-85 hover:grayscale-0';
 
                         return (
                              <Card key={bot.id} interactive className={`flex flex-col h-full transition-all duration-700 overflow-hidden group relative rounded-[2rem] border ${cardBg} hover:border-brand-light/60`}>
@@ -321,10 +321,10 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
                                                     <span>DESCARGA ABIERTA · 7 DÍAS DEMO</span>
                                                 </div>
                                                 <div className="text-[11px] font-black text-white uppercase tracking-wider italic">
-                                                    {isAsian ? "Sesión Asia 02–10h (M1)" : "Escudo Techos/Suelos (M1)"}
+                                                    {isAsian ? "Sesión Asia + Día (M1)" : "Escudo Techos/Suelos (M5)"}
                                                 </div>
                                                 <p className="text-[9px] text-amber-300 mt-0.5 font-medium">
-                                                    {isAsian ? "2 años auditados (+$25.485 · 0% ruina)" : "Preset YANE ganador incluido"}
+                                                    {isAsian ? "2 años auditados (+$70.374 · 0% ruina)" : "Preset YANE ganador incluido (PF 3.98)"}
                                                 </p>
                                             </div>
                                             <div className="flex flex-col gap-2 w-full">
@@ -342,21 +342,31 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
                                         </>
                                     ) : isOfficialReal ? (
                                         <>
-                                            <div className="text-center py-1">
-                                                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[9px] font-black uppercase tracking-widest mb-1.5">
-                                                    <span>🏆 LANZAMIENTO OFICIAL</span>
+                                            <div className="w-full text-center py-2.5 px-3 rounded-2xl bg-gradient-to-r from-amber-500/20 via-yellow-400/15 to-orange-500/20 border border-amber-400/60 shadow-inner">
+                                                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/30 border border-rose-400/70 text-rose-100 text-[9px] font-black uppercase tracking-widest mb-1.5 animate-pulse">
+                                                    <span>🔥 OFERTA DICIEMBRE · -50% DTO</span>
                                                 </div>
-                                                <div className="text-[11px] font-black text-white uppercase tracking-wider italic">
-                                                    Licencia Real &amp; Demo (${bot.price})
+                                                <div className="flex items-baseline justify-center gap-2">
+                                                    {bot.originalPrice && bot.originalPrice > bot.price && (
+                                                        <span className="text-sm font-bold text-slate-400 line-through decoration-rose-400 decoration-2">
+                                                            ${bot.originalPrice}
+                                                        </span>
+                                                    )}
+                                                    <span className="text-3xl font-black text-amber-300 italic tracking-tight drop-shadow-[0_0_12px_rgba(245,158,11,0.5)]">
+                                                        ${bot.price}
+                                                    </span>
+                                                    <span className="text-[9px] font-black uppercase text-emerald-300 tracking-wider">
+                                                        USD
+                                                    </span>
                                                 </div>
-                                                <p className="text-[9px] text-amber-300/90 mt-0.5">
-                                                    {isAsian ? "2 años auditados • Monte Carlo 0% ruina" : "Arquitectura YANE • Pro Manager HUD"}
-                                                </p>
+                                                <div className="text-[9px] font-black text-emerald-400 uppercase tracking-widest mt-1">
+                                                    ✓ DISPONIBLE YA · LICENCIA REAL + DEMO
+                                                </div>
                                             </div>
                                             <div className="flex flex-col gap-2 w-full">
                                                 <Link href={`/bots/${bot.id}`} className="w-full">
-                                                    <Button size="sm" className="w-full font-black uppercase tracking-[0.1em] text-[10px] h-10 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 text-slate-950 hover:brightness-110 shadow-lg shadow-amber-500/25 border-none">
-                                                        ⚡ Ver Licencia Oficial
+                                                    <Button size="sm" className="w-full font-black uppercase tracking-[0.08em] text-[10px] h-11 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 hover:brightness-110 shadow-xl shadow-amber-500/35 border-none">
+                                                        ⚡ Conseguir Licencia Real (${bot.price})
                                                     </Button>
                                                 </Link>
                                                 <Link href={`/bots/${bot.id}#especificaciones`} className="w-full">
