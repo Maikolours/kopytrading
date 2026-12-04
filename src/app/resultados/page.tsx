@@ -348,6 +348,80 @@ export default function ResultadosPage() {
                         </div>
                     </div>
 
+                    {/* ASIAN PILAR 5: COMPARATIVA MODO DÍA ON (2-21h · PAUSA 5 MIN) */}
+                    <div className="glass-card p-5 sm:p-7 border border-emerald-500/30 bg-gradient-to-br from-emerald-500/[0.06] via-black/40 to-transparent rounded-2xl mb-8">
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5 pb-4 border-b border-white/5">
+                            <div>
+                                <span className="text-[10px] font-black uppercase tracking-[0.18em] text-emerald-400">ASIAN · MODO DÍA ON (02:00–21:00) · PAUSA 5 MIN TRAS SL</span>
+                                <h3 className="text-lg sm:text-xl font-black text-white uppercase italic tracking-tight mt-0.5">
+                                    Auditoría 2 Años con Modo Día Activado: +$70.374,03
+                                </h3>
+                            </div>
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-black uppercase tracking-wider shrink-0">
+                                22/23 Meses Verdes · Ruina 0.00%
+                            </div>
+                        </div>
+
+                        <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed max-w-4xl mb-5">
+                            Activando el botón <strong className="text-cyan-300 font-medium">MODO DÍA: ON</strong> desde el HUD (con pausa inteligente de <strong className="text-white font-medium">5 minutos tras Stop Loss</strong> y meta diaria editable de <strong className="text-amber-300 font-medium">$50/día</strong>), el motor ejecutó <strong className="text-white font-medium">19.081 operaciones (14.955 cadenas, 89.80% positivas)</strong> en 2 años con <strong className="text-emerald-400 font-medium">Profit Factor 2.70</strong>, <strong className="text-emerald-400 font-medium">Recovery Factor 50.32x</strong>, <strong className="text-white font-medium">LR Correlation 0.99</strong> y <strong className="text-cyan-300 font-medium">0.00% riesgo de ruina</strong> en 2.000 simulaciones Monte Carlo.
+                        </p>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div className="rounded-xl overflow-hidden border border-emerald-500/30 bg-black/80 p-2">
+                                <a href="/images/backtests/backtest_asian_2y_dia_curva.png" target="_blank" rel="noopener noreferrer" title="Ampliar curva 2 años Modo Día ON" className="block cursor-zoom-in">
+                                    <img
+                                        src="/images/backtests/backtest_asian_2y_dia_curva.png"
+                                        alt="Curva 2 Años MAIKO PRO ASIAN v1 Modo Día ON (+$70.374)"
+                                        className="w-full h-auto rounded-lg object-contain hover:scale-[1.008] transition-transform duration-300"
+                                    />
+                                </a>
+                            </div>
+                            <div className="rounded-xl overflow-hidden border border-white/10 bg-black/80 p-2">
+                                <a href="/images/backtests/backtest_asian_2y_dia_informe.png" target="_blank" rel="noopener noreferrer" title="Ampliar informe MT5 2 años Modo Día ON" className="block cursor-zoom-in">
+                                    <img
+                                        src="/images/backtests/backtest_asian_2y_dia_informe.png"
+                                        alt="Informe MT5 2 Años MAIKO PRO ASIAN v1 Modo Día ON"
+                                        className="w-full h-auto rounded-lg object-contain hover:scale-[1.008] transition-transform duration-300"
+                                    />
+                                </a>
+                            </div>
+                        </div>
+
+                        <div className="overflow-x-auto rounded-xl border border-white/10 bg-black/40">
+                            <table className="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr className="border-b border-white/10 text-slate-400 uppercase tracking-wider text-[10px] bg-white/[0.02]">
+                                        <th className="py-2.5 px-4">Métrica 2 Años (2025–2026)</th>
+                                        <th className="py-2.5 px-4 text-cyan-300">Solo Asia (02:00–10:00)</th>
+                                        <th className="py-2.5 px-4 text-emerald-400">Modo Día ON (02:00–21:00 · 5m SL)</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-white/5 font-mono text-[11px] sm:text-xs">
+                                    <tr>
+                                        <td className="py-2 px-4 text-slate-300 font-sans">Beneficio Neto (Lote 0.02)</td>
+                                        <td className="py-2 px-4 text-cyan-300 font-bold">+$25.485,32</td>
+                                        <td className="py-2 px-4 text-emerald-400 font-bold">+$70.374,03</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="py-2 px-4 text-slate-300 font-sans">Profit Factor / Recovery Factor</td>
+                                        <td className="py-2 px-4 text-slate-200">2.66 / 29.66x</td>
+                                        <td className="py-2 px-4 text-emerald-400 font-bold">2.70 / 50.32x</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="py-2 px-4 text-slate-300 font-sans">Cadenas Positivas / Meses Verdes</td>
+                                        <td className="py-2 px-4 text-slate-200">89.08% · 20/23 meses</td>
+                                        <td className="py-2 px-4 text-emerald-400 font-bold">89.80% · 22/23 meses</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="py-2 px-4 text-slate-300 font-sans">DD Máx Equidad / Monte Carlo Ruina</td>
+                                        <td className="py-2 px-4 text-slate-200">3.19% · 0.00% ruina</td>
+                                        <td className="py-2 px-4 text-emerald-400 font-bold">1.97% · 0.00% ruina</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
                     {/* CTA ASIAN */}
                     <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-cyan-500/10 via-[#081018] to-blue-500/10 border border-cyan-500/30 flex flex-col md:flex-row items-center justify-between gap-5">
                         <div>
