@@ -81,11 +81,13 @@ export function BotRemoteControl({
         setMounted(true);
     }, []);
 
-    const isGold = botName?.toLowerCase()?.includes("gold") || botName?.toLowerCase()?.includes("ametralladora") || botData?.symbol === "XAUUSD";
+    const isAsian = botName?.toLowerCase()?.includes("asian") || false;
+    const isGold = botName?.toLowerCase()?.includes("gold") || botName?.toLowerCase()?.includes("yane") || botName?.toLowerCase()?.includes("ametralladora") || botData?.symbol === "XAUUSD";
+    const isYane = !isAsian && (botName?.toLowerCase()?.includes("yane") || isGold);
 
     useEffect(() => {
         fetchBotData();
-        const interval = setInterval(fetchBotData, 5000); 
+        const interval = setInterval(() => { if (typeof document !== "undefined" && document.hidden) return; fetchBotData(); }, 15000);
         return () => clearInterval(interval);
     }, [purchaseId, account, symbol]);
 
@@ -374,7 +376,7 @@ export function BotRemoteControl({
                 </div>
 
                 {/* SETTINGS TRIGGER BUTTON (Visible only for Owner) */}
-                {isOwner && (
+                {isOwner && !isAsian && !isYane && (
                     <div className="px-4 pb-4">
                         <button
                             onClick={() => setShowSettings(!showSettings)}
@@ -403,7 +405,7 @@ export function BotRemoteControl({
                                     <span className="text-[10px] font-black uppercase tracking-wider text-brand-light">
                                         {isOwner ? "🎛️ PANEL MASTER ADMINISTRADOR" : "🎛️ CONFIGURACIÓN DE ALGORITMO (DEMO)"}
                                     </span>
-                                    {isOwner && (
+                                    {isOwner && !isAsian && !isYane && (
                                         <span className="text-[8px] font-black uppercase text-purple-400 bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 rounded">
                                             Raquel Sak.
                                         </span>
@@ -447,7 +449,7 @@ export function BotRemoteControl({
                                     </div>
 
                                     {/* SI ES SAKURA / OWNER, RENDERIZAR CONFIGURACIÓN AVANZADA COMPLETA */}
-                                    {isOwner && (
+                                    {isOwner && !isAsian && !isYane && (
                                         <div className="space-y-3">
                                             <div className="flex items-center justify-between p-2.5 rounded-lg bg-white/5 border border-white/5">
                                                 <div>
@@ -647,6 +649,89 @@ export function BotRemoteControl({
 
                 {/* EMERGENCY STOP & CLOSE */}
                 <div className="p-2.5 sm:p-5 bg-black/60 border-t border-white/5 space-y-2">
+                    {/* BOTONES ESPECÍFICOS DEL HUD DE CADA BOT */}
+                    {isAsian && (
+                        <div className="space-y-2 mb-2">
+                            <div className="text-[8px] font-black uppercase tracking-widest text-cyan-400">🌙 CONTROLES MAIKO PRO ASIAN v1</div>
+                            <div className="grid grid-cols-2 gap-2">
+                                <button
+                                    onClick={() => sendAction("MODO_DIA_ON")}
+                                    className="py-2 px-2 rounded-lg text-[9px] font-black uppercase bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 transition-all"
+                                >
+                                    ☀️ MODO DÍA: ON
+                                </button>
+                                <button
+                                    onClick={() => sendAction("MODO_DIA_OFF")}
+                                    className="py-2 px-2 rounded-lg text-[9px] font-black uppercase bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 transition-all"
+                                >
+                                    🌙 SOLO ASIA (2–10h)
+                                </button>
+                            </div>
+                            <div className="grid grid-cols-3 gap-2">
+                                <button
+                                    onClick={() => sendAction("LOT_DOWN")}
+                                    className="py-2 px-2 rounded-lg text-[9px] font-black uppercase bg-white/5 hover:bg-white/10 border border-cyan-500/30 text-cyan-300 transition-all"
+                                >
+                                    - 0.01 LOTE
+                                </button>
+                                <button
+                                    onClick={() => sendAction("LOT_UP")}
+                                    className="py-2 px-2 rounded-lg text-[9px] font-black uppercase bg-white/5 hover:bg-white/10 border border-cyan-500/30 text-cyan-300 transition-all"
+                                >
+                                    + 0.01 LOTE
+                                </button>
+                                <button
+                                    onClick={() => {
+                                        if (confirm("¿Restaurar Lote y Modo Día a los valores de origen?")) sendAction("RESET_ORIGEN");
+                                    }}
+                                    className="py-2 px-2 rounded-lg text-[9px] font-black uppercase bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 transition-all"
+                                >
+                                    ↺ RESET
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
+                    {isYane && (
+                        <div className="space-y-2 mb-2">
+                            <div className="text-[8px] font-black uppercase tracking-widest text-amber-400">⚡ CONTROLES MAIKO PRO GOLD YANE v11.35</div>
+                            <div className="grid grid-cols-2 gap-2">
+                                <button
+                                    onClick={() => sendAction("TOGGLE_BUY")}
+                                    className="py-2 px-2 rounded-lg text-[9px] font-black uppercase bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 transition-all"
+                                >
+                                    📈 COMPRAS ON/OFF
+                                </button>
+                                <button
+                                    onClick={() => sendAction("TOGGLE_SELL")}
+                                    className="py-2 px-2 rounded-lg text-[9px] font-black uppercase bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 transition-all"
+                                >
+                                    📉 VENTAS ON/OFF
+                                </button>
+                            </div>
+                            <div className="grid grid-cols-3 gap-2">
+                                <button
+                                    onClick={() => sendAction("TOGGLE_BE")}
+                                    className="py-2 px-1.5 rounded-lg text-[8px] sm:text-[9px] font-black uppercase bg-blue-500/15 hover:bg-blue-500/30 border border-blue-500/40 text-blue-300 transition-all"
+                                >
+                                    🛡️ BE
+                                </button>
+                                <button
+                                    onClick={() => sendAction("TOGGLE_TS")}
+                                    className="py-2 px-1.5 rounded-lg text-[8px] sm:text-[9px] font-black uppercase bg-blue-500/15 hover:bg-blue-500/30 border border-blue-500/40 text-blue-300 transition-all"
+                                >
+                                    🎯 TRAILING
+                                </button>
+                                <button
+                                    onClick={() => sendAction("TOGGLE_CRUCERO")}
+                                    className="py-2 px-1.5 rounded-lg text-[8px] sm:text-[9px] font-black uppercase bg-teal-500/15 hover:bg-teal-500/30 border border-teal-500/40 text-teal-300 transition-all"
+                                >
+                                    🚀 CRUCERO
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
                     <div className="grid grid-cols-2 gap-2 w-full min-w-0">
                         <button 
                             className="w-full min-w-0 flex items-center justify-center gap-1 sm:gap-1.5 py-3 sm:py-4 px-1.5 sm:px-2 rounded-xl text-[9px] sm:text-[10px] font-black uppercase tracking-tight sm:tracking-wider bg-blue-600/20 text-blue-400 border border-blue-500/30 hover:bg-blue-600 hover:text-white transition-all text-center"
