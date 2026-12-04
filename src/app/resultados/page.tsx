@@ -152,9 +152,9 @@ export default function ResultadosPage() {
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-white/5">
                             <div className="bg-white/[0.02] p-4 rounded-xl border border-white/5">
-                                <h4 className="text-[11px] font-black text-cyan-400 uppercase tracking-wider mb-1.5">1. Motor Goma Elástica M1</h4>
+                                <h4 className="text-[11px] font-black text-cyan-400 uppercase tracking-wider mb-1.5">1. Motor Cuantitativo Propietario M1</h4>
                                 <p className="text-xs text-text-muted font-light leading-relaxed">
-                                    Detecta sobreextensiones rápidas respecto a la EMA 50 con RSI extremo (72/28) e impulso de vela mínimo, capturando reversiones limpias en minutos.
+                                    Identifica desequilibrios rápidos de liquidez en el Oro mediante algoritmos propietarios de alta precisión, ejecutando salidas limpias en pocos minutos.
                                 </p>
                             </div>
                             <div className="bg-white/[0.02] p-4 rounded-xl border border-white/5">
@@ -505,7 +505,7 @@ export default function ResultadosPage() {
                         </div>
 
                         <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed max-w-4xl mb-5">
-                            Curva de equidad oficial de la arquitectura <strong className="text-amber-300 font-medium">MAIKO PRO GOLD YANE v11.35</strong> en <strong className="text-white font-medium">XAUUSD (Oro)</strong>. Se aprecia un avance ascendente continuo sin caídas parabólicas gracias al filtro de techos/suelos M15, salida SOS dinámica y cierre preventivo de los viernes.
+                            Curva de equidad oficial de la arquitectura <strong className="text-amber-300 font-medium">MAIKO PRO GOLD YANE v11.35</strong> en <strong className="text-white font-medium">XAUUSD (Oro)</strong>. Se aprecia un avance ascendente continuo sin caídas parabólicas gracias a sus filtros propietarios de estructura, gestión dinámica de exposición y protección automática frente a eventos de alta volatilidad.
                         </p>
 
                         <div className="rounded-xl overflow-hidden border border-amber-500/30 bg-black/80 p-2 shadow-xl mb-6">

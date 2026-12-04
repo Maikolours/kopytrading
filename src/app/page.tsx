@@ -210,7 +210,7 @@ export default function Home() {
                       DESCARGA ABIERTA · DEMO 7 DÍAS + REAL
                     </span>
                     <h3 className="text-xl sm:text-2xl font-black text-white uppercase italic">MAIKO PRO GOLD YANE v11.35</h3>
-                    <p className="text-xs text-text-muted mt-1">Escudo inteligente de Techos/Suelos M15/H1/H4 + Filtro RSI H1 + Refuerzos suaves 1.5x.</p>
+                    <p className="text-xs text-text-muted mt-1">Motor cuantitativo propietario en M5 con gestión automática de riesgo, filtros estructurales y HUD Pro Manager.</p>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-black uppercase shrink-0">XAUUSD M5</span>
                 </div>
