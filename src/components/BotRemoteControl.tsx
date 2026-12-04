@@ -341,6 +341,26 @@ export function BotRemoteControl({
                         </div>
                     </div>
 
+                    {/* BANNER DORADO: META DIARIA ALCANZADA */}
+                    {(botData?.status?.toUpperCase()?.includes("META") || botData?.narrative?.toUpperCase()?.includes("META DIARIA")) && (
+                        <div className="col-span-2 p-2.5 sm:p-3.5 rounded-xl bg-gradient-to-r from-amber-500/20 via-yellow-400/15 to-emerald-500/20 border border-amber-400/50 flex items-center justify-between gap-2 shadow-lg shadow-amber-500/10">
+                            <div className="flex items-center gap-2 min-w-0">
+                                <span className="text-base sm:text-lg shrink-0">🏆</span>
+                                <div className="min-w-0">
+                                    <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-amber-300 leading-tight">
+                                        META DIARIA ALCANZADA
+                                    </p>
+                                    <p className="text-[10px] sm:text-xs text-slate-200 font-medium truncate">
+                                        Objetivo cumplido · En descanso hasta mañana
+                                    </p>
+                                </div>
+                            </div>
+                            <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[8px] font-black uppercase tracking-wider shrink-0">
+                                OK
+                            </span>
+                        </div>
+                    )}
+
                     {/* MOSTRAR PLAN DE ATAQUE / NARRATIVA SOLO SI APORTA VALOR Y NO DICE SIMPLEMENTE APAGADO */}
                     {botData?.narrative && !botData?.narrative?.toUpperCase()?.includes("APAGADO") && (
                         <div className="col-span-2 p-2 sm:p-4 rounded-xl bg-brand/5 border border-brand/20 space-y-1 w-full min-w-0 overflow-hidden">
