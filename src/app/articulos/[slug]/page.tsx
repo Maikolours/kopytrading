@@ -171,7 +171,7 @@ export default async function ArticuloDetallePage({ params }: { params: Promise<
                                     {items.map((item: string, li: number) => (
                                         <li key={li} className="text-slate-300 text-lg leading-relaxed flex items-start gap-5 group">
                                             <span className="mt-1 flex-shrink-0 w-8 h-8 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-xs font-black text-brand-light group-hover:bg-brand group-hover:text-white transition-all shadow-lg">{li + 1}</span>
-                                            <span className="pt-1 opacity-90 group-hover:opacity-100 transition-opacity" dangerouslySetInnerHTML={{ __html: item.replace(/^(\d+\.\s?|[-•✅❌]\s?)/, '').replace(/\*\*([\s\S]*?)\*\*/g, '<strong class="text-white font-black hover:text-brand-light transition-colors">$1</strong>') }} />
+                                            <span className="pt-1 opacity-90 group-hover:opacity-100 transition-opacity" dangerouslySetInnerHTML={{ __html: item.replace(/^(\d+\.\s?|[-•✅❌]\s?)/, '').replace(/\*\*([\s\S]*?)\*\*/g, '<strong class="text-white font-black hover:text-brand-light transition-colors">$1</strong>').replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m: string, text: string, href: string) => href.startsWith('http') ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="text-brand-light hover:text-white font-bold underline decoration-brand/40 underline-offset-4 transition-all">${text} ↗</a>` : `<a href="${href}" class="text-brand-light hover:text-white font-bold underline decoration-brand/40 underline-offset-4 transition-all">${text}</a>`) }} />
                                         </li>
                                     ))}
                                 </ul>
@@ -206,10 +206,33 @@ export default async function ArticuloDetallePage({ params }: { params: Promise<
                         return <p key={i} className={`text-slate-300 text-[17px] sm:text-[19px] leading-[1.8] font-normal mb-10 opacity-90 hover:opacity-100 transition-opacity ${isFirstParagraph ? 'first-letter:text-6xl first-letter:font-black first-letter:text-brand first-letter:mr-3 first-letter:float-left first-letter:leading-[0.85]' : ''}`} dangerouslySetInnerHTML={{
                             __html: trimmed
                                 .replace(/\*\*([\s\S]*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
-                                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-brand-light hover:text-white font-bold underline decoration-brand/40 underline-offset-4 transition-all hover:decoration-white">$1</a>')
+                                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m: string, text: string, href: string) => href.startsWith('http') ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="text-brand-light hover:text-white font-bold underline decoration-brand/40 underline-offset-4 transition-all hover:decoration-white">${text} ↗</a>` : `<a href="${href}" class="text-brand-light hover:text-white font-bold underline decoration-brand/40 underline-offset-4 transition-all hover:decoration-white">${text}</a>`)
                         }} />;
                     })}
                 </article>
+
+                {/* Preguntas Frecuentes (SEO + GEO) */}
+                {article.faqs && article.faqs.length > 0 && (
+                    <section className="mt-14 glass-card border border-white/10 rounded-[2rem] p-6 sm:p-10 space-y-6 bg-white/[0.015]">
+                        <div className="space-y-1">
+                            <span className="text-[10px] font-black uppercase tracking-[0.25em] text-brand-light">Guía Rápida · Preguntas Frecuentes</span>
+                            <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Preguntas Clave sobre este Tema</h2>
+                        </div>
+                        <div className="space-y-4">
+                            {article.faqs.map((faq: any, idx: number) => (
+                                <details key={idx} className="group rounded-2xl border border-white/10 bg-black/30 p-5 open:border-brand/40 transition-all">
+                                    <summary className="font-bold text-white text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+                                        <span>{faq.question}</span>
+                                        <span className="text-brand-light text-xs font-black group-open:rotate-180 transition-transform shrink-0">▼</span>
+                                    </summary>
+                                    <p className="mt-3 pt-3 border-t border-white/5 text-sm text-slate-300 leading-relaxed">
+                                        {faq.answer}
+                                    </p>
+                                </details>
+                            ))}
+                        </div>
+                    </section>
+                )}
 
                 {/* Navigation Footer */}
                 <div className="mt-12 flex justify-between items-center border-t border-white/5 pt-8 px-4">
