@@ -54,9 +54,11 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     };
 }
 
-const GOLD_DEMO_BOT_ID = "cmn9hf8yc0000vhbcq9hbxk0j";
-const GOLD_REAL_BOT_ID = "cmn9hf9440001vhbclffx9no6";
-const BTC_REAL_BOT_ID  = "cmn9hf9bm0003vhbckaamkqal";
+const GOLD_DEMO_BOT_ID  = "cmn9hf8yc0000vhbcq9hbxk0j";
+const ASIAN_DEMO_BOT_ID = "cmx7mhb0c0000vhx4vgdkaaxr";
+const GOLD_REAL_BOT_ID  = "cmn9hf9440001vhbclffx9no6";
+const ASIAN_REAL_BOT_ID = "cmx7mhb6f0001vhx4dyhx8e4a";
+const BTC_REAL_BOT_ID   = "cmn9hf9bm0003vhbckaamkqal";
 
 const formatBotName = (name: string, instrument: string, isTitle: boolean = false) => {
     let gradient = 'from-brand-light to-brand';
@@ -127,7 +129,8 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
         'USDJPY': { accent: 'text-rose-400', badge: 'bg-rose-500/20 text-rose-400 border-rose-500/30', glow: 'bg-rose-500/5', button: 'bg-rose-600 hover:bg-rose-500 shadow-rose-500/40', shadow: 'shadow-rose-500/20' },
     }[bot.instrument as string] || { accent: 'text-brand-light', badge: 'bg-brand/20 text-brand-light border-brand/30', glow: 'bg-brand/5', button: 'bg-brand hover:bg-brand-light shadow-brand/40', shadow: 'shadow-brand/20' };
 
-    const isDemo = bot.id === GOLD_DEMO_BOT_ID;
+    const isDemo = bot.id === GOLD_DEMO_BOT_ID || bot.id === ASIAN_DEMO_BOT_ID || (bot.status === "ACTIVE" && bot.name.toUpperCase().includes("DEMO"));
+    const isActiveReal = bot.status === "ACTIVE" && !isDemo;
 
     const productUrl = `https://www.kopytrading.com/bots/${bot.id}`;
     const productImageUrl = bot.imageUrl ? `https://www.kopytrading.com${bot.imageUrl}` : "https://www.kopytrading.com/og-image.png";
@@ -459,7 +462,7 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                             </div>
 
                             <p className="text-xs text-text-muted font-light leading-relaxed">
-                                Auditoría cuantitativa oficial ejecutada sobre datos reales de ticks de alta fidelidad durante 10 meses completos de 2026. La curva de balance refleja el crecimiento sostenido del algoritmo protegiendo el capital ante noticias macroeconómicas (bloqueos quirúrgicos), cerrando el mercado los viernes y operando estrictamente alineado con la tendencia horaria macro (EMA-50 en H1).
+                                Auditoría cuantitativa oficial ejecutada sobre datos reales de ticks de alta fidelidad durante 10 meses completos de 2026. La curva de balance refleja el crecimiento sostenido del algoritmo protegiendo el capital ante noticias macroeconómicas (bloqueos quirúrgicos), cerrando el mercado los viernes y operando estrictamente alineado con la tendencia institucional de marco superior.
                             </p>
 
                             {/* Capturas Oficiales Auditadas (Curva e Informe) */}
@@ -592,7 +595,7 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                                             </div>
                                             <div className="flex items-center gap-2">
                                                 <span className="text-purple-400 text-xs">⚡</span>
-                                                <span>Breakeven SOS: <strong>0.75$ - 1.00$ de salida</strong></span>
+                                                <span>Gestión de Salida: <strong>Breakeven Dinámico Automático</strong></span>
                                             </div>
                                             <div className="flex items-center gap-2">
                                                 <span className="text-blue-400 text-xs">🌐</span>
@@ -618,18 +621,7 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                                     </div>
 
                                     <div className="pt-4 mt-2">
-                                        {isDemo ? (
-                                            <a 
-                                                href="/uploads/Manual_Maiko_Pro_Gold.pdf" 
-                                                target="_blank" 
-                                                rel="noopener noreferrer"
-                                                download
-                                                className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 border border-amber-400/40 text-xs font-black text-slate-950 transition-all shadow-lg hover:scale-[1.02] active:scale-[0.98] uppercase tracking-wider"
-                                            >
-                                                <span>📖 Descargar Manual Oficial Completo (.PDF)</span>
-                                                <span className="text-sm">⬇️</span>
-                                            </a>
-                                        ) : canAccessFullManual ? (
+                                        {canAccessFullManual ? (
                                             <a 
                                                 href={bot.pdfFilePath || (bot.instrument === 'BTCUSD' ? '/uploads/Manual_Maiko_Pro_BTC.pdf' : bot.name.includes('CENT') ? '/uploads/Manual_Maiko_Pro_Cent.pdf' : '/uploads/Manual_Maiko_Pro_Gold.pdf')} 
                                                 target="_blank" 
@@ -641,10 +633,10 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                                             </a>
                                         ) : (
                                             <Link 
-                                                href={`/bots/${GOLD_DEMO_BOT_ID}`}
+                                                href={`/checkout/${bot.id}`}
                                                 className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 border border-amber-400/40 text-xs font-black text-slate-950 transition-all shadow-lg hover:scale-[1.02] active:scale-[0.98] uppercase tracking-wider text-center"
                                             >
-                                                <span>⚡ Descargar Demo Gratuita y Manual</span>
+                                                <span>⚡ Activar Licencia y Desbloquear Manual</span>
                                                 <span className="text-sm">→</span>
                                             </Link>
                                         )}
@@ -659,7 +651,7 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                                         </div>
                                         <h6 className="text-lg font-black text-white mb-2 uppercase italic">Ajustes Institucionales M5</h6>
                                         <p className="text-xs text-text-muted mb-4 font-light leading-relaxed">
-                                            Archivo de configuración con calibración oficial: lotaje base de 0.01 por cada 1.000$, distancia SOS de 30 pips, salida SOS a 0.75$, TP Flush a 5.00$ y corte estricto de los viernes a las 19:00.
+                                            Archivo de configuración con calibración oficial: gestión dinámica de capital, sistema de cobertura institucional y protección automática de fin de semana.
                                         </p>
                                         <div className="p-3 bg-white/[0.02] border border-white/5 rounded-xl space-y-1 text-[11px] text-slate-300 mb-4">
                                             <div className="flex justify-between">
@@ -673,7 +665,7 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                                         </div>
                                     </div>
                                     <div className="pt-3 border-t border-white/5">
-                                        {isDemo ? (
+                                        {canAccessFullManual ? (
                                             <a 
                                                 href="/uploads/bots/CONFIGURACION_GANADORA_V11.35.set" 
                                                 download 
@@ -719,13 +711,34 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                                     <>
                                         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-black uppercase tracking-widest mb-3 shadow-sm">
                                             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                                            <span>DEMO ACTIVA Y OPERATIVA</span>
+                                            <span>DEMO ACTIVA · 7 DÍAS MT5</span>
                                         </div>
-                                        <div className="text-2xl sm:text-3xl font-black text-white uppercase italic tracking-tight mb-2">
-                                            Descarga Gratuita <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-300">Inmediata</span>
+                                        <div className="flex items-baseline justify-center gap-2 mb-2">
+                                            <span className="text-4xl sm:text-5xl font-black text-white italic tracking-tighter">${bot.price.toFixed(0)}</span>
+                                            <span className="text-xs font-black uppercase text-emerald-400 tracking-widest">EUR · Acceso Inmediato</span>
                                         </div>
                                         <p className="text-xs text-slate-300 font-light leading-relaxed max-w-xs mx-auto">
-                                            Prueba el algoritmo oficial en tu MetaTrader 5 durante 7 días sin coste. Preset ganador (+8.020$ auditados) preconfigurado de serie.
+                                            Activa tu licencia Demo de 7 días al instante por 1€ con PayPal, o consíguela <strong className="text-emerald-300">100% GRATIS</strong> completando los tests de nuestra Academia.
+                                        </p>
+                                    </>
+                                ) : isActiveReal ? (
+                                    <>
+                                        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[10px] font-black uppercase tracking-widest mb-3 animate-pulse">
+                                            <span>🔥 OFERTA DICIEMBRE · -50% DTO</span>
+                                        </div>
+                                        <div className="flex items-baseline justify-center gap-2.5 mb-2">
+                                            {bot.originalPrice && bot.originalPrice > bot.price && (
+                                                <span className="text-lg font-bold text-slate-400 line-through decoration-rose-400 decoration-2">
+                                                    ${bot.originalPrice}
+                                                </span>
+                                            )}
+                                            <span className="text-4xl sm:text-5xl font-black text-amber-300 italic tracking-tighter">
+                                                ${bot.price}
+                                            </span>
+                                            <span className="text-xs font-black uppercase text-emerald-400 tracking-widest">EUR</span>
+                                        </div>
+                                        <p className="text-xs text-slate-300 font-light leading-relaxed max-w-xs mx-auto">
+                                            Licencia oficial para cuenta REAL de MetaTrader 5 con actualizaciones y panel de control remoto incluidos.
                                         </p>
                                     </>
                                 ) : (
@@ -766,43 +779,61 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                             </div>
 
                             {/* CTAs */}
-                            <div className="space-y-4 relative z-10">
+                            <div className="space-y-3 relative z-10">
                                 {isDemo ? (
                                     <>
-                                        <a 
-                                            href="/uploads/bots/02_MAIKO_PRO_GOLD_CLIENT_DEMO_v11.35.ex5" 
-                                            download 
-                                            className="block w-full"
-                                        >
+                                        <Link href={`/checkout/${bot.id}`} className="block w-full">
                                             <Button 
                                                 size="lg" 
                                                 fullWidth 
                                                 className="text-xs py-5 uppercase tracking-widest font-black bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 hover:from-amber-400 hover:to-yellow-300 text-slate-950 shadow-xl shadow-amber-500/30 border-none transition-all hover:scale-[1.02] active:scale-[0.98]"
                                             >
-                                                ⬇️ Descargar Bot MT5 (.EX5)
+                                                💳 Activar Demo Inmediata (${bot.price.toFixed(0)}€ · PayPal) →
                                             </Button>
-                                        </a>
+                                        </Link>
 
-                                        <div className="grid grid-cols-2 gap-2 pt-1">
-                                            <a 
-                                                href="/uploads/bots/CONFIGURACION_GANADORA_V11.35.set" 
-                                                download 
-                                                className="inline-flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-amber-500/30 text-[10px] font-bold text-amber-300 transition-all text-center uppercase tracking-wider"
+                                        <Link href="/academia" className="block w-full">
+                                            <Button 
+                                                size="md" 
+                                                fullWidth 
+                                                variant="outline" 
+                                                className="text-[11px] py-4 uppercase tracking-wider font-black border-emerald-400/50 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 hover:text-white transition-all"
                                             >
-                                                <span>⚙️ Preset .SET</span>
-                                            </a>
-                                            <a 
-                                                href="/uploads/Manual_Maiko_Pro_Gold.pdf" 
-                                                target="_blank" 
-                                                rel="noopener noreferrer" 
-                                                download 
-                                                className="inline-flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-amber-500/30 text-[10px] font-bold text-amber-300 transition-all text-center uppercase tracking-wider"
-                                            >
-                                                <span>📖 Manual .PDF</span>
-                                            </a>
-                                        </div>
+                                                🎓 O Consíguela GRATIS en la Academia →
+                                            </Button>
+                                        </Link>
 
-                                        <Link href="/resultados" className="block pt-2">
+                                        {canAccessFullManual && (
+                                            <Link href="/dashboard" className="block w-full">
+                                                <Button size="sm" fullWidth variant="outline" className="text-[10px] py-3.5 uppercase tracking-widest font-black border-amber-400/40 text-amber-300 hover:bg-amber-500/10">
+                                                    🚀 Ya tienes licencia · Ir a Mi Dashboard
+                                                </Button>
+                                            </Link>
+                                        )}
+
+                                        <Link href="/resultados" className="block pt-1">
+                                            <Button size="sm" fullWidth variant="outline" className="text-[10px] py-4 uppercase tracking-widest font-black border-white/10 text-white/70 hover:text-white hover:bg-white/5">
+                                                📊 Ver Backtests & Auditoría Completa
+                                            </Button>
+                                        </Link>
+                                    </>
+                                ) : isActiveReal ? (
+                                    <>
+                                        <Link href={`/checkout/${bot.id}`} className="block w-full">
+                                            <Button 
+                                                size="lg" 
+                                                fullWidth 
+                                                className="text-xs py-5 uppercase tracking-widest font-black bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 hover:to-yellow-300 text-slate-950 shadow-xl shadow-amber-500/35 border-none transition-all hover:scale-[1.02] active:scale-[0.98]"
+                                            >
+                                                ⚡ Adquirir Licencia Real (${bot.price}€) →
+                                            </Button>
+                                        </Link>
+                                        <Link href={`/bots/${bot.name.toUpperCase().includes("ASIAN") ? ASIAN_DEMO_BOT_ID : GOLD_DEMO_BOT_ID}`} className="block">
+                                            <Button size="sm" fullWidth variant="outline" className="text-[10px] py-4 uppercase tracking-widest font-black border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/10">
+                                                🧪 Probar Versión Demo Primero ($1 / Gratis)
+                                            </Button>
+                                        </Link>
+                                        <Link href="/resultados" className="block">
                                             <Button size="sm" fullWidth variant="outline" className="text-[10px] py-4 uppercase tracking-widest font-black border-white/10 text-white/70 hover:text-white hover:bg-white/5">
                                                 📊 Ver Backtests & Auditoría Completa
                                             </Button>
@@ -818,7 +849,7 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                                         </div>
                                         <Link href={`/bots/${GOLD_DEMO_BOT_ID}`} className="block">
                                             <Button size="lg" fullWidth className="text-xs py-5 uppercase tracking-widest font-black bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 hover:from-amber-400 hover:to-yellow-300 text-slate-950 shadow-xl shadow-amber-500/25 border-none">
-                                                ⚡ Probar Versión Demo Gratis →
+                                                ⚡ Probar Versión Demo →
                                             </Button>
                                         </Link>
                                         <Link href="/bots" className="block">

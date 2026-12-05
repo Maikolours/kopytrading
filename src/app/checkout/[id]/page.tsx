@@ -13,8 +13,8 @@ export default async function CheckoutPage(props: any) {
 
     if (!bot) notFound();
 
-    // Sistema en revisión / Actualizando a nueva versión
-    if (true || bot.status !== "ACTIVE") {
+    // Bloquear solo bots que no estén activos
+    if (bot.status !== "ACTIVE") {
         const statusLabel = "En Revisión Técnica";
         const statusIcon = "⚙️";
         const statusDesc = bot.status === "MAINTENANCE"
@@ -93,11 +93,16 @@ export default async function CheckoutPage(props: any) {
                         </div>
 
                         {isDemo && (
-                            <div className="mt-4 p-3 rounded-xl bg-amber-500/5 border border-amber-500/20 flex items-center gap-3">
-                                <span className="text-amber-400 text-sm">⏱</span>
-                                <p className="text-[11px] text-amber-300/80 font-medium leading-relaxed">
-                                    Licencia de prueba válida por <strong className="text-amber-300">7 días</strong> en cuenta <strong className="text-amber-300">DEMO</strong> de MetaTrader 5 (fase promocional de 30 días finalizada tras el primer mes). Tras la prueba, podrás adquirir tu <strong className="text-amber-300">licencia anual</strong>.
-                                </p>
+                            <div className="mt-4 space-y-2.5">
+                                <div className="p-3 rounded-xl bg-amber-500/5 border border-amber-500/20 flex items-center gap-3">
+                                    <span className="text-amber-400 text-sm">⏱</span>
+                                    <p className="text-[11px] text-amber-300/80 font-medium leading-relaxed">
+                                        Licencia de prueba inmediata válida por <strong className="text-amber-300">7 días</strong> en cuenta <strong className="text-amber-300">DEMO</strong> de MetaTrader 5. Acceso directo sin esperar.
+                                    </p>
+                                </div>
+                                <a href="/academia" className="block p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-center text-[11px] text-emerald-300 hover:bg-emerald-500/20 transition-all font-bold">
+                                    🎓 ¿Prefieres conseguirla GRATIS? Completa los tests de la Academia →
+                                </a>
                             </div>
                         )}
                     </div>

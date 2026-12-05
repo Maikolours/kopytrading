@@ -108,6 +108,29 @@ export async function POST(req: Request) {
             }
         });
 
+        // También activar automáticamente ASIAN DEMO si no la tiene aún
+        const ASIAN_DEMO_ID = "cmx7mhb0c0000vhx4vgdkaaxr";
+        if (bot.id !== ASIAN_DEMO_ID) {
+            const asianBot = await prisma.botProduct.findUnique({ where: { id: ASIAN_DEMO_ID } });
+            if (asianBot) {
+                const existingAsian = await prisma.purchase.findFirst({
+                    where: { userId: user.id, botProductId: ASIAN_DEMO_ID }
+                });
+                if (!existingAsian) {
+                    await prisma.purchase.create({
+                        data: {
+                            userId: user.id,
+                            botProductId: asianBot.id,
+                            productKey: asianBot.productKey || "XAU-ASIAN",
+                            amount: 0,
+                            status: "TRIAL",
+                            expiresAt: expiresAt
+                        }
+                    });
+                }
+            }
+        }
+
         const licenseKey = `KP-${Math.random().toString(36).substring(2, 9).toUpperCase()}-${user.id.substring(0, 4).toUpperCase()}`;
 
         // Enviar correo de bienvenida con credenciales e instalador

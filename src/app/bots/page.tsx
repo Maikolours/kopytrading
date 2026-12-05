@@ -318,7 +318,7 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
                                             <div className="text-center py-1">
                                                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[9px] font-black uppercase tracking-widest mb-1.5 shadow-sm">
                                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                                                    <span>DESCARGA ABIERTA · 7 DÍAS DEMO</span>
+                                                    <span>7 DÍAS DEMO · $1 O GRATIS ACADEMIA</span>
                                                 </div>
                                                 <div className="text-[11px] font-black text-white uppercase tracking-wider italic">
                                                     {isAsian ? "Sesión Asia + Día (M1)" : "Escudo Techos/Suelos (M5)"}
@@ -330,7 +330,7 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
                                             <div className="flex flex-col gap-2 w-full">
                                                 <Link href={`/bots/${bot.id}`} className="w-full">
                                                     <Button size="sm" className="w-full font-black uppercase tracking-[0.1em] text-[10px] h-10 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 text-slate-950 hover:brightness-110 shadow-lg shadow-emerald-500/25 border-none">
-                                                        ⬇️ Descargar Demo Gratis
+                                                        ⚡ Activar Demo ($1 / Gratis) →
                                                     </Button>
                                                 </Link>
                                                 <Link href={`/bots/${bot.id}#especificaciones`} className="w-full">

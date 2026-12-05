@@ -96,7 +96,7 @@ export default function FreeTrialClaimCard({ userEmail, onTrialClaimed, onNextLe
             RECOMPENSA DE GRADUACIÓN DESBLOQUEADA
           </div>
           <h2 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
-            7 Días Gratis: MAIKO PRO GOLD CLIENT DEMO FIX
+            7 Días Gratis: MAIKO PRO GOLD YANE + ASIAN DEMO
           </h2>
           <p className="text-slate-300 text-sm md:text-base mt-2 leading-relaxed">
             ¡Enhorabuena! Has demostrado comprender la gestión de riesgo y la operativa en M5. Tu cupón de regalo del 100% de descuento (<strong>ACADEMIA100</strong>) está listo para activar tu licencia de 7 días en cuenta DEMO de MT5 sin coste alguno.
@@ -160,7 +160,7 @@ export default function FreeTrialClaimCard({ userEmail, onTrialClaimed, onNextLe
               className="w-full py-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black text-sm tracking-wide flex items-center justify-center gap-2 shadow-xl shadow-amber-500/25 transition-all transform hover:-translate-y-0.5 disabled:opacity-50 uppercase"
             >
               <Gift className="w-5 h-5 text-slate-950" />
-              {isLoading ? "Activando tu licencia..." : "Clica Aquí para Activar tu Mes Gratis"}
+              {isLoading ? "Activando tus licencias..." : "Clica Aquí para Activar tus 7 Días Gratis"}
             </button>
 
             <div className="pt-2 text-center space-y-1">

@@ -21,6 +21,7 @@ export default function AdminPage() {
     const [resettingAnalytics, setResettingAnalytics] = useState(false);
     const [customClientTag, setCustomClientTag] = useState("");
     const [copiedCustomLink, setCopiedCustomLink] = useState(false);
+    const [copiedVipLink, setCopiedVipLink] = useState(false);
     const [metrics, setMetrics] = useState<any>(null);
     const [loadingMetrics, setLoadingMetrics] = useState(true);
     
@@ -1174,29 +1175,63 @@ export default function AdminPage() {
                             <p className="text-xs text-text-muted">
                                 Escribe el nombre de un cliente, post o red social (ej: <code className="text-brand-light">instagram_bio</code>, <code className="text-brand-light">carlos_trading</code>, <code className="text-brand-light">facebook_post</code>). Cuando entren por ese enlace, sabrás al instante quién es y qué está viendo.
                             </p>
-                            <div className="flex flex-col sm:flex-row items-center gap-3">
+                            <div className="space-y-3">
                                 <input 
                                     type="text" 
-                                    placeholder="Nombre del cliente o campaña (ej: carlos_trading)" 
+                                    placeholder="Nombre del cliente o campaña (ej: instagram_bio, tiktok_video1, carlos_trading)" 
                                     value={customClientTag}
                                     onChange={(e) => setCustomClientTag(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ""))}
-                                    className="w-full sm:w-80 px-4 py-2 bg-black/60 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-brand"
+                                    className="w-full px-4 py-2.5 bg-black/60 border border-white/15 rounded-xl text-sm text-white focus:outline-none focus:border-brand"
                                 />
-                                <div className="flex-1 w-full bg-black/40 border border-white/10 px-4 py-2 rounded-xl text-xs text-brand-light font-mono truncate">
-                                    {`https://www.kopytrading.com/?cliente=${customClientTag || "carlos_trading"}`}
+
+                                {/* Opción 1: Enlace VIP Demo Gratis */}
+                                <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/40 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                                    <div className="flex-1 min-w-0">
+                                        <div className="text-[10px] font-black uppercase tracking-widest text-emerald-300 mb-1">
+                                            🎁 ENLACE VIP DEMO GRATIS (SIN PAYPAL DE 1€ NI ACADEMIA · ACTIVA YANE + ASIAN)
+                                        </div>
+                                        <div className="bg-black/50 border border-emerald-400/20 px-3 py-2 rounded-lg text-xs text-emerald-200 font-mono truncate">
+                                            {`https://www.kopytrading.com/demo-vip?cliente=${customClientTag || "instagram_vip"}`}
+                                        </div>
+                                    </div>
+                                    <Button 
+                                        onClick={() => {
+                                            const url = `https://www.kopytrading.com/demo-vip?cliente=${customClientTag || "instagram_vip"}`;
+                                            navigator.clipboard.writeText(url);
+                                            setCopiedVipLink(true);
+                                            setTimeout(() => setCopiedVipLink(false), 2500);
+                                        }}
+                                        size="sm"
+                                        className="shrink-0 w-full sm:w-auto bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black border-none hover:brightness-110"
+                                    >
+                                        {copiedVipLink ? "✅ ¡Enlace VIP Copiado!" : "🎁 Copiar Enlace VIP Gratis"}
+                                    </Button>
                                 </div>
-                                <Button 
-                                    onClick={() => {
-                                        const url = `https://www.kopytrading.com/?cliente=${customClientTag || "carlos_trading"}`;
-                                        navigator.clipboard.writeText(url);
-                                        setCopiedCustomLink(true);
-                                        setTimeout(() => setCopiedCustomLink(false), 2500);
-                                    }}
-                                    size="sm"
-                                    className="shrink-0 w-full sm:w-auto"
-                                >
-                                    {copiedCustomLink ? "✅ ¡Copiado!" : "📋 Copiar Enlace"}
-                                </Button>
+
+                                {/* Opción 2: Enlace Web Normal */}
+                                <div className="p-3.5 rounded-xl bg-black/30 border border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                                    <div className="flex-1 min-w-0">
+                                        <div className="text-[10px] font-bold uppercase tracking-widest text-text-muted mb-1">
+                                            🌐 ENLACE WEB NORMAL (PORTADA PÚBLICA CON RASTREO)
+                                        </div>
+                                        <div className="bg-black/40 border border-white/10 px-3 py-2 rounded-lg text-xs text-brand-light font-mono truncate">
+                                            {`https://www.kopytrading.com/?cliente=${customClientTag || "carlos_trading"}`}
+                                        </div>
+                                    </div>
+                                    <Button 
+                                        onClick={() => {
+                                            const url = `https://www.kopytrading.com/?cliente=${customClientTag || "carlos_trading"}`;
+                                            navigator.clipboard.writeText(url);
+                                            setCopiedCustomLink(true);
+                                            setTimeout(() => setCopiedCustomLink(false), 2500);
+                                        }}
+                                        size="sm"
+                                        variant="outline"
+                                        className="shrink-0 w-full sm:w-auto"
+                                    >
+                                        {copiedCustomLink ? "✅ ¡Copiado!" : "📋 Copiar Enlace Web"}
+                                    </Button>
+                                </div>
                             </div>
                         </div>
 
