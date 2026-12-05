@@ -861,10 +861,11 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                                 )}
                             </div>
 
-                            <div className="mt-8 flex items-center justify-center gap-4 grayscale opacity-30">
-                                <div className="text-[10px] font-black text-white uppercase tracking-tighter">Secure Payment via</div>
-                                <div className="w-16 h-4 bg-white/20 rounded-sm"></div>
-                                <div className="w-16 h-4 bg-white/20 rounded-sm"></div>
+                            <div className="mt-8 pt-4 border-t border-white/5 flex flex-wrap items-center justify-center gap-2 text-[10px] text-slate-400">
+                                <span className="font-bold uppercase tracking-wider">?? Pago Seguro:</span>
+                                <span className="px-2.5 py-1 rounded-md bg-[#003087]/30 border border-[#0070ba]/40 text-[#7cc4ff] font-black tracking-wide">PayPal</span>
+                                <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-200 font-bold tracking-wide">Visa / Mastercard</span>
+                                <span className="px-2 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 font-bold">SSL</span>
                             </div>
                         </div>
                     </div>
