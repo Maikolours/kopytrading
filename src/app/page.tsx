@@ -216,7 +216,7 @@ export default function Home() {
                 </div>
 
                 <div className="rounded-xl overflow-hidden border border-white/10 bg-black/50 p-1">
-                  <img src="/images/backtests/backtest_2026_curva.png" alt="Backtest MAIKO PRO GOLD YANE 2026" className="w-full h-48 sm:h-56 object-contain rounded-lg" />
+                  <img src="/images/backtests/backtest_2026_curva.png" alt="Backtest MAIKO PRO GOLD YANE 2026" width={1024} height={310} fetchPriority="high" className="w-full h-48 sm:h-56 object-contain rounded-lg" />
                 </div>
 
                 <div className="grid grid-cols-3 gap-3 text-center">
@@ -262,7 +262,7 @@ export default function Home() {
                 </div>
 
                 <div className="rounded-xl overflow-hidden border border-white/10 bg-black/50 p-1">
-                  <img src="/images/backtests/backtest_asian_2y_curva.png" alt="Backtest 2 Años MAIKO PRO ASIAN v1 2025-2026" className="w-full h-48 sm:h-56 object-contain rounded-lg" />
+                  <img src="/images/backtests/backtest_asian_2y_curva.png" alt="Backtest 2 Años MAIKO PRO ASIAN v1 2025-2026" width={1024} height={286} className="w-full h-48 sm:h-56 object-contain rounded-lg" />
                 </div>
 
                 <div className="grid grid-cols-3 gap-3 text-center">

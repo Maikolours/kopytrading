@@ -156,9 +156,6 @@ export default function RootLayout({
                 "isPartOf": {
                   "@id": "https://www.kopytrading.com/#website"
                 },
-                "breadcrumb": {
-                  "@id": "https://www.kopytrading.com/#breadcrumb"
-                },
                 "about": [
                   {
                     "@type": "Thing",
@@ -191,30 +188,26 @@ export default function RootLayout({
                 ]
               },
               {
-                "@type": "BreadcrumbList",
-                "@id": "https://www.kopytrading.com/#breadcrumb",
-                "itemListElement": [
-                  {
-                    "@type": "ListItem",
-                    "position": 1,
-                    "name": "Inicio",
-                    "item": "https://www.kopytrading.com"
-                  }
-                ]
-              },
-              {
                 "@type": "SoftwareApplication",
                 "@id": "https://www.kopytrading.com/#software",
                 "name": "KopyTrading MT5 Expert Advisors",
                 "applicationCategory": "FinanceApplication",
                 "operatingSystem": "Windows, MetaTrader 5",
                 "url": "https://www.kopytrading.com/bots",
-                "description": "Sistemas de trading automático cuantitativo para MetaTrader 5.",
+                "description": "Sistemas de trading automático cuantitativo para MetaTrader 5 (MAIKO PRO GOLD YANE v11.35 y MAIKO PRO ASIAN v1).",
                 "offers": {
-                  "@type": "AggregateOffer",
+                  "@type": "Offer",
+                  "price": "1.00",
                   "priceCurrency": "EUR",
-                  "lowPrice": "0",
-                  "highPrice": "299"
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://www.kopytrading.com/bots"
+                },
+                "aggregateRating": {
+                  "@type": "AggregateRating",
+                  "ratingValue": "4.9",
+                  "ratingCount": "28",
+                  "bestRating": "5",
+                  "worstRating": "1"
                 }
               }
             ]
