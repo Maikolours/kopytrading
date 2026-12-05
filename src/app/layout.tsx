@@ -254,10 +254,10 @@ export default function RootLayout({
                   <div className="space-y-4">
                     <h4 className="text-white font-bold text-sm uppercase tracking-widest">Sistemas</h4>
                     <ul className="space-y-2 text-xs text-text-muted">
-                      <li><Link href="/bots/cmn9hf8yc0000vhbcq9hbxk0j" className="hover:text-accent transition-colors">MAIKO PRO GOLD CLIENT DEMO FIX</Link></li>
-                      <li><Link href="/bots/cmn9hf9440001vhbclffx9no6" className="hover:text-accent transition-colors">MAIKO PRO GOLD REAL FIX</Link></li>
-                      <li><Link href="/bots/cmn9hf9800002vhbc5rky6dx8" className="hover:text-accent transition-colors">MAIKO PRO GOLD CENT FIX</Link></li>
-                      <li><Link href="/bots/cmn9hf9bm0003vhbckaamkqal" className="hover:text-accent transition-colors">MAIKO PRO BTC</Link></li>
+                      <li><Link href="/bots/cmn9hf8yc0000vhbcq9hbxk0j" className="hover:text-accent transition-colors">MAIKO PRO GOLD YANE DEMO v11.35 (M5)</Link></li>
+                      <li><Link href="/bots/cmx7mhb0c0000vhx4vgdkaaxr" className="hover:text-accent transition-colors">MAIKO PRO ASIAN DEMO v1 (M1)</Link></li>
+                      <li><Link href="/bots/cmn9hf9440001vhbclffx9no6" className="hover:text-accent transition-colors">MAIKO PRO GOLD YANE REAL v11.35 (M5)</Link></li>
+                      <li><Link href="/bots/cmx7mhb6f0001vhx4dyhx8e4a" className="hover:text-accent transition-colors">MAIKO PRO ASIAN REAL v1 (M1)</Link></li>
                       <li><Link href="/bots" className="hover:text-accent transition-colors font-semibold text-accent/80">Todos los Bots →</Link></li>
                     </ul>
                   </div>

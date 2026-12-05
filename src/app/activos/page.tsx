@@ -15,7 +15,7 @@ export const revalidate = 0;
 const ASSETS = [
   { 
     id: "XAUUSD", 
-    name: "MAIKO PRO GOLD FIX 🏆", 
+    name: "MAIKO PRO GOLD YANE v11.35 🏆", 
     desc: "Nuestro algoritmo estrella de alta precisión en ORO (XAUUSD). Ejecución milimétrica de ondas institucionales y acción del precio en M5.", 
     icon: "🟡",
     stats: "M5 | Scalping Institucional",
@@ -35,7 +35,7 @@ const ASSETS = [
   },
   { 
     id: "XAUUSD-CENT", 
-    name: "MAIKO PRO GOLD CENT FIX 🪙", 
+    name: "MAIKO PRO ASIAN v1 🪙", 
     desc: "Diseñado para cuentas Micro y CENT en ORO (XAUUSD). Ideal para empezar con bajo capital y riesgo ultra-controlado.", 
     icon: "🪙",
     stats: "M5 | Cuentas Micro/Cent",

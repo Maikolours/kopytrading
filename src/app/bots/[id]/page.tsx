@@ -475,7 +475,7 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                                     <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/40 shadow-2xl p-1">
                                         <img 
                                             src="/images/backtests/backtest_2026_curva.png" 
-                                            alt="Curva de Balance y Patrimonio MAIKO PRO GOLD 2026" 
+                                            alt="Curva de Balance y Patrimonio MAIKO PRO GOLD YANE v11.35 2026" 
                                             className="w-full h-auto rounded-xl object-contain hover:scale-[1.01] transition-transform duration-300"
                                         />
                                     </div>
@@ -489,7 +489,7 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                                     <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/40 shadow-2xl p-1">
                                         <img 
                                             src="/images/backtests/backtest_2026_informe.png" 
-                                            alt="Informe de Rendimiento MAIKO PRO GOLD 2026" 
+                                            alt="Informe de Rendimiento MAIKO PRO GOLD YANE v11.35 2026" 
                                             className="w-full h-auto rounded-xl object-contain hover:scale-[1.01] transition-transform duration-300"
                                         />
                                     </div>
@@ -503,7 +503,7 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                                     <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/40 shadow-2xl p-1">
                                         <img 
                                             src="/images/backtests/backtest_monte_carlo.png" 
-                                            alt="Simulación Monte Carlo MAIKO PRO GOLD 2026" 
+                                            alt="Simulación Monte Carlo MAIKO PRO GOLD YANE v11.35 2026" 
                                             className="w-full h-auto rounded-xl object-contain hover:scale-[1.01] transition-transform duration-300"
                                         />
                                     </div>
@@ -517,7 +517,7 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                                     <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/40 shadow-2xl p-1">
                                         <img 
                                             src="/images/backtests/backtest_stress_testing.png" 
-                                            alt="Pruebas de Estrés Institucional MAIKO PRO GOLD 2026" 
+                                            alt="Pruebas de Estrés Institucional MAIKO PRO GOLD YANE v11.35 2026" 
                                             className="w-full h-auto rounded-xl object-contain hover:scale-[1.01] transition-transform duration-300"
                                         />
                                     </div>

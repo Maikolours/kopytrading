@@ -10,7 +10,7 @@ import { FoundersLicenseCounter } from "@/components/FoundersLicenseCounter";
 
 export const metadata: Metadata = {
   title: "Maiko Algorithms | Marketplace de Bots de Trading MT5",
-  description: "Catálogo oficial de algoritmos cuantitativos para MetaTrader 5: MAIKO PRO GOLD REAL FIX, MAIKO PRO GOLD CENT FIX y MAIKO PRO GOLD CLIENT DEMO FIX. Alta precisión en gráfico M5.",
+  description: "Catálogo oficial de algoritmos cuantitativos para MetaTrader 5: MAIKO PRO GOLD YANE v11.35 (M5) y MAIKO PRO ASIAN v1 (M1) y MAIKO PRO GOLD YANE DEMO v11.35 y MAIKO PRO ASIAN DEMO v1. Alta precisión en gráfico M5.",
   alternates: {
     canonical: "https://www.kopytrading.com/bots",
   },

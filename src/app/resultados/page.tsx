@@ -526,7 +526,7 @@ export default function ResultadosPage() {
                                 </p>
                             </div>
                             <div className="bg-white/[0.02] p-4 rounded-xl border border-white/5">
-                                <h4 className="text-[11px] font-black text-amber-400 uppercase tracking-wider mb-1.5">2. Filtro Techos & Suelos M15/H1</h4>
+                                <h4 className="text-[11px] font-black text-amber-400 uppercase tracking-wider mb-1.5">2. Filtro Dinámico de Zonas Institucionales</h4>
                                 <p className="text-xs text-text-muted font-light leading-relaxed">
                                     Bloquea compras en techos estructurales y ventas en suelos mayores para evitar quedar atrapado en extremos del rango diario.
                                 </p>
@@ -731,7 +731,7 @@ export default function ResultadosPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto mb-12">
                         {[
                             { id: 1, src: "/images/testimonials/resultado_1.jpg", label: "MAIKO Operativo", type: "Demo", name: "David G." },
-                            { id: 2, src: "/images/testimonials/resultado_2.jpg", label: "MAIKO PRO GOLD HUD", type: "Demo", name: "Javier R." },
+                            { id: 2, src: "/images/testimonials/resultado_2.jpg", label: "MAIKO PRO GOLD YANE HUD", type: "Demo", name: "Javier R." },
                             { id: 3, src: "/images/testimonials/resultado_3.mp4", label: "Historial Auditado", type: "Demo", name: "Laura M." },
                             { id: 4, src: "/images/testimonials/resultado_4.mp4", label: "Ejecución en Directo", type: "Demo", name: "Carlos T." }
                         ].map((item) => (

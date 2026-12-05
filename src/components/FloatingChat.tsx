@@ -5,19 +5,19 @@ import { useState, useRef, useEffect } from "react";
 const BOT_RESPONSES: { keywords: string[]; response: string }[] = [
     {
         keywords: ["hola", "hello", "buenas", "hey", "qué tal", "que tal", "saludos"],
-        response: `¡Hola! Soy KopyBot 🤖, el asistente experto de KopyTrading. Puedo ayudarte con consultas técnicas sobre nuestros algoritmos **MAIKO PRO GOLD** (en M5), **MAIKO CENT** (M5), **MAIKO DEMO** (M5), MetaTrader 5, VPS, brokers y gestión de riesgo. ¿En qué te puedo ayudar?`
+        response: `¡Hola! Soy KopyBot 🤖, el asistente experto de KopyTrading. Puedo ayudarte con consultas sobre nuestros dos algoritmos oficiales en Oro (XAUUSD): **MAIKO PRO GOLD YANE v11.35** (M5) y **MAIKO PRO ASIAN v1** (M1), versiones Demo y Real, MetaTrader 5, VPS y gestión de riesgo. ¿En qué te puedo ayudar?`
     },
     {
         keywords: ["recomiendas", "recomienda", "empezar", "primer bot", "cuál compro", "cual compro", "para principiante", "soy nuevo", "nunca he", "novato", "recomendación", "mejor para"],
         response: `🏆 **Nuestra recomendación según tu perfil:**
 
-1. **Si quieres probar gratis sin arriesgar dinero hoy mismo**: Activa **MAIKO PRO GOLD CLIENT DEMO FIX** 💜 por solo 1€ (o gratis con cupón) durante 7 días en cuenta DEMO de MT5 en gráfico de M5.
+1. **Si quieres probar sin arriesgar dinero hoy mismo**: Activa nuestras versiones Demo de 7 días (**MAIKO PRO GOLD YANE DEMO v11.35** en M5 o **MAIKO PRO ASIAN DEMO v1** en M1) por solo **1€** en PayPal, o **100% GRATIS** completando nuestra Academia.
 
-2. **Si quieres empezar con poco capital en cuenta real ($50 - $100)**: **MAIKO PRO GOLD CENT FIX** ⚡. Opera en cuentas CENT de MT5 en gráfico de M5.
+2. **Si buscas precisión en Oro (M5)**: **MAIKO PRO GOLD YANE REAL v11.35** 🏆 (PF 3.98 auditado).
 
-3. **Si vas a operar con cuenta Real estándar ($500 - $1.000)**: **MAIKO PRO GOLD REAL FIX** 🏆 (Disponible en gráfico M5).
+3. **Si buscas operativa de alta frecuencia en sesión asiática y modo día (M1)**: **MAIKO PRO ASIAN REAL v1** ⚡ (2 años auditados · 0.00% riesgo de ruina).
 
-🔥 *¡Aprovecha la Oferta de Lanzamiento Oficial con 60% de DESCUENTO (100€ en vez de 250€) durante los primeros 15 días!*`
+🔥 *¡Oferta de Diciembre: -50% DTO (**150€** en vez de 299€) en ambas licencias REAL!*`
     },
     {
         keywords: ["cuándo abre", "cuando abre", "no opera", "operacion", "operación", "señal", "esperar", "cuánto tiempo", "cuanto tiempo", "no hace nada", "no abre nada", "lleva dias", "lleva días", "no mete", "cero operaciones", "ninguna operacion", "esperando"],
@@ -32,34 +32,23 @@ Ten paciencia, el algoritmo está protegiendo tu capital.`
     },
     {
         keywords: ["ametralladora", "xauusd", "oro", "gold", "maiko gold", "pro gold"],
-        response: `🏆 **MAIKO PRO GOLD REAL FIX (XAUUSD)** — El algoritmo estrella
+        response: `🏆 **Nuestros 2 Algoritmos Oficiales en Oro (XAUUSD):**
 
-• Temporalidad: **M5** (Gráfico de 5 Minutos en el Oro)
-• Estrategia: Scalping de precisión institucional + Hedge Inteligente
-• Horario: 09h - 19h (hora broker)
-• Capital mínimo sugerido: $500 - $1.000 (0.01 lotes por cada 1.000$)
-• Riesgo: Controlado con Stop Loss de Equidad (15%) y Pausa de 120 min
+1. **MAIKO PRO GOLD YANE v11.35** — Temporalidad **M5** (Precisión institucional y protección automática de capital).
+2. **MAIKO PRO ASIAN v1** — Temporalidad **M1** (Motor de sesión asiática y modo día con 2 años auditados y 0.00% riesgo de ruina).
 
-🚀 **Próximo Lanzamiento Oficial:**
-🔥 **Oferta Especial:** **100€** (50% de descuento sobre el precio regular de 200€) para las primeras 50 licencias.
-
-🎁 **¿Quieres probarlo hoy mismo?** Puedes activar ya la versión DEMO FIX en M5 por 1€ (o gratis con cupón) durante 7 días.`
+🔥 **Oferta Diciembre (-50%):** **150€** cada licencia REAL *(precio regular 299€)*.
+🎁 **Versión DEMO (7 días):** **1€** por PayPal o **GRATIS** completando la Academia.`
     },
     {
         keywords: ["cent", "micro", "bajo capital", "50$", "100$", "cuenta cent", "cuentas cent"],
-        response: `⚡ **MAIKO PRO GOLD CENT FIX** — Ideal para bajos capitales
-
-• Diseñado específicamente para cuentas **Micro / CENT** en MetaTrader 5 (Gráfico de **M5**).
-• Te permite operar con **$50 a $100 reales**, ya que en la cuenta CENT $100 equivalen a 10.000 centavos.
-• Mantiene exactamente la misma lógica matemática del bot estrella MAIKO GOLD adaptada a la precisión de micro-lotes.
-
-🚀 **Próximo Lanzamiento Oficial** por solo **100€** (Antes 200€).`
+        response: `⚡ Actualmente trabajamos en exclusiva con nuestros dos sistemas principales en Oro (XAUUSD): **MAIKO PRO GOLD YANE v11.35 (M5)** y **MAIKO PRO ASIAN v1 (M1)** en sus versiones Demo y Real. Puedes probar ambos en cuenta Demo durante 7 días por 1€ o gratis en la Academia.`
     },
     {
         keywords: ["bitcoin", "btc", "crypto", "cripto", "storm"],
         response: `₿ **MAIKO SNIPER PRO BTC (BTCUSD)** — Volatilidad Cripto
 
-• Temporalidad: **M30 / H1**
+• Estado: **En laboratorio de pruebas**
 • Estrategia: Breakout & Inercia de volatilidad en Bitcoin
 • Capital mínimo: $1.500 - $2.000
 • Riesgo: Medio-Alto (debido a la gran volatilidad del Bitcoin)
@@ -69,16 +58,16 @@ Ideal para diversificar tu portafolio junto con el bot de Oro.`
     },
     {
         keywords: ["precio", "cuánto cuesta", "cuanto cuesta", "costo", "coste", "oferta", "descuento", "septiembre", "comprar", "pagar", "licencia", "pago"],
-        response: `💰 **Precios y Oferta de Lanzamiento:**
+        response: `💰 **Precios Oficiales (Oferta Diciembre):**
 
-🚀 **LANZAMIENTO OFICIAL CON -60% DESCUENTO (OFERTA 15 DÍAS):**
-• **MAIKO PRO GOLD REAL FIX**: **100€** *(Precio regular 250€)*
-• **MAIKO PRO GOLD CENT FIX**: **100€** *(Precio regular 250€)*
+🔥 **LICENCIAS REALES (-50% DTO):**
+• **MAIKO PRO GOLD YANE REAL v11.35 (M5)**: **150€** *(Precio regular 299€)*
+• **MAIKO PRO ASIAN REAL v1 (M1)**: **150€** *(Precio regular 299€)*
 
-💜 **DISPONIBLE HOY MISMO EN PRUEBA:**
-• **MAIKO PRO GOLD CLIENT DEMO FIX**: **1€ (o Gratis con Cupón)** por **7 días de prueba** en cuenta DEMO de MT5 (en gráfico M5).
+🎁 **PRUEBAS DEMO (7 DÍAS EN MT5):**
+• **MAIKO PRO GOLD YANE DEMO v11.35 (M5)** y **MAIKO PRO ASIAN DEMO v1 (M1)**: **1€** en PayPal o **100% GRATIS** completando la Academia.
 
-Las licencias oficiales incluirán soporte técnico, guías PDF y **actualizaciones futuras 100% gratuitas** desde tu panel.`
+Las licencias oficiales incluyen panel de control remoto, guías PDF y **actualizaciones gratuitas** desde tu dashboard.`
     },
     {
         keywords: ["vps", "servidor", "cloud", "siempre encendido", "apago el ordenador", "se apaga", "nube", "contabo", "hosting", "computadora", "vps servidor"],
@@ -123,7 +112,7 @@ El bot está encriptado y se vincula directamente a tu número de Cuenta MetaTra
     },
     {
         keywords: ["gratis", "demo", "trial", "mes gratis", "free", "prueba", "7 dias", "7 días", "30 dias", "30 días", "trial 7"],
-        response: `💜 **Prueba MAIKO PRO GOLD DEMO en M5 hoy mismo:**
+        response: `💜 **Prueba MAIKO PRO GOLD YANE DEMO (M5) y MAIKO PRO ASIAN DEMO (M1) hoy mismo:**
 
 Tras concluir el primer mes de lanzamiento oficial, la nueva oferta disponible es de **7 días de prueba completa por solo 1€** en cualquier cuenta DEMO de MetaTrader 5 en gráfico de **M5** (o 100% gratis con el cupón de graduación de Kopytrading Academy).
 

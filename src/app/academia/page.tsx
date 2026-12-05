@@ -198,7 +198,7 @@ export default function AcademiaDashboardPage() {
                       <span className="text-xs font-black text-white">Graduación Oficial de la Academia</span>
                     </div>
                     <p className="text-xs text-slate-200 font-light leading-relaxed">
-                      ¡Enhorabuena! Has superado todas las evaluaciones y completado el temario formativo. Tu <strong>Licencia Demo de 7 días de MAIKO PRO GOLD</strong> ya está activada y lista en tu panel de control.
+                      ¡Enhorabuena! Has superado todas las evaluaciones y completado el temario formativo. Tu <strong>Licencia Demo de 7 días de MAIKO PRO GOLD YANE v11.35 y MAIKO PRO ASIAN v1</strong> ya está activada y lista en tu panel de control.
                     </p>
                   </div>
                 </div>
@@ -278,7 +278,7 @@ export default function AcademiaDashboardPage() {
                     <span className="text-[10px] font-bold uppercase text-emerald-400">Cupón 100% OFF</span>
                   </div>
                   <h3 className="text-lg md:text-xl font-black text-white">
-                    Desbloquea 7 Días Gratis de MAIKO PRO GOLD CLIENT DEMO FIX
+                    Desbloquea 7 Días Gratis de MAIKO PRO GOLD YANE DEMO v11.35 + MAIKO PRO ASIAN DEMO v1
                   </h3>
                   <p className="text-xs md:text-sm text-slate-300 max-w-2xl leading-relaxed">
                     Completa todas las lecciones y supera los cuestionarios para desbloquear tu código de descuento del 100% para activar el bot en cuenta DEMO de MT5 (en gráfico M5).
@@ -314,7 +314,7 @@ export default function AcademiaDashboardPage() {
                     <span className="text-[10px] font-bold uppercase text-emerald-400">Cupón ACADEMIA100 Canjeado</span>
                   </div>
                   <h3 className="text-lg md:text-xl font-black text-white">
-                    MAIKO PRO GOLD CLIENT DEMO FIX está listo en tu panel
+                    MAIKO PRO GOLD YANE DEMO v11.35 + MAIKO PRO ASIAN DEMO v1 está listo en tu panel
                   </h3>
                   <p className="text-xs md:text-sm text-slate-300 max-w-2xl leading-relaxed">
                     Has completado las 15 lecciones con éxito. Ya puedes ingresar a tu panel de usuario para descargar el bot (.EX5) y el manual de configuración técnica en MetaTrader 5.

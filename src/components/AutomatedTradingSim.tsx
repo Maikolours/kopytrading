@@ -35,7 +35,7 @@ export function AutomatedTradingSim() {
             const possibleLogs = [
                 "[INFO] Updating Trailing Stop: +$2.50",
                 "[EXEC] Break Even Activated on Buy Order ticket #894231",
-                "[SCAN] EMA Alignment Detected. Wait for RSI.",
+                "[SCAN] Estructura Institucional Detectada. Validando Liquidez.",
                 "[INFO] Spread optimal: 0.8 pips",
                 "[EXEC] Buy XAUUSD @ 2050.40 | Lote 0.01",
                 "[SYS] Memory usage: 45MB - All systems nominal.",

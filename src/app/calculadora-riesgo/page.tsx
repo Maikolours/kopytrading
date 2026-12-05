@@ -473,7 +473,7 @@ export default function CalculadoraRiesgoPage() {
                 3. Integración con Robots de Trading y Expert Advisors (EAs)
               </h3>
               <p className="text-text-muted leading-relaxed text-sm">
-                Al utilizar nuestros robots en MetaTrader 5 (como <em>MAIKO PRO GOLD</em> o <em>MAIKO YEN GHOST</em>), el parámetro de <code>LotSize</code> se ajusta automáticamente o manualmente respetando los valores generados por esta calculadora. Esto evita que el bot abra posiciones desproporcionadas cuando se presentan aperturas de mercado con alta volatilidad.
+                Al utilizar nuestros robots en MetaTrader 5 (como <em>MAIKO PRO GOLD YANE v11.35</em> o <em>MAIKO YEN GHOST</em>), el parámetro de <code>LotSize</code> se ajusta automáticamente o manualmente respetando los valores generados por esta calculadora. Esto evita que el bot abra posiciones desproporcionadas cuando se presentan aperturas de mercado con alta volatilidad.
               </p>
             </article>
 

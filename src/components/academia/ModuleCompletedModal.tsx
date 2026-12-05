@@ -60,7 +60,7 @@ export default function ModuleCompletedModal({
               ✓ LICENCIA DEMO DE 7 DÍAS ACTIVADA
             </span>
             <span className="text-sm font-bold text-white block">
-              MAIKO PRO GOLD CLIENT DEMO FIX
+              MAIKO PRO GOLD YANE DEMO v11.35 + MAIKO PRO ASIAN DEMO v1
             </span>
             <p className="text-[11px] text-slate-300">
               Tu archivo ejecutable (.EX5) y el manual institucional en PDF ya están listos para descargar en tu panel de control.
