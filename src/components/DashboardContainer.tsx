@@ -169,7 +169,7 @@ export function DashboardContainer({ purchases }: DashboardContainerProps) {
         });
     }, [categoryGroups, activeCategory]);
 
-    // Separar licencias activas de inactivas / no sincronizadas / ocultas
+    // Separar licencias activas (ONLINE ahora mismo) de inactivas (OFFLINE / expiradas / ocultas)
     const { activePurchases, inactivePurchases } = useMemo(() => {
         const raw = activeCategoryPurchases;
         const active: any[] = [];
@@ -177,22 +177,24 @@ export function DashboardContainer({ purchases }: DashboardContainerProps) {
 
         raw.forEach(p => {
             const isManuallyHidden = hiddenBotIds.includes(p.id);
-            const hasActivity = !!p.lastSync || (p.balance && Number(p.balance) > 0) || (p.activePositions && p.activePositions.length > 0);
+            const isOnline = !!p.lastSync && (Math.abs(Date.now() - new Date(p.lastSync).getTime()) < 300000);
             const isExpired = p.expiresAt && new Date(p.expiresAt).getTime() < Date.now();
 
-            if (isManuallyHidden) {
-                inactive.push(p);
-            } else if (!hasActivity || isExpired) {
+            if (isManuallyHidden || !isOnline || isExpired) {
                 inactive.push(p);
             } else {
                 active.push(p);
             }
         });
 
-        // Si todas las licencias están en "inactivas" (ej: usuario nuevo que aún no conecta MT5),
-        // mostramos todas en activas para no dejar la vista vacía.
-        if (active.length === 0 && inactive.length > 0) {
-            return { activePurchases: inactive, inactivePurchases: [] };
+        // Si el usuario es nuevo y nunca ha sincronizado ningún bot todavía,
+        // mostramos sus licencias no expiradas ni ocultas para que pueda descargar/configurar su bot.
+        const anyEverSynced = raw.some(p => !!p.lastSync);
+        if (active.length === 0 && !anyEverSynced && inactive.length > 0) {
+            const freshVisible = inactive.filter(p => !hiddenBotIds.includes(p.id) && !(p.expiresAt && new Date(p.expiresAt).getTime() < Date.now()));
+            if (freshVisible.length > 0) {
+                return { activePurchases: freshVisible, inactivePurchases: inactive.filter(p => !freshVisible.includes(p)) };
+            }
         }
 
         return { activePurchases: active, inactivePurchases: inactive };
@@ -265,7 +267,7 @@ export function DashboardContainer({ purchases }: DashboardContainerProps) {
                                                         : "text-white/40 hover:text-white"
                                                 }`}
                                             >
-                                                Otras / Inactivas ({inactivePurchases.length})
+                                                Inactivas ({inactivePurchases.length})
                                             </button>
                                             <button
                                                 type="button"
