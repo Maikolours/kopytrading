@@ -82,15 +82,12 @@ function CheckoutFormContent({ bot }: { bot: any }) {
         }
     }, [searchParams]);
 
-    const isFree = promoCode.trim().toUpperCase() === "MAIKOFREE" || 
-                   promoCode.trim().toUpperCase() === "ACADEMIA100" || 
-                   promoCode.trim().toUpperCase() === "ACADEMIAPRO" || 
-                   promoCode.trim().toUpperCase() === "GOLD100" || 
-                   promoCode.trim().toUpperCase() === "SIMULACION" || 
-                   promoCode.trim().toUpperCase() === "VIPDEMO" || 
-                   promoCode.trim().toUpperCase() === "PRUEBA" || 
-                   promoCode.trim().toUpperCase() === "TEST" || 
-                   email.toLowerCase().trim() === "viajaconsakura@gmail.com";
+    const isDemoBot = (bot.name || "").toUpperCase().includes("DEMO");
+    const isFree = email.toLowerCase().trim() === "viajaconsakura@gmail.com" ||
+                   (isDemoBot && (
+                       promoCode.trim().toUpperCase() === "ACADEMIA100" ||
+                       promoCode.trim().toUpperCase() === "VIPDEMO"
+                   ));
 
     const paypalButtonStyle = useMemo<any>(() => ({
         layout: "vertical",
@@ -207,7 +204,7 @@ function CheckoutFormContent({ bot }: { bot: any }) {
                                 onClick={() => setShowPromo(true)}
                                 className="text-[11px] text-brand-light/70 hover:text-brand-light transition-colors underline font-medium pl-1 cursor-pointer"
                             >
-                                ¿Tienes un cupón o código de simulación?
+                                ¿Tienes un código promocional VIP?
                             </button>
                         ) : (
                             <div className="space-y-2 animate-in fade-in duration-300">
@@ -216,7 +213,7 @@ function CheckoutFormContent({ bot }: { bot: any }) {
                                     type="text"
                                     value={promoCode}
                                     onChange={e => setPromoCode(e.target.value)}
-                                    placeholder="Ej: MAIKOFREE o SIMULACION"
+                                    placeholder="Introduce tu código promocional VIP"
                                     className="w-full bg-surface-light/40 border border-brand/30 rounded-2xl px-5 py-3 text-white placeholder:text-text-muted/40 uppercase tracking-widest text-xs focus:outline-none focus:ring-2 focus:ring-brand/40 font-mono"
                                 />
                             </div>

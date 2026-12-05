@@ -287,8 +287,7 @@ function DemoVipContent() {
                                     <div className="flex flex-wrap gap-2 pt-1">
                                         {lic.ex5FilePath && (
                                             <a
-                                                href={lic.ex5FilePath}
-                                                download
+                                                href={`/api/download/${lic.licenseKey}?type=ex5`}
                                                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition-all"
                                             >
                                                 ⬇️ Descargar Bot (.EX5)

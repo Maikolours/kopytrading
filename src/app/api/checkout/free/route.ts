@@ -4,8 +4,10 @@ import bcrypt from "bcryptjs";
 import { sendWelcomeEmail } from "@/lib/email";
 
 const GOLD_DEMO_BOT_ID = "cmn9hf8yc0000vhbcq9hbxk0j";
+const ASIAN_DEMO_BOT_ID = "cmx7mhb0c0000vhx4vgdkaaxr";
 const DEVELOPER_EMAILS = ["viajaconsakura@gmail.com", "viajaconsakura"];
-const VALID_PROMO_CODES = ["MAIKOFREE", "ACADEMIA100", "ACADEMIAPRO", "GOLD100", "SIMULACION", "VIPDEMO", "PRUEBA", "TEST"];
+// Solo códigos autorizados para pruebas DEMO (nunca aplican a bots REAL)
+const VALID_PROMO_CODES = ["ACADEMIA100", "VIPDEMO"];
 
 export async function POST(req: Request) {
     try {
@@ -22,8 +24,8 @@ export async function POST(req: Request) {
         } else {
             const formData = await req.formData();
             botId = (formData.get("botId") as string) || GOLD_DEMO_BOT_ID;
-            email = (formData.get("email") as string || "").trim().toLowerCase();
-            promoCode = (formData.get("promoCode") as string || "").trim().toUpperCase();
+            email = ((formData.get("email") as string) || "").trim().toLowerCase();
+            promoCode = ((formData.get("promoCode") as string) || "").trim().toUpperCase();
         }
 
         if (!email) {
@@ -45,6 +47,19 @@ export async function POST(req: Request) {
         const bot = await prisma.botProduct.findUnique({ where: { id: botId } });
         if (!bot) return NextResponse.json({ error: "Bot no encontrado" }, { status: 404 });
 
+        const isDemo =
+            botId === GOLD_DEMO_BOT_ID ||
+            botId === ASIAN_DEMO_BOT_ID ||
+            bot.name.toUpperCase().includes("DEMO");
+
+        // Bloquear estrictamente cupones gratuitos en bots REAL (salvo desarrollador)
+        if (!isDemo && !isDev) {
+            return NextResponse.json(
+                { error: "Los cupones promocionales gratuitos solo son válidos para versiones DEMO." },
+                { status: 403 }
+            );
+        }
+
         // 1. Buscar o crear usuario
         let user = await prisma.user.findUnique({ where: { email } });
         let isNewUser = false;
@@ -61,28 +76,21 @@ export async function POST(req: Request) {
             });
         }
 
-        // 2. Determinar si es una compra de Demo
-        const isDemo = botId === GOLD_DEMO_BOT_ID || bot.name.toUpperCase().includes("DEMO");
-
-        // 3. Registrar compra gratuita con estado TRIAL (30 días)
+        // 2. Registrar compra gratuita con estado TRIAL (7 días)
         const purchase = await prisma.purchase.create({
             data: {
                 userId: user.id,
                 botProductId: bot.id,
                 amount: 0.00,
-                status: "TRIAL",
+                status: isDemo ? "TRIAL" : "COMPLETED",
                 expiresAt: isDev ? null : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
                 productKey: bot.productKey || "XAU-MG"
             }
         });
 
-        // 4. Generar la Clave Única de Activación
-        const cleanId = purchase.id.split("-")[0].toUpperCase();
-        const licenseKey = `${bot.productKey || 'BOT'}-${cleanId}`;
-
-        // 5. Enviar Correo de Bienvenida Real mediante Resend
+        // 3. Enviar Correo de Bienvenida
         try {
-            await sendWelcomeEmail(email, licenseKey, bot.name, purchase.id);
+            await sendWelcomeEmail(email, purchase.id, bot.name, purchase.id);
         } catch (emailErr) {
             console.error("Aviso: Error enviando email con Resend:", emailErr);
         }
