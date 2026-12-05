@@ -63,7 +63,8 @@ function VisitorTrackerInternal() {
         }
 
         // Comprobar parámetros de cliente o campaña
-        const clientTag = searchParams?.get("cliente") || searchParams?.get("ref") || searchParams?.get("utm_campaign") || null;
+        const vipMatch = pathname?.match(/^\/vip\/([^/?#]+)/i);
+        const clientTag = searchParams?.get("cliente") || searchParams?.get("ref") || searchParams?.get("utm_campaign") || (vipMatch ? decodeURIComponent(vipMatch[1]) : null);
         const referrer = typeof document !== "undefined" ? document.referrer : "";
         const userEmail = session?.user?.email || null;
 

@@ -1253,7 +1253,7 @@ export default function AdminPage() {
                             <div className="space-y-3">
                                 <input 
                                     type="text" 
-                                    placeholder="Nombre del cliente o campaña (ej: instagram_bio, tiktok_video1, carlos_trading)" 
+                                    placeholder="Nombre corto para el enlace (ej: ig, tiktok, fb, regalo, carlos)" 
                                     value={customClientTag}
                                     onChange={(e) => setCustomClientTag(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ""))}
                                     className="w-full px-4 py-2.5 bg-black/60 border border-white/15 rounded-xl text-sm text-white focus:outline-none focus:border-brand"
@@ -1266,12 +1266,12 @@ export default function AdminPage() {
                                             🎁 ENLACE VIP DEMO GRATIS (SIN PAYPAL DE 1€ NI ACADEMIA · ACTIVA YANE + ASIAN)
                                         </div>
                                         <div className="bg-black/50 border border-emerald-400/20 px-3 py-2 rounded-lg text-xs text-emerald-200 font-mono truncate">
-                                            {`https://www.kopytrading.com/demo-vip?cliente=${customClientTag || "instagram_vip"}`}
+                                            {`https://www.kopytrading.com/vip/${customClientTag || "ig"}`}
                                         </div>
                                     </div>
                                     <Button 
                                         onClick={() => {
-                                            const url = `https://www.kopytrading.com/demo-vip?cliente=${customClientTag || "instagram_vip"}`;
+                                            const url = `https://www.kopytrading.com/vip/${customClientTag || "ig"}`;
                                             navigator.clipboard.writeText(url);
                                             setCopiedVipLink(true);
                                             setTimeout(() => setCopiedVipLink(false), 2500);
