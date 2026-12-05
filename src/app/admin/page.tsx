@@ -43,6 +43,10 @@ export default function AdminPage() {
     const [updating, setUpdating] = useState(false);
     const [expandedUserEmail, setExpandedUserEmail] = useState<string | null>(null);
     const [copiedEmails, setCopiedEmails] = useState(false);
+    const [showSessionsPanel, setShowSessionsPanel] = useState(false);
+    const [showUsersPanel, setShowUsersPanel] = useState(false);
+    const [showDownloadsPanel, setShowDownloadsPanel] = useState(false);
+    const [showTopPagesPanel, setShowTopPagesPanel] = useState(false);
 
     const copyUserEmails = () => {
         if (!metrics?.recentUsers) return;
@@ -360,17 +364,32 @@ export default function AdminPage() {
                             </div>
                         </div>
 
-                        {/* Live MT5 Syncs Table */}
-                        <div className="glass-card border border-white/10 p-6 rounded-2xl space-y-4">
-                            <div className="flex justify-between items-center">
-                                <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                        {/* Live MT5 Syncs Table (Desplegable) */}
+                        <div className="glass-card border border-white/10 p-5 rounded-2xl space-y-4">
+                            <div className="flex flex-wrap justify-between items-center gap-3">
+                                <button
+                                    type="button"
+                                    onClick={() => setShowSessionsPanel(!showSessionsPanel)}
+                                    className="flex items-center gap-2.5 text-left cursor-pointer group"
+                                >
                                     <span className="w-2.5 h-2.5 rounded-full bg-springgreen animate-ping"></span>
-                                    Cuentas MT5 Sincronizadas en Vivo
-                                </h3>
-                                <Button size="sm" variant="outline" onClick={fetchMetrics} disabled={loadingMetrics} className="text-xs px-3 py-1">
-                                    🔄 Actualizar
-                                </Button>
+                                    <h3 className="text-base font-bold text-white group-hover:text-brand-light transition-colors">
+                                        Cuentas MT5 Sincronizadas en Vivo
+                                    </h3>
+                                    <span className="text-[10px] font-mono font-bold bg-springgreen/10 text-springgreen px-2.5 py-0.5 rounded-full border border-springgreen/20">
+                                        {metrics?.activeSessions?.length || 0} cuentas
+                                    </span>
+                                </button>
+                                <div className="flex items-center gap-2">
+                                    <Button size="sm" variant="outline" onClick={fetchMetrics} disabled={loadingMetrics} className="text-xs px-3 py-1">
+                                        🔄 Actualizar
+                                    </Button>
+                                    <Button size="sm" variant="outline" onClick={() => setShowSessionsPanel(!showSessionsPanel)} className="text-xs px-3 py-1 border-white/15">
+                                        {showSessionsPanel ? "▲ Ocultar" : "▼ Desplegar"}
+                                    </Button>
+                                </div>
                             </div>
+                            {showSessionsPanel && (
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left border-collapse">
                                     <thead>
@@ -415,25 +434,45 @@ export default function AdminPage() {
                                     </tbody>
                                 </table>
                             </div>
+                            )}
                         </div>
 
                         {/* Split Grid: Recent Signups and Downloads */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             
-                            {/* Column 1: Recent Users */}
-                            <div className="glass-card border border-white/10 p-6 rounded-2xl space-y-4">
-                                <div className="flex items-center justify-between">
-                                    <h3 className="text-lg font-bold text-white">Últimos Registros</h3>
+                            {/* Column 1: Recent Users (Desplegable) */}
+                            <div className="glass-card border border-white/10 p-5 rounded-2xl space-y-4">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
                                     <button
                                         type="button"
-                                        onClick={copyUserEmails}
-                                        className="text-[9px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg bg-brand/20 hover:bg-brand text-brand-light hover:text-white border border-brand/40 transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
-                                        title="Copiar todos los correos registrados para campañas de Email Marketing"
+                                        onClick={() => setShowUsersPanel(!showUsersPanel)}
+                                        className="flex items-center gap-2 text-left cursor-pointer group"
                                     >
-                                        <span>{copiedEmails ? "✓ ¡COPIADOS!" : "📋 COPIAR EMAILS"}</span>
+                                        <h3 className="text-base font-bold text-white group-hover:text-brand-light transition-colors">👥 Últimos Registros</h3>
+                                        <span className="text-[10px] font-mono font-bold bg-brand/15 text-brand-light px-2.5 py-0.5 rounded-full border border-brand/30">
+                                            {metrics?.recentUsers?.length || 0} correos
+                                        </span>
                                     </button>
+                                    <div className="flex items-center gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={copyUserEmails}
+                                            className="text-[9px] font-black uppercase tracking-wider px-2.5 py-1.5 rounded-lg bg-brand/20 hover:bg-brand text-brand-light hover:text-white border border-brand/40 transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+                                            title="Copiar todos los correos registrados para campañas de Email Marketing"
+                                        >
+                                            <span>{copiedEmails ? "✓ ¡COPIADOS!" : "📋 COPIAR EMAILS"}</span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowUsersPanel(!showUsersPanel)}
+                                            className="text-[10px] font-bold px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white border border-white/15 transition-all cursor-pointer"
+                                        >
+                                            {showUsersPanel ? "▲ Ocultar" : "▼ Desplegar"}
+                                        </button>
+                                    </div>
                                 </div>
-                                <div className="overflow-y-auto max-h-[300px]">
+                                {showUsersPanel && (
+                                <div className="overflow-y-auto max-h-[320px]">
                                     <table className="w-full text-left border-collapse">
                                         <thead>
                                             <tr className="border-b border-white/10 text-xs text-text-muted uppercase tracking-wider">
@@ -477,17 +516,32 @@ export default function AdminPage() {
                                         </tbody>
                                     </table>
                                 </div>
+                                )}
                             </div>
 
-                            {/* Column 2: Recent Downloads (Grouped by User) */}
-                            <div className="glass-card border border-white/10 p-6 rounded-2xl space-y-4">
-                                <div className="flex items-center justify-between">
-                                    <h3 className="text-lg font-bold text-white">Historial de Descargas</h3>
-                                    <span className="text-[10px] text-text-muted font-mono font-bold bg-white/5 px-2 py-0.5 rounded-full border border-white/10">
-                                        {metrics?.groupedDownloads?.length || 0} usuarios únicos
-                                    </span>
+                            {/* Column 2: Recent Downloads (Desplegable) */}
+                            <div className="glass-card border border-white/10 p-5 rounded-2xl space-y-4">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowDownloadsPanel(!showDownloadsPanel)}
+                                        className="flex items-center gap-2 text-left cursor-pointer group"
+                                    >
+                                        <h3 className="text-base font-bold text-white group-hover:text-brand-light transition-colors">📥 Historial de Descargas</h3>
+                                        <span className="text-[10px] text-text-muted font-mono font-bold bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10">
+                                            {metrics?.groupedDownloads?.length || 0} usuarios
+                                        </span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowDownloadsPanel(!showDownloadsPanel)}
+                                        className="text-[10px] font-bold px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white border border-white/15 transition-all cursor-pointer"
+                                    >
+                                        {showDownloadsPanel ? "▲ Ocultar" : "▼ Desplegar"}
+                                    </button>
                                 </div>
-                                <div className="overflow-y-auto max-h-[300px]">
+                                {showDownloadsPanel && (
+                                <div className="overflow-y-auto max-h-[320px]">
                                     <table className="w-full text-left border-collapse">
                                         <thead>
                                             <tr className="border-b border-white/10 text-xs text-text-muted uppercase tracking-wider">
@@ -585,6 +639,7 @@ export default function AdminPage() {
                                         </tbody>
                                     </table>
                                 </div>
+                                )}
                             </div>
                         </div>
 
@@ -867,11 +922,30 @@ export default function AdminPage() {
                             </div>
                         </div>
 
-                        {/* Páginas Más Vistas */}
-                        <div className="glass-card p-6 border border-white/10 rounded-2xl space-y-4">
-                            <h3 className="text-base font-bold text-white flex items-center gap-2">
-                                <span>📄</span> Páginas Más Vistas de tu Web
-                            </h3>
+                        {/* Páginas Más Vistas (Desplegable) */}
+                        <div className="glass-card p-5 border border-white/10 rounded-2xl space-y-4">
+                            <div className="flex items-center justify-between gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setShowTopPagesPanel(!showTopPagesPanel)}
+                                    className="flex items-center gap-2 text-left cursor-pointer group"
+                                >
+                                    <h3 className="text-base font-bold text-white flex items-center gap-2 group-hover:text-brand-light transition-colors">
+                                        <span>📄</span> Páginas Más Vistas de tu Web
+                                    </h3>
+                                    <span className="text-[10px] font-mono font-bold bg-white/5 text-text-muted px-2.5 py-0.5 rounded-full border border-white/10">
+                                        {analyticsData?.topPages?.length || 0} rutas
+                                    </span>
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setShowTopPagesPanel(!showTopPagesPanel)}
+                                    className="text-[10px] font-bold px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white border border-white/15 transition-all cursor-pointer"
+                                >
+                                    {showTopPagesPanel ? "▲ Ocultar" : "▼ Desplegar"}
+                                </button>
+                            </div>
+                            {showTopPagesPanel && (
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-xs">
                                     <thead className="bg-surface-light border-b border-white/10 text-text-muted uppercase text-[10px]">
@@ -896,6 +970,7 @@ export default function AdminPage() {
                                     </tbody>
                                 </table>
                             </div>
+                            )}
                         </div>
 
                         {/* Acordeón / Desplegable por Visitante Único e Interesado */}
