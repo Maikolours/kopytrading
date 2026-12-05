@@ -861,11 +861,36 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                                 )}
                             </div>
 
-                            <div className="mt-8 pt-4 border-t border-white/5 flex flex-wrap items-center justify-center gap-2 text-[10px] text-slate-400">
-                                <span className="font-bold uppercase tracking-wider">?? Pago Seguro:</span>
-                                <span className="px-2.5 py-1 rounded-md bg-[#003087]/30 border border-[#0070ba]/40 text-[#7cc4ff] font-black tracking-wide">PayPal</span>
-                                <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-200 font-bold tracking-wide">Visa / Mastercard</span>
-                                <span className="px-2 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 font-bold">SSL</span>
+                            <div className="mt-8 pt-5 border-t border-white/10 space-y-3">
+                                <div className="flex items-center justify-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-400">
+                                    <svg className="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                    </svg>
+                                    <span>Pago 100% Seguro y Cifrado</span>
+                                </div>
+                                <div className="flex flex-wrap items-center justify-center gap-2">
+                                    <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#003087]/60 to-[#0070ba]/40 border border-[#009cde]/50 shadow-sm shadow-[#0070ba]/20">
+                                        <span className="text-[11px] font-black italic tracking-tight text-white">Pay</span><span className="text-[11px] font-black italic tracking-tight text-[#4cc3ff] -ml-1">Pal</span>
+                                    </span>
+                                    <span className="inline-flex items-center px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#1a1f71]/70 to-[#253b80]/50 border border-blue-400/40 text-[11px] font-black italic tracking-widest text-white shadow-sm">
+                                        VISA
+                                    </span>
+                                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.06] border border-white/15 text-[10px] font-bold text-slate-100 shadow-sm">
+                                        <span className="inline-flex items-center">
+                                            <span className="w-3 h-3 rounded-full bg-[#EB001B] inline-block" />
+                                            <span className="w-3 h-3 rounded-full bg-[#F79E1B] -ml-1.5 inline-block opacity-90" />
+                                        </span>
+                                        <span>Mastercard</span>
+                                    </span>
+                                    <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-[10px] font-black tracking-wider text-emerald-300 shadow-sm">
+                                        <svg className="w-3 h-3 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                            <path d="m9 12 2 2 4-4" />
+                                        </svg>
+                                        <span>SSL 256-BIT</span>
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </div>
