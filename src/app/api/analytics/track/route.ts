@@ -42,14 +42,19 @@ export async function POST(req: Request) {
         const body = await req.json().catch(() => ({}));
         const { path = "/", referrer = "", clientTag = null, userEmail = null, visitorId = null } = body;
 
-        // 1. Si es el administrador navegando, pantalla de login, o URLs basura 404 del dominio antiguo (2022/WordPress), no inflar métricas
+        // 1. Si es cualquiera de los correos propios de la administradora, pantalla de login, o URLs basura 404 del dominio antiguo, no inflar métricas
+        const emailLower = (userEmail || "").toLowerCase().trim();
+        const isOwnerEmail =
+            emailLower.includes("viajaconsakura") ||
+            emailLower.includes("rakerusan") ||
+            emailLower.includes("rakerussan");
+
         if (
             path === "/login" ||
             path === "/contact-us" ||
             /^\/(201\d|202[0-4])\//.test(path) ||
             /^\/(wp-admin|wp-login|wp-content|xmlrpc|feed)/i.test(path) ||
-            userEmail === "viajaconsakura@gmail.com" ||
-            userEmail === "viajaconsakura"
+            isOwnerEmail
         ) {
             return NextResponse.json({ success: true, ignored: "admin_or_legacy_404" });
         }

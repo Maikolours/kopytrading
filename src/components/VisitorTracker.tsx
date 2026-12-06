@@ -11,25 +11,37 @@ function VisitorTrackerInternal() {
     const lastTrackedPath = useRef<string | null>(null);
 
     useEffect(() => {
-        // 1. No rastrear llamadas a la administración, login ni a la API interna
+        // 1. Si el usuario logueado es cualquiera de los correos propios de administración, marcar dispositivo y NO rastrear jamás
+        const emailLower = (session?.user?.email || "").toLowerCase().trim();
+        const roleUpper = String((session?.user as any)?.role || "").toUpperCase();
+        const isOwnerEmail =
+            emailLower.includes("viajaconsakura") ||
+            emailLower.includes("rakerusan") ||
+            emailLower.includes("rakerussan") ||
+            roleUpper === "ADMIN";
+
+        if (isOwnerEmail) {
+            if (typeof window !== "undefined") {
+                try {
+                    localStorage.setItem("kopy_admin_device", "true");
+                } catch {}
+            }
+            return;
+        }
+
+        // 2. No rastrear llamadas a la administración, login ni a la API interna
         if (!pathname || pathname.startsWith("/admin") || pathname.startsWith("/api") || pathname === "/login") {
             return;
         }
 
-        // 2. Si este dispositivo está marcado como Administrador, NO rastrear jamás
+        // 3. Si este dispositivo está marcado como Administrador, NO rastrear jamás
         if (typeof window !== "undefined") {
-            const isAdminDevice = localStorage.getItem("kopy_admin_device") === "true";
-            if (isAdminDevice) {
-                return;
-            }
-        }
-
-        // 3. Si el usuario logueado en la sesión es el administrador, activar marca y no rastrear
-        if (session?.user?.email === "viajaconsakura@gmail.com" || (session?.user as any)?.role === "admin") {
-            if (typeof window !== "undefined") {
-                localStorage.setItem("kopy_admin_device", "true");
-            }
-            return;
+            try {
+                const isAdminDevice = localStorage.getItem("kopy_admin_device") === "true";
+                if (isAdminDevice) {
+                    return;
+                }
+            } catch {}
         }
 
         // 4. Ignorar localhost o previsualizaciones efímeras internas de Vercel
