@@ -786,7 +786,7 @@ export default function ResultadosPage() {
                         <p className="text-xs text-text-muted font-light mb-5 max-w-md mx-auto">
                             Envíanos tus resultados y capturas de MetaTrader 5 a nuestro canal de soporte para ser verificado en nuestro muro institucional.
                         </p>
-                        <a href="https://t.me/Kpytrading" target="_blank" rel="noopener noreferrer" className="inline-block bg-[#24A1DE] hover:bg-[#1a85b9] text-white font-bold py-3 px-6 rounded-full uppercase tracking-widest text-xs transition-colors shadow-lg shadow-[#24A1DE]/20">
+                        <a href="https://t.me/Kopytrading" target="_blank" rel="noopener noreferrer" className="inline-block bg-[#24A1DE] hover:bg-[#1a85b9] text-white font-bold py-3 px-6 rounded-full uppercase tracking-widest text-xs transition-colors shadow-lg shadow-[#24A1DE]/20">
                             Enviar Captura por Telegram →
                         </a>
                     </div>

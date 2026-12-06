@@ -132,7 +132,7 @@ export default function RootLayout({
                 "url": "https://www.kopytrading.com",
                 "logo": "https://www.kopytrading.com/logo-kopytrading.png",
                 "sameAs": [
-                  "https://t.me/Kpytrading",
+                  "https://t.me/Kopytrading",
                   "https://www.facebook.com/profile.php?id=61591397057399"
                 ],
                 "description": "Plataforma de software algorítmico y bots cuantitativos para MetaTrader 5."
@@ -273,7 +273,7 @@ export default function RootLayout({
                     <ul className="space-y-2 text-xs text-text-muted">
                       <li><Link href="/sobre-nosotros" className="hover:text-accent transition-colors">Sobre Nosotros</Link></li>
                       <li><Link href="/contacto" className="hover:text-accent transition-colors">Contacto</Link></li>
-                      <li><Link href="https://t.me/Kpytrading" target="_blank" className="hover:text-accent transition-colors">Únete al Canal de Telegram</Link></li>
+                      <li><Link href="https://t.me/Kopytrading" target="_blank" className="hover:text-accent transition-colors">Únete al Canal de Telegram</Link></li>
                       <li><Link href="https://www.facebook.com/profile.php?id=61591397057399" target="_blank" className="hover:text-accent transition-colors">Síguenos en Facebook</Link></li>
                       <li><Link href="/legal/privacidad" className="hover:text-accent transition-colors">Privacidad</Link></li>
                       <li><Link href="/legal/terminos" className="hover:text-accent transition-colors">Términos y Condiciones</Link></li>

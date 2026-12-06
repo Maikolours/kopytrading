@@ -77,7 +77,7 @@ export default function SobreNosotrosPage() {
                         "Backtesting y Modelado Estadístico"
                     ],
                     "sameAs": [
-                        "https://t.me/Kpytrading",
+                        "https://t.me/Kopytrading",
                         "https://www.facebook.com/profile.php?id=61591397057399"
                     ]
                 }

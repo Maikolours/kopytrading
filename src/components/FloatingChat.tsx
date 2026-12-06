@@ -184,7 +184,7 @@ Todas las actualizaciones y mejoras del algoritmo son gratuitas para siempre. En
 
 Si necesitas ayuda para instalar el bot o configurar tu VPS, contáctanos:
 
-📱 **Telegram**: [@KopyTradingSoporte](https://t.me/KopyTradingSoporte)
+📱 **Telegram**: [@Kopytrading](https://t.me/Kopytrading)
 📧 **Email**: info@kopytrading.com
 
 Te atenderemos de lunes a viernes en horario de mercado.`

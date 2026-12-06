@@ -98,7 +98,7 @@ export function ResultsGallery() {
             <div className="h-1 w-20 bg-brand rounded-full mb-8" />
             
             <a 
-              href="https://t.me/Kpytrading" 
+              href="https://t.me/Kopytrading" 
               target="_blank" 
               rel="noopener noreferrer"
               className="bg-[#24A1DE] hover:bg-[#1d82b5] text-white px-6 py-3 rounded-lg font-bold text-sm uppercase tracking-wide transition-colors flex items-center gap-2"
