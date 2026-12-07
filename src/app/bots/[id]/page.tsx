@@ -551,6 +551,84 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
 
                         )}
 
+                        {/* CONSEJOS DE USO Y RESUMEN DE PARÁMETROS CONFIGURABLES */}
+                        <div className="glass-card p-6 sm:p-10 border border-emerald-500/20 w-full overflow-hidden space-y-6">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-400">Guía Práctica para Clientes</div>
+                                    <h5 className="text-xl sm:text-2xl font-black text-white uppercase italic tracking-tight">
+                                        💡 Consejos de Uso y Parámetros Configurables
+                                    </h5>
+                                </div>
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-black uppercase tracking-widest self-start sm:self-auto">
+                                    ✓ Preconfigurado de Serie
+                                </span>
+                            </div>
+
+                            <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-400/25 text-xs text-emerald-100 leading-relaxed">
+                                <strong className="text-emerald-300">✅ Configuración Recomendada de Serie:</strong> Todos los parámetros ya vienen calibrados con nuestros valores oficiales auditados. <strong>No necesitas cambiar nada técnico</strong>: solo pega tu clave en <code className="px-1.5 py-0.5 rounded bg-black/40 text-amber-300 font-mono">MiLicencia</code> y deja el bot trabajar con su configuración por defecto.
+                            </div>
+
+                            {bot.name.toUpperCase().includes("ASIAN") ? (
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3">
+                                        <h6 className="text-xs font-black uppercase tracking-widest text-cyan-300 flex items-center gap-2">
+                                            <span>🎯</span> Cuándo Funciona Mejor (ASIAN v1 · M1)
+                                        </h6>
+                                        <ul className="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+                                            <li>• <strong className="text-white">Escenario ideal:</strong> Brilla especialmente en <strong className="text-cyan-300">mercados oscilantes (subidas y bajadas en rango)</strong>, típico de la sesión asiática y fases de consolidación del Oro.</li>
+                                            <li>• <strong className="text-white">Modo Día opcional:</strong> Viene en <em>Solo Asia</em> por defecto. Si activas el Modo Día desde el propio gráfico para operar también durante la jornada europea/americana, respeta siempre el lotaje prudente.</li>
+                                            <li>• <strong className="text-white">Paciencia ante picos bruscos:</strong> En movimientos muy verticales el bot corta automáticamente con su Stop Loss de protección y pausa unos minutos antes de volver a analizar; déjalo trabajar sin cerrar manualmente por miedo.</li>
+                                            <li>• <strong className="text-white">Meta diaria opcional:</strong> Puedes mantener un objetivo fijo diario para que el bot descanse automáticamente al conseguirlo.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3">
+                                        <h6 className="text-xs font-black uppercase tracking-widest text-amber-300 flex items-center gap-2">
+                                            <span>⚙️</span> Qué Puedes Ajustar en MT5 (Valores por Defecto)
+                                        </h6>
+                                        <div className="space-y-2 text-[11px] text-slate-300">
+                                            <div className="flex justify-between gap-2 pb-1.5 border-b border-white/5"><span className="font-mono text-white">LoteBase</span><span className="text-emerald-300 font-bold">0.02 (editable en HUD)</span></div>
+                                            <div className="flex justify-between gap-2 pb-1.5 border-b border-white/5"><span className="font-mono text-white">StopLossEmergenciaPct</span><span className="text-amber-300 font-bold">10.0% (cuenta inicial)</span></div>
+                                            <div className="flex justify-between gap-2 pb-1.5 border-b border-white/5"><span className="font-mono text-white">StopLossMaxDolares</span><span className="text-amber-300 font-bold">400.0$ (techo máximo)</span></div>
+                                            <div className="flex justify-between gap-2 pb-1.5 border-b border-white/5"><span className="font-mono text-white">MinutosPausaTrasSL</span><span className="text-cyan-300 font-bold">5 min (pausa seguridad)</span></div>
+                                            <div className="flex justify-between gap-2 pb-1.5 border-b border-white/5"><span className="font-mono text-white">TargetDiarioDolares</span><span className="text-emerald-300 font-bold">50.0$ (0 = sin límite)</span></div>
+                                            <div className="flex justify-between gap-2 pb-1.5 border-b border-white/5"><span className="font-mono text-white">HoraInicioAsia / FinAsia</span><span className="text-white font-bold">02:00 – 10:00 (Broker)</span></div>
+                                            <div className="flex justify-between gap-2"><span className="font-mono text-white">OperarTambienDeDia</span><span className="text-slate-300 font-bold">OFF de serie (hasta 21h)</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3">
+                                        <h6 className="text-xs font-black uppercase tracking-widest text-amber-300 flex items-center gap-2">
+                                            <span>🎯</span> Cuándo Funciona Mejor (YANE v11.35 · M5)
+                                        </h6>
+                                        <ul className="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+                                            <li>• <strong className="text-white">Escenario ideal:</strong> Brilla especialmente en jornadas de <strong className="text-amber-300">tendencia limpia y estructurada</strong> (lunes a jueves) con retrocesos ordenados en Oro.</li>
+                                            <li>• <strong className="text-white">Fin de semana protegido:</strong> Recomendamos mantener desactivada la operativa de viernes (ya viene así por defecto) para evitar cierres bruscos de mercado.</li>
+                                            <li>• <strong className="text-white">Capital y lotaje prudente:</strong> Empieza siempre con el lotaje base recomendado (<code className="text-emerald-300">0.01</code> por cada $1.000) y comprueba su ritmo primero en cuenta DEMO.</li>
+                                            <li>• <strong className="text-white">Noticias de alto impacto:</strong> En días de decisiones de tipos (FED) o datos NFP puedes pausar nuevas entradas con un clic desde tu panel móvil.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3">
+                                        <h6 className="text-xs font-black uppercase tracking-widest text-emerald-300 flex items-center gap-2">
+                                            <span>⚙️</span> Qué Puedes Ajustar en MT5 (Valores por Defecto)
+                                        </h6>
+                                        <div className="space-y-2 text-[11px] text-slate-300">
+                                            <div className="flex justify-between gap-2 pb-1.5 border-b border-white/5"><span className="font-mono text-white">LoteAtaque</span><span className="text-emerald-300 font-bold">0.01 (por cada $1.000)</span></div>
+                                            <div className="flex justify-between gap-2 pb-1.5 border-b border-white/5"><span className="font-mono text-white">TargetDiario</span><span className="text-emerald-300 font-bold">20.0$ (meta diaria)</span></div>
+                                            <div className="flex justify-between gap-2 pb-1.5 border-b border-white/5"><span className="font-mono text-white">PorcentajeStopLoss</span><span className="text-amber-300 font-bold">15.0% (protección serie)</span></div>
+                                            <div className="flex justify-between gap-2 pb-1.5 border-b border-white/5"><span className="font-mono text-white">StopLossMaxDolares</span><span className="text-amber-300 font-bold">0.0 (opcional techo $)</span></div>
+                                            <div className="flex justify-between gap-2 pb-1.5 border-b border-white/5"><span className="font-mono text-white">OperarViernes</span><span className="text-cyan-300 font-bold">OFF (solo Lunes–Jueves)</span></div>
+                                            <div className="flex justify-between gap-2"><span className="font-mono text-white">HoraCierreViernes</span><span className="text-white font-bold">21:00 (cierre forzoso)</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
                         <div className="glass-card p-6 sm:p-10 border border-white/10 w-full overflow-hidden">
                             <h5 className="text-xl sm:text-2xl font-black text-white mb-6 uppercase italic flex items-center gap-4">
                                 <span className="w-10 h-10 rounded-2xl bg-white/5 flex items-center justify-center text-xl shadow-inner border border-white/10 italic">#</span>
