@@ -184,6 +184,51 @@ export function PerformanceSection({
 
         const winRate = trades > 0 ? Math.round((wins / trades) * 100) : 0;
 
+        // Agrupar tickets cerrados simultáneamente (<= 10s en la misma licencia/cuenta) en ciclos/cestas
+        const allMonthTrades: TradeItem[] = [];
+        monthDaysData.forEach((d) => {
+            if (Array.isArray(d.trades)) allMonthTrades.push(...d.trades);
+        });
+        allMonthTrades.sort((a, b) => {
+            const ka = `${a.purchaseId}|${a.account}`;
+            const kb = `${b.purchaseId}|${b.account}`;
+            if (ka !== kb) return ka.localeCompare(kb);
+            return new Date(a.closedAt).getTime() - new Date(b.closedAt).getTime();
+        });
+
+        let cyclesTotal = 0;
+        let cyclesWon = 0;
+        let cyclesLost = 0;
+        let curKey = "";
+        let curTime = 0;
+        let curCycleProfit = 0;
+        let hasActiveCycle = false;
+
+        const flushCycle = () => {
+            if (!hasActiveCycle) return;
+            cyclesTotal += 1;
+            if (curCycleProfit >= 0) cyclesWon += 1;
+            else cyclesLost += 1;
+        };
+
+        allMonthTrades.forEach((t) => {
+            const key = `${t.purchaseId}|${t.account}`;
+            const ts = new Date(t.closedAt).getTime();
+            if (!hasActiveCycle || key !== curKey || Math.abs(ts - curTime) > 10000) {
+                flushCycle();
+                curKey = key;
+                curTime = ts;
+                curCycleProfit = t.profit;
+                hasActiveCycle = true;
+            } else {
+                curTime = ts;
+                curCycleProfit += t.profit;
+            }
+        });
+        flushCycle();
+
+        const cycleWinRate = cyclesTotal > 0 ? Math.round((cyclesWon / cyclesTotal) * 100) : 0;
+
         return {
             profit: scaleValue(profit),
             trades,
@@ -192,6 +237,10 @@ export function PerformanceSection({
             greenDays,
             redDays,
             winRate,
+            cyclesTotal,
+            cyclesWon,
+            cyclesLost,
+            cycleWinRate,
             bestDay: bestDay !== null ? scaleValue(bestDay) : null,
             worstDay: worstDay !== null ? scaleValue(worstDay) : null,
         };
@@ -372,8 +421,8 @@ export function PerformanceSection({
                 </div>
             </div>
 
-            {/* RESUMEN MENSUAL (4 KPIS) */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {/* RESUMEN MENSUAL (4 KPIS - Responsive Móvil / Tablet / Desktop) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 <Card className="glass-card bg-black/70 border-white/10 p-4 sm:p-5 rounded-2xl">
                     <span className="text-[10px] font-black uppercase tracking-widest text-white/40 block mb-1">
                         Resultado {MONTH_NAMES_ES[viewMonth]}
@@ -398,22 +447,25 @@ export function PerformanceSection({
 
                 <Card className="glass-card bg-black/70 border-white/10 p-4 sm:p-5 rounded-2xl">
                     <span className="text-[10px] font-black uppercase tracking-widest text-white/40 block mb-1">
-                        Operaciones del Mes
+                        Ciclos y Operaciones
                     </span>
-                    <div className="flex items-baseline gap-2">
+                    <div className="flex flex-wrap items-baseline gap-2">
                         <span className="text-2xl sm:text-3xl font-black font-mono text-white">
-                            {monthStats.trades}
+                            {monthStats.cyclesTotal}
                         </span>
-                        {monthStats.trades > 0 && (
-                            <span className="text-xs font-black text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
-                                {monthStats.winRate}% acierto
+                        {monthStats.cyclesTotal > 0 && (
+                            <span className="text-[11px] font-black text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                                {monthStats.cycleWinRate}% en positivo
                             </span>
                         )}
                     </div>
-                    <div className="flex items-center gap-3 mt-1.5 text-[11px] font-bold">
-                        <span className="text-emerald-400">✓ {monthStats.wins} ganadas</span>
-                        <span className="text-red-400">✗ {monthStats.losses} perdidas</span>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-1.5 text-[11px] font-bold">
+                        <span className="text-emerald-400">✓ {monthStats.cyclesWon} ciclos +</span>
+                        <span className="text-red-400">✗ {monthStats.cyclesLost} ciclos −</span>
                     </div>
+                    <span className="text-[10px] text-white/35 font-semibold mt-1 block">
+                        {monthStats.trades} tickets MT5 ({monthStats.winRate}% por ticket)
+                    </span>
                 </Card>
 
                 <Card className="glass-card bg-black/70 border-white/10 p-4 sm:p-5 rounded-2xl">
@@ -522,13 +574,13 @@ export function PerformanceSection({
                         </span>
                     </div>
                 ) : (
-                    <div className="p-3 sm:p-5">
+                    <div className="p-2 sm:p-5">
                         {/* Cabecera días de la semana */}
-                        <div className="grid grid-cols-7 gap-1.5 sm:gap-2 mb-2">
+                        <div className="grid grid-cols-7 gap-1 sm:gap-2 mb-1.5 sm:mb-2">
                             {WEEKDAYS_ES.map((wd) => (
                                 <div
                                     key={wd}
-                                    className="text-center text-[10px] font-black tracking-widest text-white/40 py-1"
+                                    className="text-center text-[9px] sm:text-[10px] font-black tracking-wider sm:tracking-widest text-white/40 py-1"
                                 >
                                     {wd}
                                 </div>
@@ -536,13 +588,13 @@ export function PerformanceSection({
                         </div>
 
                         {/* Cuadrícula de días */}
-                        <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
+                        <div className="grid grid-cols-7 gap-1 sm:gap-2">
                             {calendarCells.map((cell, idx) => {
                                 if (!cell.day || !cell.dateKey) {
                                     return (
                                         <div
                                             key={`empty-${idx}`}
-                                            className="min-h-[68px] sm:min-h-[92px] rounded-xl bg-white/[0.01] border border-white/[0.03]"
+                                            className="min-h-[58px] sm:min-h-[88px] md:min-h-[94px] rounded-lg sm:rounded-xl bg-white/[0.01] border border-white/[0.03]"
                                         />
                                     );
                                 }
@@ -564,7 +616,7 @@ export function PerformanceSection({
                                             hasTrades &&
                                             setSelectedDayKey(isSelected ? null : cell.dateKey)
                                         }
-                                        className={`relative min-h-[68px] sm:min-h-[92px] p-1.5 sm:p-2.5 rounded-xl border text-left flex flex-col justify-between transition-all ${
+                                        className={`relative min-h-[58px] sm:min-h-[88px] md:min-h-[94px] p-1 sm:p-2.5 rounded-lg sm:rounded-xl border text-left flex flex-col justify-between transition-all overflow-hidden ${
                                             isPositive
                                                 ? "bg-emerald-500/15 border-emerald-500/40 hover:bg-emerald-500/25 hover:border-emerald-400 cursor-pointer"
                                                 : isNegative
@@ -604,7 +656,7 @@ export function PerformanceSection({
                                         {hasTrades ? (
                                             <div className="mt-1 space-y-0.5">
                                                 <div
-                                                    className={`text-[11px] sm:text-sm font-black font-mono leading-tight truncate ${
+                                                    className={`text-[9.5px] sm:text-sm font-black font-mono leading-tight truncate ${
                                                         isPositive ? "text-emerald-300" : "text-red-300"
                                                     }`}
                                                 >
