@@ -35,10 +35,18 @@ export default function ContactoPage() {
                             <p className="text-sm text-text-muted">
                                 Escríbenos directamente para consultas técnicas, licencias o problemas de instalación:
                             </p>
-                            <div className="bg-black/40 border border-brand/20 p-4 rounded-xl text-center">
-                                <a href="mailto:info@kopytrading.com" className="text-brand-light font-bold text-lg hover:underline transition-all">
-                                    info@kopytrading.com
-                                </a>
+                            <div className="bg-black/40 border border-brand/20 p-4 rounded-xl text-center space-y-2">
+                                <div>
+                                    <a href="mailto:info@kopytrading.com" className="text-brand-light font-bold text-lg hover:underline transition-all">
+                                        info@kopytrading.com
+                                    </a>
+                                </div>
+                                <div className="text-xs text-white/40 font-semibold">o directamente a nuestro Gmail de soporte:</div>
+                                <div>
+                                    <a href="mailto:kopytradingpro@gmail.com" className="text-emerald-400 font-bold text-base hover:underline transition-all">
+                                        kopytradingpro@gmail.com
+                                    </a>
+                                </div>
                             </div>
                             <p className="text-[10px] text-text-muted/60 bg-white/5 p-3 rounded-lg border border-white/5">
                                 Respondemos por orden de llegada, normalmente en menos de 24-48 horas laborables.

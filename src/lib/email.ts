@@ -76,7 +76,8 @@ export async function sendWelcomeEmail(email: string, licenseKey: string, botNam
     try {
         const bcc = email.toLowerCase() !== 'viajaconsakura@gmail.com' ? 'viajaconsakura@gmail.com' : undefined;
         const data = await resend.emails.send({
-            from: 'KopyTrading <info@kopytrading.com>', // Cámbialo a tu dominio verificado luego
+            from: 'KopyTrading <info@kopytrading.com>',
+            replyTo: 'kopytradingpro@gmail.com',
             to: email,
             bcc: bcc,
             subject: subject,
@@ -154,6 +155,7 @@ export async function sendTrialProgressEmail(email: string, daysRemaining: numbe
         const bcc = email.toLowerCase() !== 'viajaconsakura@gmail.com' ? 'viajaconsakura@gmail.com' : undefined;
         const data = await resend.emails.send({
             from: 'KopyTrading <info@kopytrading.com>',
+            replyTo: 'kopytradingpro@gmail.com',
             to: email,
             bcc: bcc,
             subject: subject,
@@ -210,6 +212,7 @@ export async function sendTrialExpiredEmail(email: string, botName: string, purc
         const bcc = email.toLowerCase() !== 'viajaconsakura@gmail.com' ? 'viajaconsakura@gmail.com' : undefined;
         const data = await resend.emails.send({
             from: 'KopyTrading <info@kopytrading.com>',
+            replyTo: 'kopytradingpro@gmail.com',
             to: email,
             bcc: bcc,
             subject: subject,
@@ -293,6 +296,7 @@ export async function sendVersionUpdateEmail(email: string, botName: string, new
         const bcc = email.toLowerCase() !== 'viajaconsakura@gmail.com' ? 'viajaconsakura@gmail.com' : undefined;
         const data = await resend.emails.send({
             from: 'KopyTrading <info@kopytrading.com>',
+            replyTo: 'kopytradingpro@gmail.com',
             to: email,
             bcc: bcc,
             subject: subject,
@@ -319,6 +323,7 @@ export async function sendEmail(email: string, subject: string, htmlContent: str
         const bcc = email.toLowerCase() !== 'viajaconsakura@gmail.com' ? 'viajaconsakura@gmail.com' : undefined;
         const data = await resend.emails.send({
             from: 'KopyTrading <info@kopytrading.com>',
+            replyTo: 'kopytradingpro@gmail.com',
             to: email,
             bcc: bcc,
             subject: subject,

@@ -23,6 +23,8 @@ function VisitorTrackerInternal() {
             emailLower.includes("viajaconsakura") ||
             emailLower.includes("rakerusan") ||
             emailLower.includes("rakerussan") ||
+            emailLower.includes("kopytradingpro") ||
+            emailLower.includes("maikolours") ||
             roleUpper === "ADMIN";
 
         if (isOwnerEmail) {

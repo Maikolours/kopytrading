@@ -54,6 +54,8 @@ export async function POST(req: Request) {
             emailLower.includes("viajaconsakura") ||
             emailLower.includes("rakerusan") ||
             emailLower.includes("rakerussan") ||
+            emailLower.includes("kopytradingpro") ||
+            emailLower.includes("maikolours") ||
             sessionRole === "ADMIN";
 
         if (
@@ -132,9 +134,7 @@ export async function POST(req: Request) {
         else if (uaLower.includes("linux")) os = "Linux";
 
         // Detección de Origen del Tráfico
-        // NOTA: Usamos exclusivamente body.referrer (el document.referrer del cliente).
-        // No usar req.headers.get("referer") como fallback porque siempre apunta a kopytrading.com en llamadas fetch.
-        const refLower = (referrer || "").toLowerCase();
+        // NOTA: Usamos exclusivamente body.referrer (refLower ya calculado arriba).
         let source = "Directo";
 
         if (clientTag) {
