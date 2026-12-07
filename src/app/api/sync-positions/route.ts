@@ -389,28 +389,46 @@ export async function POST(req: Request) {
             )
         ]);
 
-        // Historial
-        if (history && history.length > 0) {
-            for (const h of history) {
-                const exists = await prisma.tradeHistory.findFirst({
-                    where: { purchaseId: officialPurchaseId, account, ticket: String(h.ticket) }
+        // Historial (batch deduplicado ultrarrápido)
+        if (Array.isArray(history) && history.length > 0) {
+            const incomingTickets = history
+                .map((h: any) => String(h.ticket || "").trim())
+                .filter((tk: string) => tk.length > 0);
+
+            if (incomingTickets.length > 0) {
+                const existing = await prisma.tradeHistory.findMany({
+                    where: {
+                        purchaseId: officialPurchaseId,
+                        account,
+                        ticket: { in: incomingTickets }
+                    },
+                    select: { ticket: true }
                 });
-                if (!exists) {
-                    await prisma.tradeHistory.create({
-                        data: {
-                            purchaseId: officialPurchaseId,
-                            account,
-                            ticket: String(h.ticket),
-                            type: h.type || "UNKNOWN",
-                            symbol: h.symbol || "UNKNOWN",
-                            lots: Number(h.lots) || 0,
-                            openPrice: Number(h.openPrice) || 0,
-                            closePrice: Number(h.closePrice) || 0,
-                            profit: Number(h.profit) || 0,
-                            isReal: Boolean(isReal),
-                            closedAt: h.closedAt ? new Date(h.closedAt) : new Date()
-                        }
-                    });
+                const existingSet = new Set(existing.map((e) => e.ticket));
+                const seenBatch = new Set<string>();
+                const toInsert = history
+                    .filter((h: any) => {
+                        const tk = String(h.ticket || "").trim();
+                        if (!tk || existingSet.has(tk) || seenBatch.has(tk)) return false;
+                        seenBatch.add(tk);
+                        return true;
+                    })
+                    .map((h: any) => ({
+                        purchaseId: officialPurchaseId,
+                        account,
+                        ticket: String(h.ticket).trim(),
+                        type: h.type || "UNKNOWN",
+                        symbol: h.symbol || "UNKNOWN",
+                        lots: Number(h.lots) || 0,
+                        openPrice: Number(h.openPrice) || 0,
+                        closePrice: Number(h.closePrice) || 0,
+                        profit: Number(h.profit) || 0,
+                        isReal: Boolean(isReal),
+                        closedAt: h.closedAt ? new Date(h.closedAt) : new Date()
+                    }));
+
+                if (toInsert.length > 0) {
+                    await prisma.tradeHistory.createMany({ data: toInsert });
                 }
             }
         }

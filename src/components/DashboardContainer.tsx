@@ -77,8 +77,9 @@ export function DashboardContainer({ purchases }: DashboardContainerProps) {
         return groups;
     }, [purchases]);
 
-    const categories = useMemo(() => [...Object.keys(categoryGroups), "📈 RENDIMIENTO", "⚙️ AJUSTES"], [categoryGroups]);
+    const categories = useMemo(() => [...Object.keys(categoryGroups), "📅 CALENDARIO", "⚙️ AJUSTES"], [categoryGroups]);
     const [activeCategory, setActiveCategory] = useState(categories[0] || "");
+    const [calendarPurchaseId, setCalendarPurchaseId] = useState<string>("");
     const [copiedId, setCopiedId] = useState<string | null>(null);
     const [selectedBotIndices, setSelectedBotIndices] = useState<Record<string, number>>({});
 
@@ -435,17 +436,33 @@ export function DashboardContainer({ purchases }: DashboardContainerProps) {
                         ) : (
                             /* ================= DASHBOARD EXCLUSIVO DE UN SOLO BOT (NIVEL 2) ================= */
                             <div className="animate-in fade-in duration-500">
-                                <button 
-                                    onClick={() => {
-                                        setSelectedPurchaseId(null);
-                                        if (typeof window !== "undefined") {
-                                            sessionStorage.removeItem("dashboard_selected_purchase_id");
-                                        }
-                                    }}
-                                    className="mb-6 flex items-center gap-2 px-5 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest bg-white/5 border border-white/10 hover:bg-white/10 hover:border-brand-light/50 text-white transition-all shadow-lg"
-                                >
-                                    ← Volver al panel de bots
-                                </button>
+                                <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                                    <button 
+                                        onClick={() => {
+                                            setSelectedPurchaseId(null);
+                                            if (typeof window !== "undefined") {
+                                                sessionStorage.removeItem("dashboard_selected_purchase_id");
+                                            }
+                                        }}
+                                        className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest bg-white/5 border border-white/10 hover:bg-white/10 hover:border-brand-light/50 text-white transition-all shadow-lg"
+                                    >
+                                        ← Volver al panel de bots
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setCalendarPurchaseId(selectedPurchaseId || "");
+                                            setActiveCategory("📅 CALENDARIO");
+                                            if (typeof window !== "undefined") {
+                                                sessionStorage.setItem("dashboard_active_category", "📅 CALENDARIO");
+                                            }
+                                        }}
+                                        className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest bg-brand/20 border border-brand-light/40 hover:bg-brand/30 text-white transition-all shadow-lg"
+                                    >
+                                        📅 Ver Calendario de este Bot
+                                    </button>
+                                </div>
 
                                 {Object.entries(botsByBaseName)
                                     .filter(([id]) => id === selectedPurchaseId)
@@ -467,9 +484,9 @@ export function DashboardContainer({ purchases }: DashboardContainerProps) {
                     </ErrorBoundary>
                 )}
 
-                {activeCategory === "📈 RENDIMIENTO" && (
-                    <ErrorBoundary fallbackTitle="Error en Gráfico de Rendimiento">
-                        <PerformanceSection purchases={purchases} />
+                {activeCategory === "📅 CALENDARIO" && (
+                    <ErrorBoundary fallbackTitle="Error en Calendario de Operaciones">
+                        <PerformanceSection purchases={purchases} purchaseId={calendarPurchaseId} />
                     </ErrorBoundary>
                 )}
 
