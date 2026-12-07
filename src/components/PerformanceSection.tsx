@@ -249,6 +249,18 @@ export function PerformanceSection({
         return purchases.find((p) => p.id === selectedPurchaseId);
     }, [purchases, selectedPurchaseId]);
 
+    const { activePurchasesList, inactivePurchasesList } = useMemo(() => {
+        const nowMs = Date.now();
+        const active: any[] = [];
+        const inactive: any[] = [];
+        purchases.forEach((p) => {
+            const isOnline = p.lastSync && Math.abs(nowMs - new Date(p.lastSync).getTime()) < 300000;
+            if (isOnline) active.push(p);
+            else inactive.push(p);
+        });
+        return { activePurchasesList: active, inactivePurchasesList: inactive };
+    }, [purchases]);
+
     const selectedDaySummary = selectedDayKey ? dayMap[selectedDayKey] : null;
 
     const maxBarAbs = useMemo(() => {
@@ -286,11 +298,24 @@ export function PerformanceSection({
                             <option value="" className="bg-neutral-900">
                                 📊 TODOS MIS BOTS (RESUMEN GLOBAL)
                             </option>
-                            {purchases.map((p) => (
-                                <option key={p.id} value={p.id} className="bg-neutral-900">
-                                    {p.botProduct?.name?.toUpperCase() || "BOT"} (ID: {p.id.slice(-6).toUpperCase()})
-                                </option>
-                            ))}
+                            {activePurchasesList.length > 0 && (
+                                <optgroup label="🟢 BOTS ACTIVOS (ONLINE)" className="bg-neutral-950 text-emerald-400">
+                                    {activePurchasesList.map((p) => (
+                                        <option key={p.id} value={p.id} className="bg-neutral-900 text-white">
+                                            🟢 {p.botProduct?.name?.toUpperCase() || "BOT"} (ID: {p.id.slice(-6).toUpperCase()})
+                                        </option>
+                                    ))}
+                                </optgroup>
+                            )}
+                            {inactivePurchasesList.length > 0 && (
+                                <optgroup label="⚪ OTROS BOTS / INACTIVOS" className="bg-neutral-950 text-white/50">
+                                    {inactivePurchasesList.map((p) => (
+                                        <option key={p.id} value={p.id} className="bg-neutral-900 text-white/80">
+                                            {p.botProduct?.name?.toUpperCase() || "BOT"} (ID: {p.id.slice(-6).toUpperCase()})
+                                        </option>
+                                    ))}
+                                </optgroup>
+                            )}
                         </select>
                         <div className="absolute right-3.5 bottom-3 pointer-events-none text-white/30 text-xs">
                             ▼
