@@ -31,6 +31,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ purchase
     const url = new URL(req.url);
     const type = url.searchParams.get("type"); // 'ex5' o 'pdf'
 
+    if (type !== "pdf" && purchase.botProduct.status !== "ACTIVE" && (session.user as any).role !== "ADMIN") {
+        return new NextResponse("Este algoritmo se encuentra temporalmente en mantenimiento técnico y actualización. Volverá a estar disponible para descarga muy pronto.", { status: 503 });
+    }
+
     const relativePath = type === "pdf" ? purchase.botProduct.pdfFilePath : purchase.botProduct.ex5FilePath;
 
     if (!relativePath) {

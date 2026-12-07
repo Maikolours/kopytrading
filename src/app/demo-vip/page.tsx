@@ -15,7 +15,45 @@ interface ActivatedLicense {
     expiresAt: string | null;
 }
 
+const BOTS_IN_MAINTENANCE = true;
+
 function DemoVipContent() {
+    if (BOTS_IN_MAINTENANCE) {
+        return (
+            <div className="min-h-screen pt-32 pb-20 px-4 flex items-center justify-center">
+                <div className="max-w-xl w-full rounded-3xl border border-amber-500/30 bg-black/70 backdrop-blur-xl p-8 sm:p-10 text-center space-y-5 shadow-2xl">
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-black uppercase tracking-widest">
+                        🔧 Mantenimiento Técnico en Curso
+                    </div>
+                    <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                        Estamos actualizando y auditando nuestros algoritmos
+                    </h1>
+                    <p className="text-sm text-white/70 leading-relaxed">
+                        Las pruebas gratuitas y descargas de <strong>MAIKO PRO GOLD YANE</strong> y <strong>MAIKO PRO ASIAN</strong> se encuentran temporalmente pausadas mientras completamos una nueva auditoría técnica en ticks reales para ofrecerte la máxima calidad.
+                    </p>
+                    <p className="text-xs text-white/50">
+                        Si quieres que te avisemos en cuanto volvamos a abrir las descargas, únete a nuestro canal oficial de Telegram:
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <a
+                            href="https://t.me/Kopytrading"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-6 py-3 rounded-xl bg-brand hover:bg-brand-light text-white text-xs font-black uppercase tracking-wider transition-all"
+                        >
+                            Ir al Canal de Telegram →
+                        </a>
+                        <Link
+                            href="/"
+                            className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition-all"
+                        >
+                            Volver al inicio
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        );
+    }
     const searchParams = useSearchParams();
     const { data: session } = useSession();
 

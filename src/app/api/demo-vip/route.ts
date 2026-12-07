@@ -52,13 +52,13 @@ export async function POST(req: Request) {
         }
 
         const bots = await prisma.botProduct.findMany({
-            where: { id: { in: DEMO_BOT_IDS } },
+            where: { id: { in: DEMO_BOT_IDS }, status: "ACTIVE" },
         });
 
         if (!bots.length) {
             return NextResponse.json(
-                { error: "No se encontraron los bots Demo activos en el sistema." },
-                { status: 404 }
+                { error: "Nuestros bots se encuentran temporalmente en mantenimiento técnico y auditoría. Volveremos a abrir las descargas muy pronto." },
+                { status: 503 }
             );
         }
 
