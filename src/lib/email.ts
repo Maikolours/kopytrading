@@ -4,45 +4,59 @@ import { Resend } from 'resend';
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
 export async function sendWelcomeEmail(email: string, licenseKey: string, botName: string, purchaseId: string) {
-    const downloadLink = `${process.env.NEXT_PUBLIC_APP_URL || 'https://www.kopytrading.com'}/download?p=${purchaseId}`;
-    const passwordResetLink = `${process.env.NEXT_PUBLIC_APP_URL || 'https://www.kopytrading.com'}/auth/reset-password`;
+    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.kopytrading.com';
+    const downloadLink = `${baseUrl}/download?p=${purchaseId}`;
+    const dashboardLink = `${baseUrl}/dashboard`;
+    const isAsian = (botName || '').toUpperCase().includes('ASIAN');
+    const timeframe = isAsian ? 'M1' : 'M5';
     
-    const subject = `🚀 Tu Bot Institucional: ${botName} está listo`;
+    const subject = `🚀 Tu Bot ${botName} está listo · Guía de Instalación MT5`;
     
     const htmlContent = `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #0d1117; color: #c9d1d9; border-radius: 10px;">
-            <div style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #58a6ff; margin: 0;">KOPYTRADING</h1>
-                <p style="color: #8b949e; letter-spacing: 2px; font-size: 12px; margin-top: 5px;">INSTITUTIONAL ALGORITHMS</p>
+        <div style="font-family: Arial, sans-serif; max-width: 620px; margin: 0 auto; padding: 24px; background-color: #0b0d18; color: #e2e8f0; border-radius: 16px; border: 1px solid #1e293b;">
+            <div style="text-align: center; margin-bottom: 24px; border-bottom: 1px solid #1e293b; padding-bottom: 18px;">
+                <h1 style="color: #fbbf24; margin: 0; letter-spacing: 1px;">KOPYTRADING</h1>
+                <p style="color: #94a3b8; letter-spacing: 2px; font-size: 11px; margin-top: 6px; text-transform: uppercase;">Guía Oficial de Activación · Guarda este correo</p>
             </div>
             
-            <h2 style="color: #ffffff;">¡Bienvenido a la Élite!</h2>
-            <p>Hola,</p>
-            <p>Tu compra del bot <strong>${botName}</strong> se ha procesado con éxito. Ya tienes acceso a tu tecnología de francotirador institucional.</p>
+            <h2 style="color: #ffffff; margin-top: 0;">¡Tu licencia está activa! 🎉</h2>
+            <p style="line-height: 1.6; color: #cbd5e1;">Hola,</p>
+            <p style="line-height: 1.6; color: #cbd5e1;">Ya tienes activado <strong style="color: #ffffff;">${botName}</strong> en tu cuenta de KopyTrading. Guarda este correo para tener siempre a mano tu clave de licencia y los pasos de instalación en MetaTrader 5.</p>
             
-            <div style="background-color: #161b22; padding: 20px; border-radius: 8px; border: 1px solid #30363d; margin: 25px 0;">
-                <h3 style="color: #58a6ff; margin-top: 0;">Tus Credenciales de Activación</h3>
-                <p style="margin: 5px 0;"><strong>Email de Compra:</strong> ${email}</p>
-                <p style="margin: 5px 0;"><strong>Clave Única:</strong> <span style="font-family: monospace; background: #000; padding: 3px 8px; border-radius: 4px; color: #ff7b72;">${licenseKey}</span></p>
+            <div style="background-color: #111629; padding: 18px; border-radius: 12px; border: 1px solid #f59e0b; margin: 22px 0;">
+                <h3 style="color: #fbbf24; margin: 0 0 10px; font-size: 14px; text-transform: uppercase;">🔑 Tus Credenciales de Activación</h3>
+                <p style="margin: 6px 0; font-size: 13px;"><strong>Bot:</strong> ${botName}</p>
+                <p style="margin: 6px 0; font-size: 13px;"><strong>Activo y Temporalidad:</strong> XAUUSD (Oro) · <strong style="color: #34d399;">${timeframe}</strong></p>
+                <p style="margin: 6px 0; font-size: 13px;"><strong>Email de acceso:</strong> ${email}</p>
+                <p style="margin: 8px 0 0; font-size: 13px;"><strong>Clave de Licencia (<code>MiLicencia</code>):</strong><br/>
+                    <span style="display: inline-block; margin-top: 6px; font-family: monospace; font-size: 14px; background: #000000; padding: 6px 12px; border-radius: 6px; color: #34d399; border: 1px solid #10b981;">${licenseKey}</span>
+                </p>
             </div>
             
-            <div style="text-align: center; margin: 30px 0;">
-                <a href="${downloadLink}" style="background-color: #238636; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">Descargar Archivo .EX5</a>
+            <div style="text-align: center; margin: 24px 0;">
+                <a href="${downloadLink}" style="background-color: #f59e0b; color: #020617; padding: 13px 22px; text-decoration: none; border-radius: 10px; font-weight: 900; font-size: 13px; display: inline-block; margin: 4px; text-transform: uppercase;">⬇️ Descargar Archivo .EX5</a>
+                <a href="${dashboardLink}" style="background-color: #10b981; color: #020617; padding: 13px 22px; text-decoration: none; border-radius: 10px; font-weight: 900; font-size: 13px; display: inline-block; margin: 4px; text-transform: uppercase;">📲 Ir a Mi Panel Web</a>
             </div>
             
-            <h3 style="color: #ffffff;">¿Cómo instalarlo?</h3>
-            <ol style="color: #c9d1d9;">
-                <li>Descarga el archivo desde el botón de arriba.</li>
-                <li>Abre tu MetaTrader 5 y ve a <strong>Archivo > Abrir Carpeta de Datos</strong>.</li>
-                <li>Pega el archivo en la carpeta <strong>MQL5 > Experts</strong>.</li>
-                <li>Asegúrate de permitir WebRequest hacia <code>https://kopytrading.com</code> en las opciones de MetaTrader.</li>
-                <li>Arrastra el bot al gráfico e introduce tu Email y tu Clave Única.</li>
+            <h3 style="color: #ffffff; margin-top: 26px;">📋 Instalación en MetaTrader 5 en 4 pasos:</h3>
+            <ol style="color: #cbd5e1; line-height: 1.75; padding-left: 20px; font-size: 14px;">
+                <li style="margin-bottom: 10px;"><strong style="color: #ffffff;">Descarga tu archivo .EX5:</strong> Pulsa el botón de arriba o entra en <a href="${dashboardLink}" style="color: #38bdf8;">kopytrading.com/dashboard</a> con tu correo y contraseña.</li>
+                <li style="margin-bottom: 10px;"><strong style="color: #ffffff;">Copia el bot en MetaTrader 5:</strong> Abre MT5 → <strong>Archivo &gt; Abrir carpeta de datos</strong> → entra en <strong>MQL5 &gt; Experts</strong> y pega ahí el archivo <code>.ex5</code>. Luego haz clic derecho en <em>Asesores Expertos</em> → <strong>Actualizar</strong>.</li>
+                <li style="margin-bottom: 10px;"><strong style="color: #ffffff;">Activa los permisos WebRequest (muy importante):</strong> Ve a <strong>Herramientas &gt; Opciones &gt; Asesores Expertos</strong>, marca <em>Permitir Trading Algorítmico</em> y <em>Permitir WebRequest para las URL listadas</em>, y añade estas dos URLs:<br/>
+                    • <code style="color: #38bdf8;">https://www.kopytrading.com</code><br/>
+                    • <code style="color: #38bdf8;">https://kopytrading.com</code><br/>
+                    Pulsa <strong>Aceptar</strong> y asegúrate de que el botón superior <strong>Trading Algorítmico</strong> esté en verde.
+                </li>
+                <li style="margin-bottom: 10px;"><strong style="color: #ffffff;">Lanza el bot en el gráfico correcto:</strong> Abre el gráfico de <strong>XAUUSD (Oro)</strong> en temporalidad <strong style="color: #34d399;">${timeframe}</strong>, arrastra el bot al gráfico, pega tu Clave de Licencia en el campo <code>MiLicencia</code> y pulsa <strong>Aceptar</strong>.</li>
             </ol>
+
+            <p style="font-size: 13px; color: #94a3b8; background: #111629; padding: 12px 16px; border-radius: 10px; border: 1px solid #1e293b;">
+                💡 En pocos segundos verás el panel del bot en pantalla y aparecerá <strong>ONLINE</strong> en tu móvil y PC desde <a href="${dashboardLink}" style="color: #34d399; font-weight: bold;">kopytrading.com/dashboard</a>.
+            </p>
             
-            <div style="border-top: 1px solid #30363d; padding-top: 20px; margin-top: 30px; font-size: 12px; color: #8b949e;">
-                <p>Se ha creado una cuenta automáticamente en nuestra web para que gestiones tus licencias.</p>
-                <p>Puedes <a href="${passwordResetLink}" style="color: #58a6ff;">crear tu propia contraseña aquí</a>.</p>
-                <p style="font-size: 10px; color: #484f58; margin-top: 15px;">Si ya no deseas recibir este tipo de correos comerciales o actualizaciones, puedes <a href="${process.env.NEXT_PUBLIC_APP_URL || 'https://www.kopytrading.com'}/unsubscribe?email=${email}" style="color: #58a6ff; text-decoration: underline;">darte de baja aquí</a>.</p>
+            <div style="border-top: 1px solid #1e293b; padding-top: 16px; margin-top: 24px; font-size: 11px; color: #64748b; text-align: center;">
+                <p style="margin: 0 0 8px;">⚠️ Aviso de Riesgo: El trading algorítmico conlleva alto riesgo. Prueba siempre primero en cuenta DEMO.</p>
+                <p style="margin: 0;">KopyTrading · <a href="${baseUrl}" style="color: #8b5cf6;">www.kopytrading.com</a> · <a href="${baseUrl}/unsubscribe?email=${encodeURIComponent(email)}" style="color: #64748b; text-decoration: underline;">Darse de baja</a></p>
             </div>
         </div>
     `;
