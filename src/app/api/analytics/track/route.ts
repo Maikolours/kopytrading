@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth/next";
+import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import crypto from "crypto";
 
@@ -42,18 +44,24 @@ export async function POST(req: Request) {
         const body = await req.json().catch(() => ({}));
         const { path = "/", referrer = "", clientTag = null, userEmail = null, visitorId = null } = body;
 
-        // 1. Si es cualquiera de los correos propios de la administradora, pantalla de login, o URLs basura 404 del dominio antiguo, no inflar métricas
-        const emailLower = (userEmail || "").toLowerCase().trim();
+        // 1. Verificar también la sesión real en servidor (por si el cliente aún no había hidratado el email)
+        const session = await getServerSession(authOptions).catch(() => null);
+        const sessionEmail = String(session?.user?.email || "").toLowerCase().trim();
+        const sessionRole = String((session?.user as any)?.role || "").toUpperCase();
+        const emailLower = (userEmail || sessionEmail || "").toLowerCase().trim();
+        const refLower = String(referrer || "").toLowerCase();
         const isOwnerEmail =
             emailLower.includes("viajaconsakura") ||
             emailLower.includes("rakerusan") ||
-            emailLower.includes("rakerussan");
+            emailLower.includes("rakerussan") ||
+            sessionRole === "ADMIN";
 
         if (
             path === "/login" ||
             path === "/contact-us" ||
             /^\/(201\d|202[0-4])\//.test(path) ||
             /^\/(wp-admin|wp-login|wp-content|xmlrpc|feed)/i.test(path) ||
+            refLower.includes("vercel.com") ||
             isOwnerEmail
         ) {
             return NextResponse.json({ success: true, ignored: "admin_or_legacy_404" });

@@ -7,10 +7,15 @@ import { useSession } from "next-auth/react";
 function VisitorTrackerInternal() {
     const pathname = usePathname();
     const searchParams = useSearchParams();
-    const { data: session } = useSession();
+    const { data: session, status } = useSession();
     const lastTrackedPath = useRef<string | null>(null);
 
     useEffect(() => {
+        // 0. Esperar a que cargue la sesión antes de decidir si rastrear (evita registrar al dueño en el primer milisegundo)
+        if (status === "loading") {
+            return;
+        }
+
         // 1. Si el usuario logueado es cualquiera de los correos propios de administración, marcar dispositivo y NO rastrear jamás
         const emailLower = (session?.user?.email || "").toLowerCase().trim();
         const roleUpper = String((session?.user as any)?.role || "").toUpperCase();
@@ -102,7 +107,7 @@ function VisitorTrackerInternal() {
 
         const timer = setTimeout(trackHit, 800);
         return () => clearTimeout(timer);
-    }, [pathname, searchParams, session]);
+    }, [pathname, searchParams, session, status]);
 
     return null;
 }
