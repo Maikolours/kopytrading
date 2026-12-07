@@ -231,7 +231,7 @@ export function DashboardContainer({ purchases }: DashboardContainerProps) {
 
             {/* Contenido Principal: Centrado y Optimizado */}
             <div className="flex-1 min-w-0 max-w-4xl mx-auto w-full">
-                {activeCategory !== "📈 RENDIMIENTO" && activeCategory !== "⚙️ AJUSTES" && (
+                {activeCategory !== "📅 CALENDARIO" && activeCategory !== "⚙️ AJUSTES" && (
                     <ErrorBoundary fallbackTitle="Error en Selector de Bots">
                         {selectedPurchaseId === null ? (
                             /* ================= CATÁLOGO DE MINI-TARJETAS (VISTA PRINCIPAL) ================= */
