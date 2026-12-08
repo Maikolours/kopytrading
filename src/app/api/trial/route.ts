@@ -43,8 +43,8 @@ export async function POST(req: Request) {
             });
         }
 
-        if (!bot) {
-            return NextResponse.json({ error: "No hay bots disponibles para prueba en este momento" }, { status: 404 });
+        if (!bot || bot.status !== "ACTIVE") {
+            return NextResponse.json({ error: "Nuestros bots se encuentran temporalmente en mantenimiento técnico y auditoría. Volveremos a abrir las pruebas muy pronto." }, { status: 503 });
         }
 
         // Buscar o crear usuario
