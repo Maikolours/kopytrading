@@ -87,8 +87,8 @@ export function BotRemoteControl({
 
     useEffect(() => {
         fetchBotData();
-        const interval = setInterval(() => { if (typeof document !== "undefined" && document.hidden) return; fetchBotData(); }, 45000);
-        return () => clearInterval(interval);
+        // Sin polling automático en segundo plano: solo carga al abrir la página o pulsar botones
+        return;
     }, [purchaseId, account, symbol]);
 
     const fetchBotData = async () => {
