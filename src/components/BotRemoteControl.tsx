@@ -87,7 +87,7 @@ export function BotRemoteControl({
 
     useEffect(() => {
         fetchBotData();
-        const interval = setInterval(() => { if (typeof document !== "undefined" && document.hidden) return; fetchBotData(); }, 15000);
+        const interval = setInterval(() => { if (typeof document !== "undefined" && document.hidden) return; fetchBotData(); }, 45000);
         return () => clearInterval(interval);
     }, [purchaseId, account, symbol]);
 

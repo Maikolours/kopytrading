@@ -24,11 +24,11 @@ export function SyncStatus({ initialLastSync }: SyncStatusProps) {
             const now = new Date().getTime();
             const diff = now - lastSync.getTime();
             // Consideramos online si hubo sync en los últimos 15 segundos
-            setIsOnline(diff < 15000);
+            setIsOnline(diff < 90000);
         };
 
         checkStatus();
-        const interval = setInterval(checkStatus, 5000); // Check cada 5s
+        const interval = setInterval(checkStatus, 15000); // Check cada 15s
         return () => clearInterval(interval);
     }, [lastSync]);
 
