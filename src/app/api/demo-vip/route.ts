@@ -7,7 +7,7 @@ import { authOptions } from "@/lib/auth";
 
 const DEMO_BOT_IDS = [
     "cmn9hf8yc0000vhbcq9hbxk0j", // MAIKO PRO GOLD YANE DEMO v11.35
-    "cmx7mhb0c0000vhx4vgdkaaxr", // MAIKO PRO ASIAN DEMO v1
+    "cmxgk3mhv0000vhvoqao94qeq", // MAIKO ASIAN BREAKOUT PRO (DEMO 30 DIAS)
 ];
 
 export async function POST(req: Request) {
@@ -94,7 +94,7 @@ export async function POST(req: Request) {
                 if (isEternalUser) {
                     expiresAt.setFullYear(expiresAt.getFullYear() + 100);
                 } else {
-                    expiresAt.setDate(expiresAt.getDate() + 7);
+                    expiresAt.setDate(expiresAt.getDate() + 30);
                 }
 
                 purchase = await prisma.purchase.create({

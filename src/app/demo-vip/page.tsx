@@ -15,7 +15,7 @@ interface ActivatedLicense {
     expiresAt: string | null;
 }
 
-const BOTS_IN_MAINTENANCE = true;
+const BOTS_IN_MAINTENANCE = false;
 
 function DemoVipContent() {
     if (BOTS_IN_MAINTENANCE) {
