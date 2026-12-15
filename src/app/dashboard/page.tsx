@@ -51,7 +51,7 @@ export default async function DashboardPage() {
                         }
                     },
                     orderBy: { closedAt: 'desc' },
-                    take: 10
+                    take: 200
                 }
             },
             orderBy: { createdAt: 'desc' }
