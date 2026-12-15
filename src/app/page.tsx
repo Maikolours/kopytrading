@@ -68,30 +68,30 @@ export default function Home() {
                 <div className="flex-1 text-center md:text-left z-10">
                   <div className="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-black px-3.5 py-1 rounded-full uppercase tracking-widest mb-2 shadow-sm">
                     <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-                    <span>PRUEBA ABIERTA ? 30 D?AS GRATIS EN CUENTA DEMO</span>
+                    <span>PRUEBA ABIERTA · 30 DÍAS GRATIS EN CUENTA DEMO</span>
                   </div>
                   <div className="text-2xl sm:text-3xl font-black text-white uppercase italic tracking-tighter mb-2">
-                    DISPONIBLES EN DEMO (30 D?AS): <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500">BREAKOUT PRO &amp; YANE v11.35</span>
+                    DISPONIBLES EN DEMO (30 DÍAS): <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500">BREAKOUT PRO &amp; YANE v11.35</span>
                   </div>
                   <p className="text-slate-300 leading-relaxed max-w-2xl text-xs sm:text-sm font-light">
-                    Ya puedes probar gratis durante <strong className="text-amber-300 font-semibold">30 d?as en cuenta DEMO</strong> nuestros dos motores activos en <strong className="text-amber-400 font-semibold">XAUUSD (M5)</strong>: <strong className="text-white font-semibold">MAIKO ASIAN BREAKOUT PRO</strong> (0 rejilla, 1 operaci?n al d?a, validado en 254M ticks reales) y <strong className="text-emerald-300 font-semibold">MAIKO PRO GOLD YANE v11.35</strong>. <span className="text-slate-400">El resto de algoritmos (como MAIKO PRO ASIAN) y las versiones REAL siguen actualmente en producci?n y auditor?a.</span>
+                    Ya puedes probar gratis durante <strong className="text-amber-300 font-semibold">30 días en cuenta DEMO</strong> nuestros dos motores activos en <strong className="text-amber-400 font-semibold">XAUUSD (M5)</strong>: <strong className="text-white font-semibold">MAIKO ASIAN BREAKOUT PRO</strong> (0 rejilla, 1 operación al día, validado en 254M ticks reales) y <strong className="text-emerald-300 font-semibold">MAIKO PRO GOLD YANE v11.35</strong>. <span className="text-slate-400">El resto de algoritmos (como MAIKO PRO ASIAN) y las versiones REAL siguen actualmente en producción y auditoría.</span>
                   </p>
                 </div>
                 
                 <div className="flex-shrink-0 z-10 w-full md:w-auto flex flex-col sm:flex-row gap-2.5">
                   <Link href="/bots/cmxgk3mhv0000vhvoqao94qeq">
                     <Button variant="accent" className="w-full md:w-auto bg-gradient-to-r from-amber-400 to-yellow-300 hover:brightness-110 text-slate-950 px-5 py-4 h-auto font-black uppercase tracking-wider text-xs shadow-xl shadow-amber-500/20 border-none">
-                      ?? Demo BREAKOUT (30d)
+                      ⚡ Demo BREAKOUT (30d)
                     </Button>
                   </Link>
                   <Link href="/bots/cmn9hf8yc0000vhbcq9hbxk0j">
                     <Button variant="accent" className="w-full md:w-auto bg-gradient-to-r from-emerald-400 to-teal-300 hover:brightness-110 text-slate-950 px-5 py-4 h-auto font-black uppercase tracking-wider text-xs shadow-xl shadow-emerald-500/20 border-none">
-                      ?? Demo YANE (30d)
+                      ⚡ Demo YANE (30d)
                     </Button>
                   </Link>
                   <Link href="/demo-vip">
                     <Button variant="outline" className="w-full md:w-auto border-amber-500/40 text-amber-300 hover:bg-amber-500/10 px-4 py-4 h-auto font-black uppercase tracking-wider text-xs">
-                      ?? Activar Gratis
+                      🎁 Activar Gratis
                     </Button>
                   </Link>
                 </div>
@@ -186,31 +186,31 @@ export default function Home() {
           </div>
         </section>
 
-        {/* === SHOWCASE OFICIAL: DISPONIBLES EN DEMO 30 D?AS (BREAKOUT PRO + YANE) === */}
+        {/* === SHOWCASE OFICIAL: DISPONIBLES EN DEMO 30 DÍAS (BREAKOUT PRO + YANE) === */}
         <section className="px-4 sm:px-6 lg:px-8 mb-16">
           <div className="max-w-7xl mx-auto space-y-8">
             <div className="text-center space-y-2">
               <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-[10px] font-black px-3.5 py-1 rounded-full uppercase tracking-widest">
-                ? PRUEBA GRATUITA 30 D?AS EN CUENTA DEMO ? XAUUSD M5
+                ⚡ PRUEBA GRATUITA 30 DÍAS EN CUENTA DEMO · XAUUSD M5
               </div>
               <h2 className="text-2xl sm:text-4xl font-black text-white uppercase italic tracking-tight">
                 Disponibles Ahora en Demo: <span className="text-amber-400">BREAKOUT PRO</span> &amp; <span className="text-emerald-400">YANE</span>
               </h2>
               <p className="text-xs sm:text-sm text-text-muted max-w-2xl mx-auto">
-                Actualmente solo est?n abiertas estas 2 versiones <strong>DEMO de 30 d?as</strong> para validaci?n en MetaTrader 5. El resto de algoritmos (como MAIKO PRO ASIAN) y las licencias para cuenta REAL se encuentran en fase de producci?n y auditor?a.
+                Actualmente solo están abiertas estas 2 versiones <strong>DEMO de 30 días</strong> para validación en MetaTrader 5. El resto de algoritmos (como MAIKO PRO ASIAN) y las licencias para cuenta REAL se encuentran en fase de producción y auditoría.
               </p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {/* CARD 1: MAIKO ASIAN BREAKOUT PRO (DEMO 30 D?AS) */}
+              {/* CARD 1: MAIKO ASIAN BREAKOUT PRO (DEMO 30 DÍAS) */}
               <div className="rounded-[2rem] border-2 border-amber-400/45 bg-gradient-to-b from-amber-950/35 via-[#0d111a] to-[#080a10] p-6 sm:p-8 flex flex-col gap-5 shadow-2xl">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <span className="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[9px] font-black uppercase tracking-widest mb-2">
-                      DISPONIBLE ? DEMO 30 D?AS ? 0 REJILLA
+                      DISPONIBLE ? DEMO 30 DÍAS ? 0 REJILLA
                     </span>
                     <h3 className="text-xl sm:text-2xl font-black text-white uppercase italic">MAIKO ASIAN BREAKOUT PRO</h3>
-                    <p className="text-xs text-text-muted mt-1">Rupturas limpias de caja asi?tica en Oro (M5). 1 sola operaci?n al d?a, sin rejilla ni martingala, con SL, Break Even y Trailing en el br?ker.</p>
+                    <p className="text-xs text-text-muted mt-1">Rupturas limpias de caja asiática en Oro (M5). 1 sola operación al día, sin rejilla ni martingala, con SL, Break Even y Trailing en el bróker.</p>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-black uppercase shrink-0">XAUUSD M5</span>
                 </div>
@@ -225,7 +225,7 @@ export default function Home() {
                     <div className="text-lg font-black text-emerald-400">+219.3%</div>
                   </div>
                   <div className="bg-white/[0.03] rounded-xl p-3 border border-white/5">
-                    <div className="text-[9px] text-text-muted uppercase font-bold">Drawdown M?x</div>
+                    <div className="text-[9px] text-text-muted uppercase font-bold">Drawdown Máx</div>
                     <div className="text-lg font-black text-amber-400">16.67%</div>
                   </div>
                   <div className="bg-white/[0.03] rounded-xl p-3 border border-white/5">
@@ -237,11 +237,11 @@ export default function Home() {
                 <div className="grid grid-cols-2 gap-3 mt-auto">
                   <Link href="/bots/cmxgk3mhv0000vhvoqao94qeq">
                     <Button className="w-full bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-black text-[10px] uppercase tracking-wider py-3 rounded-xl border-none">
-                      ?? Probar Demo 30d
+                      ⚡ Probar Demo 30d
                     </Button>
                   </Link>
                   <div className="flex items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-white/40 font-bold text-[10px] uppercase tracking-wider py-3 px-2 text-center">
-                    ?? Real en Producci?n
+                    🔒 Real en Producción
                   </div>
                 </div>
               </div>
@@ -251,10 +251,10 @@ export default function Home() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[9px] font-black uppercase tracking-widest mb-2">
-                      DISPONIBLE ? DEMO 30 D?AS GRATIS
+                      DISPONIBLE ? DEMO 30 DÍAS GRATIS
                     </span>
                     <h3 className="text-xl sm:text-2xl font-black text-white uppercase italic">MAIKO PRO GOLD YANE v11.35</h3>
-                    <p className="text-xs text-text-muted mt-1">Motor cuantitativo propietario en M5 con gesti?n autom?tica de riesgo, filtros estructurales y HUD Pro Manager.</p>
+                    <p className="text-xs text-text-muted mt-1">Motor cuantitativo propietario en M5 con gestión automática de riesgo, filtros estructurales y HUD Pro Manager.</p>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black uppercase shrink-0">XAUUSD M5</span>
                 </div>
@@ -270,7 +270,7 @@ export default function Home() {
                   </div>
                   <div className="bg-white/[0.03] rounded-xl p-3 border border-white/5">
                     <div className="text-[9px] text-text-muted uppercase font-bold">Prueba Gratis</div>
-                    <div className="text-lg font-black text-amber-400">30 D?as</div>
+                    <div className="text-lg font-black text-amber-400">30 Días</div>
                   </div>
                   <div className="bg-white/[0.03] rounded-xl p-3 border border-white/5">
                     <div className="text-[9px] text-text-muted uppercase font-bold">Directo Demo</div>
@@ -281,11 +281,11 @@ export default function Home() {
                 <div className="grid grid-cols-2 gap-3 mt-auto">
                   <Link href="/bots/cmn9hf8yc0000vhbcq9hbxk0j">
                     <Button className="w-full bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black text-[10px] uppercase tracking-wider py-3 rounded-xl border-none">
-                      ?? Probar Demo 30d
+                      ⚡ Probar Demo 30d
                     </Button>
                   </Link>
                   <div className="flex items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-white/40 font-bold text-[10px] uppercase tracking-wider py-3 px-2 text-center">
-                    ?? Real en Producci?n
+                    🔒 Real en Producción
                   </div>
                 </div>
               </div>

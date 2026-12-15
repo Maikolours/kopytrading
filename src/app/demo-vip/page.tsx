@@ -145,7 +145,7 @@ function DemoVipContent() {
                     <h1 className="text-3xl sm:text-5xl font-black italic uppercase tracking-tight leading-tight">
                         Descarga Gratis Nuestros{" "}
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-300 to-amber-300">
-                            2 Bots Demo (7 Días)
+                            2 Bots Demo (30 Días)
                         </span>
                     </h1>
 
@@ -274,7 +274,7 @@ function DemoVipContent() {
                             </button>
 
                             <p className="text-[10px] text-center text-slate-500">
-                                Invitación exclusiva válida para cuentas DEMO de MetaTrader 5 durante 7 días. Al continuar aceptas el{" "}
+                                Invitación exclusiva válida para cuentas DEMO de MetaTrader 5 durante 30 días. Al continuar aceptas el{" "}
                                 <Link href="/legal/riesgo" className="underline hover:text-slate-300">
                                     Aviso de Riesgo
                                 </Link>
@@ -305,7 +305,7 @@ function DemoVipContent() {
                                             🤖 {lic.botName}
                                         </h3>
                                         <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 self-start">
-                                            ✓ Activa · 7 Días Demo
+                                            ✓ Activa · 30 Días Demo
                                         </span>
                                     </div>
 
