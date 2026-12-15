@@ -339,9 +339,7 @@ export function DashboardContainer({ purchases }: DashboardContainerProps) {
                                             const openPositionsList = Array.isArray(p.activePositions) ? p.activePositions : [];
                                             const openCount = openPositionsList.length;
                                             const floatingFromPos = openPositionsList.reduce((acc: number, pos: any) => acc + (Number(pos.profit) || 0), 0);
-                                            const displayFloating = openCount > 0
-                                                ? floatingFromPos
-                                                : (displayEquity !== null && displayBalance !== null ? Number((displayEquity - displayBalance).toFixed(2)) : 0);
+                                            const displayFloating = openCount > 0 ? Number(floatingFromPos.toFixed(2)) : 0;
 
                                             const todayTradesList = Array.isArray(p.pastTrades) ? p.pastTrades : [];
                                             const todayProfitFromHistory = todayTradesList.reduce((acc: number, tr: any) => acc + (Number(tr.profit) || 0), 0);
