@@ -103,7 +103,17 @@ export default async function DashboardPage() {
                         </Link>
                     </div>
                 ) : (
-                    <DashboardContainer purchases={serializedPurchases} />
+                    <>
+                        <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-3.5 py-2.5 text-[11px] leading-relaxed text-amber-100/85">
+                            <span className="mt-0.5 shrink-0 text-amber-400">ℹ️</span>
+                            <p>
+                                <strong className="text-amber-300 font-bold">Aviso de telemetría (refresco cada ~20s):</strong>{" "}
+                                Los datos de balance, flotante y operaciones son aproximados y se actualizan automáticamente cada{" "}
+                                <strong className="text-white">20 segundos</strong> mientras esta pestaña está abierta, por lo que pueden presentar unos segundos de retraso respecto a tu bróker. Para cotización al segundo o cierres urgentes, utiliza siempre tu terminal <strong className="text-white">MetaTrader 5</strong>.
+                            </p>
+                        </div>
+                        <DashboardContainer purchases={serializedPurchases} />
+                    </>
                 )}
             </div>
         </div>
