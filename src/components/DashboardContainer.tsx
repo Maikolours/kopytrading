@@ -332,13 +332,30 @@ export function DashboardContainer({ purchases }: DashboardContainerProps) {
                                             const displayBalance = parsedSettings?.balance !== undefined && parsedSettings?.balance !== null 
                                                 ? Number(parsedSettings.balance) 
                                                 : (p.balance && Number(p.balance) > 0 ? Number(p.balance) : null);
+                                            const displayEquity = parsedSettings?.equity !== undefined && parsedSettings?.equity !== null
+                                                ? Number(parsedSettings.equity)
+                                                : (p.equity && Number(p.equity) > 0 ? Number(p.equity) : null);
+
+                                            const openPositionsList = Array.isArray(p.activePositions) ? p.activePositions : [];
+                                            const openCount = openPositionsList.length;
+                                            const floatingFromPos = openPositionsList.reduce((acc: number, pos: any) => acc + (Number(pos.profit) || 0), 0);
+                                            const displayFloating = openCount > 0
+                                                ? floatingFromPos
+                                                : (displayEquity !== null && displayBalance !== null ? Number((displayEquity - displayBalance).toFixed(2)) : 0);
+
+                                            const todayTradesList = Array.isArray(p.pastTrades) ? p.pastTrades : [];
+                                            const todayProfitFromHistory = todayTradesList.reduce((acc: number, tr: any) => acc + (Number(tr.profit) || 0), 0);
+                                            const displayTodayProfit = parsedSettings?.pnl !== undefined && parsedSettings?.pnl !== null && todayTradesList.length === 0
+                                                ? Number(parsedSettings.pnl)
+                                                : todayProfitFromHistory;
+
 
                                             const isManuallyHidden = hiddenBotIds.includes(p.id);
 
                                             return (
                                                 <div 
                                                     key={p.id}
-                                                    className={`group relative overflow-hidden rounded-[1.5rem] border ${hasUpdate ? 'border-amber-500/50 shadow-[0_0_25px_rgba(245,158,11,0.1)]' : botTheme.border} bg-surface/40 backdrop-blur-2xl p-5 transition-all duration-500 hover:scale-[1.01] hover:border-brand-light/50 hover:shadow-[0_15px_35px_rgba(168,85,247,0.15)] flex flex-col justify-between h-[245px]`}
+                                                    className={`group relative overflow-hidden rounded-[1.5rem] border ${hasUpdate ? 'border-amber-500/50 shadow-[0_0_25px_rgba(245,158,11,0.1)]' : botTheme.border} bg-surface/40 backdrop-blur-2xl p-5 transition-all duration-500 hover:scale-[1.01] hover:border-brand-light/50 hover:shadow-[0_15px_35px_rgba(168,85,247,0.15)] flex flex-col justify-between min-h-[272px]`}
                                                 >
                                                     {/* Glow de fondo decorativo */}
                                                     <div className={`absolute top-0 right-0 w-32 h-32 ${hasUpdate ? 'bg-amber-500/20' : botTheme.glow} blur-[50px] -mr-10 -mt-10 rounded-full transition-all duration-700 opacity-30 group-hover:opacity-60`} />
@@ -382,40 +399,66 @@ export function DashboardContainer({ purchases }: DashboardContainerProps) {
                                                         </div>
                                                     </div>
 
-                                                    {/* Balance & Info de Prueba */}
-                                                    <div className="py-2 flex items-center justify-between border-t border-white/5 mt-auto relative z-10">
-                                                        <div>
-                                                            <p className="text-[7px] font-black uppercase tracking-widest text-white/25">Balance MT5</p>
-                                                            <p className="text-lg font-black text-white font-mono leading-none mt-1">
-                                                                {displayBalance !== null ? `${displayBalance.toFixed(2)} ${currency}` : <span className="text-xs text-white/40 font-normal">Sin Sincronizar</span>}
-                                                            </p>
+                                                    {/* Balance, Ganado Hoy, Flotante & Info de Prueba */}
+                                                    <div className="pt-2.5 pb-1 space-y-2.5 border-t border-white/5 mt-auto relative z-10">
+                                                        <div className="grid grid-cols-3 gap-2">
+                                                            <div>
+                                                                <p className="text-[7px] font-black uppercase tracking-widest text-white/30">Balance MT5</p>
+                                                                <p className="text-sm sm:text-base font-black text-white font-mono leading-none mt-1">
+                                                                    {displayBalance !== null ? `${displayBalance.toFixed(2)}${currency}` : <span className="text-[10px] text-white/40 font-normal">--</span>}
+                                                                </p>
+                                                            </div>
+                                                            <div>
+                                                                <p className="text-[7px] font-black uppercase tracking-widest text-white/30">Ganado Hoy</p>
+                                                                <p className={`text-sm sm:text-base font-black font-mono leading-none mt-1 ${displayTodayProfit > 0 ? 'text-success' : displayTodayProfit < 0 ? 'text-danger' : 'text-white/60'}`}>
+                                                                    {displayTodayProfit > 0 ? '+' : ''}{displayTodayProfit.toFixed(2)}{currency}
+                                                                </p>
+                                                            </div>
+                                                            <div className="text-right">
+                                                                <p className="text-[7px] font-black uppercase tracking-widest text-white/30">Flotante</p>
+                                                                <p className={`text-sm sm:text-base font-black font-mono leading-none mt-1 ${displayFloating > 0 ? 'text-success' : displayFloating < 0 ? 'text-danger' : 'text-white/60'}`}>
+                                                                    {displayFloating > 0 ? '+' : ''}{displayFloating.toFixed(2)}{currency}
+                                                                </p>
+                                                            </div>
                                                         </div>
 
-                                                        {/* Contador de Días Demo */}
-                                                        <div className="text-right">
-                                                            {botProduct.name.toUpperCase().includes("DEMO") ? (
-                                                                isOwner ? (
-                                                                    <span className="text-[8px] font-black text-brand-light uppercase tracking-widest bg-brand/10 border border-brand/20 px-2 py-1 rounded">
-                                                                        ♾️ ACCESO DEMO ILIMITADO
-                                                                    </span>
-                                                                ) : expiresAt ? (
-                                                                    <span className={`text-[8px] font-black uppercase tracking-widest px-2 py-1 rounded border ${daysRemaining && daysRemaining > 5 ? 'text-orange-400 bg-orange-500/10 border-orange-500/20' : 'text-danger bg-danger/10 border-danger/20'}`}>
-                                                                        ⏳ {daysRemaining} DÍAS RESTANTES
-                                                                    </span>
-                                                                ) : (
-                                                                    <span className="text-[8px] font-black text-orange-400 uppercase tracking-widest bg-orange-500/10 border border-orange-500/20 px-2 py-1 rounded">
-                                                                        ⏳ 7 DÍAS DEMO
-                                                                    </span>
-                                                                )
+                                                        <div className="flex items-center justify-between pt-1">
+                                                            {openCount > 0 ? (
+                                                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[8px] font-black uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30 animate-pulse">
+                                                                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                                                                    {openCount} {openCount === 1 ? 'OP ABIERTA' : 'OPS ABIERTAS'}
+                                                                </span>
                                                             ) : (
-                                                                <span className="text-[8px] font-black text-white/20 uppercase tracking-widest">
-                                                                    LICENCIA COMPLETA
+                                                                <span className="text-[8px] font-bold uppercase tracking-wider text-white/30">
+                                                                    Sin ops abiertas
                                                                 </span>
                                                             )}
+
+                                                            {/* Contador de D?as Demo */}
+                                                            <div className="text-right">
+                                                                {botProduct.name.toUpperCase().includes("DEMO") ? (
+                                                                    isOwner ? (
+                                                                        <span className="text-[8px] font-black text-brand-light uppercase tracking-widest bg-brand/10 border border-brand/20 px-2 py-0.5 rounded">
+                                                                            ADMIN DEMO
+                                                                        </span>
+                                                                    ) : expiresAt ? (
+                                                                        <span className={`text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded border ${daysRemaining && daysRemaining > 5 ? 'text-orange-400 bg-orange-500/10 border-orange-500/20' : 'text-danger bg-danger/10 border-danger/20'}`}>
+                                                                            ? {daysRemaining} D?AS RESTANTES
+                                                                        </span>
+                                                                    ) : (
+                                                                        <span className="text-[8px] font-black text-orange-400 uppercase tracking-widest bg-orange-500/10 border border-orange-500/20 px-2 py-0.5 rounded">
+                                                                            ? 30 D?AS DEMO
+                                                                        </span>
+                                                                    )
+                                                                ) : (
+                                                                    <span className="text-[8px] font-black text-white/25 uppercase tracking-widest">
+                                                                        LICENCIA COMPLETA
+                                                                    </span>
+                                                                )}
+                                                            </div>
                                                         </div>
                                                     </div>
 
-                                                    {/* Botón de Entrada */}
                                                     <button
                                                         onClick={() => {
                                                             setSelectedPurchaseId(p.id);
