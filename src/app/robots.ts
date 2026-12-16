@@ -5,7 +5,18 @@ export default function robots(): MetadataRoute.Robots {
         rules: {
             userAgent: "*",
             allow: "/",
-            disallow: ["/api/", "/admin/", "/dashboard/", "/login/", "/checkout/", "/uploads/"],
+            disallow: [
+                "/api/",
+                "/admin/",
+                "/dashboard/",
+                "/login/",
+                "/checkout/",
+                "/uploads/",
+                "/demo-vip/",
+                "/vip/",
+                "/download/",
+                "/lanzamiento/",
+            ],
         },
         sitemap: "https://www.kopytrading.com/sitemap.xml",
     };

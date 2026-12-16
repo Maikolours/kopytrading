@@ -6,13 +6,14 @@ import { ACADEMIA_MODULES } from "@/lib/academiaData";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = "https://www.kopytrading.com";
 
-    // Rutas estáticas principales y válidas
+    // Rutas estáticas públicas de alto valor editorial y herramientas
     const staticRoutes = [
         "",
         "/academia",
         "/bots",
         "/articulos",
         "/activos",
+        "/calculadora-riesgo",
         "/como-funciona",
         "/instalar",
         "/sobre-nosotros",
@@ -25,11 +26,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ].map((route) => ({
         url: `${baseUrl}${route}`,
         lastModified: new Date(),
-        changeFrequency: (route === "" || route === "/academia" ? "daily" : "weekly") as "daily" | "weekly",
-        priority: route === "" ? 1 : route === "/academia" ? 0.95 : 0.8,
+        changeFrequency: (route === "" || route === "/academia" || route === "/articulos" ? "daily" : "weekly") as "daily" | "weekly",
+        priority: route === "" ? 1 : route === "/academia" || route === "/articulos" ? 0.95 : 0.8,
     }));
 
-    // Rutas dinámicas de lecciones públicas de la Academia (excluimos las VIP con candado para evitar thin content en Google/AdSense)
+    // Rutas dinámicas de lecciones públicas de la Academia (excluimos las VIP con candado)
     const academiaLessonRoutes: MetadataRoute.Sitemap = ACADEMIA_MODULES.flatMap((mod) =>
         mod.lessons
             .filter((lesson) => !lesson.isVip)
@@ -41,27 +42,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             }))
     );
 
-    // Rutas dinámicas de artículos del blog
+    // Rutas dinámicas de artículos del blog (alto valor SEO y AdSense)
     const blogRoutes = ARTICLES.map((article) => ({
         url: `${baseUrl}/articulos/${article.slug}`,
         lastModified: new Date(),
-        changeFrequency: "monthly" as const,
-        priority: 0.6,
+        changeFrequency: "weekly" as const,
+        priority: 0.85,
     }));
 
-    // Rutas dinámicas de bots (productos activos)
+    // Solo incluimos bots con status ACTIVE (evitamos indexar páginas en mantenimiento/producción)
     let botRoutes: MetadataRoute.Sitemap = [];
     try {
         const activeBots = await prisma.botProduct.findMany({
-            where: { isActive: true },
+            where: { isActive: true, status: "ACTIVE" },
             select: { id: true, updatedAt: true }
         });
-        
+
         botRoutes = activeBots.map((bot) => ({
             url: `${baseUrl}/bots/${bot.id}`,
             lastModified: bot.updatedAt || new Date(),
             changeFrequency: "weekly" as const,
-            priority: 0.9,
+            priority: 0.85,
         }));
     } catch (error) {
         console.error("Error generating bot routes for sitemap:", error);

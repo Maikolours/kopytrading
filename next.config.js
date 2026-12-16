@@ -7,10 +7,6 @@ const nextConfig = {
     typescript: {
         ignoreBuildErrors: true,
     },
-    devIndicators: {
-        buildActivity: false,
-        appIsrStatus: false,
-    },
     async redirects() {
         return [
             {
@@ -21,6 +17,7 @@ const nextConfig = {
         ];
     },
     async headers() {
+        const noIndexHeader = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }];
         return [
             {
                 source: '/(.*)',
@@ -36,6 +33,15 @@ const nextConfig = {
                     },
                 ],
             },
+            { source: '/login', headers: noIndexHeader },
+            { source: '/dashboard/:path*', headers: noIndexHeader },
+            { source: '/admin/:path*', headers: noIndexHeader },
+            { source: '/checkout/:path*', headers: noIndexHeader },
+            { source: '/demo-vip', headers: noIndexHeader },
+            { source: '/vip/:path*', headers: noIndexHeader },
+            { source: '/download', headers: noIndexHeader },
+            { source: '/lanzamiento', headers: noIndexHeader },
+            { source: '/api/:path*', headers: noIndexHeader },
         ];
     },
 };
