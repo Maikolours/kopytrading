@@ -251,7 +251,7 @@ export default function Home() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[9px] font-black uppercase tracking-widest mb-2">
-                      DISPONIBLE ? DEMO 30 DÍAS GRATIS
+                      DISPONIBLE · DEMO 30 DÍAS GRATIS
                     </span>
                     <h3 className="text-xl sm:text-2xl font-black text-white uppercase italic">MAIKO PRO GOLD YANE v11.35</h3>
                     <p className="text-xs text-text-muted mt-1">Motor cuantitativo propietario en M5 con gestión automática de riesgo, filtros estructurales y HUD Pro Manager.</p>
@@ -260,7 +260,7 @@ export default function Home() {
                 </div>
 
                 <div className="rounded-xl overflow-hidden border border-white/10 bg-black/50 p-1">
-                  <img src="/images/backtests/backtest_2026_curva.png" alt="Backtest MAIKO PRO GOLD YANE 2026" width={1024} height={310} className="w-full h-48 sm:h-56 object-contain rounded-lg" />
+                  <img src="/images/maiko-yane-pro.jpg" alt="MAIKO PRO GOLD YANE v11.35" className="w-full h-48 sm:h-56 object-cover object-top rounded-lg contrast-[1.06] saturate-[1.12]" />
                 </div>
 
                 <div className="grid grid-cols-3 gap-3 text-center">
@@ -274,7 +274,7 @@ export default function Home() {
                   </div>
                   <div className="bg-white/[0.03] rounded-xl p-3 border border-white/5">
                     <div className="text-[9px] text-text-muted uppercase font-bold">Directo Demo</div>
-                    <div className="text-lg font-black text-cyan-400">Activo ?</div>
+                    <div className="text-lg font-black text-cyan-400">Activo ✓</div>
                   </div>
                 </div>
 
