@@ -74,6 +74,19 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
 
     const getBotAccent = (bot: any) => {
         let image = "";
+        const up = (bot.name || "").toUpperCase();
+        if (up.includes("BREAKOUT")) {
+            image = "/images/maiko-breakout-pro.jpg";
+            return { accent: "text-amber-400", badge: "from-amber-500 to-yellow-600", glow: "bg-amber-500/20", image };
+        }
+        if (up.includes("YANE")) {
+            image = "/images/maiko-yane-pro.jpg";
+            return { accent: "text-emerald-400", badge: "from-emerald-500 to-teal-600", glow: "bg-emerald-500/20", image };
+        }
+        if (up.includes("ASIAN")) {
+            image = "/images/maiko-asian-pro.jpg";
+            return { accent: "text-cyan-300", badge: "from-blue-600 to-cyan-500", glow: "bg-cyan-500/20", image };
+        }
         if (bot.instrument === 'BTCUSD') {
             image = "/images/maiko-btc.png";
             return { accent: "text-amber-400", badge: "from-amber-500 to-orange-600", glow: "bg-amber-500/10", image };
@@ -236,13 +249,20 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
                                      </div>
                                  )}
 
-                                <CardHeader className="relative overflow-hidden pb-4 pt-10">
-                                    <div className={`absolute top-0 right-0 w-32 h-32 ${colors.glow} blur-3xl -mr-16 -mt-16 transition-opacity duration-700 group-hover:opacity-100 ${isDemo ? 'opacity-40' : 'opacity-20'}`} />
-                                    
-                                    {/* Maiko Avatar */}
-                                    <div className="absolute top-[-20px] right-[-20px] w-32 h-32 opacity-60 group-hover:opacity-100 transition-opacity duration-700 mix-blend-screen pointer-events-none z-0">
-                                        {colors.image && <img src={colors.image} alt="Maiko Warrior" className="w-full h-full object-cover rounded-full" width={400} height={300} loading="lazy" />}
+                                {/* Carátula Maiko de alto contraste */}
+                                {colors.image && (
+                                    <div className="relative w-full h-56 overflow-hidden bg-black">
+                                        <img
+                                            src={colors.image}
+                                            alt={bot.name}
+                                            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105 contrast-[1.06] saturate-[1.12]"
+                                            loading="lazy"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d14] via-[#0b0d14]/25 to-transparent pointer-events-none" />
                                     </div>
+                                )}
+
+                                <CardHeader className="relative overflow-hidden pb-4 pt-4">
 
                                     <div className="flex justify-between items-start mb-3 relative z-10">
                                         <div className="flex flex-col gap-2 min-w-0 pr-2">
