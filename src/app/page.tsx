@@ -226,7 +226,7 @@ export default function Home() {
                   </div>
                   <div className="bg-white/[0.03] rounded-xl p-3 border border-white/5">
                     <div className="text-[9px] text-text-muted uppercase font-bold">Drawdown Máx</div>
-                    <div className="text-lg font-black text-amber-400">16.67%</div>
+                    <div className="text-lg font-black text-amber-400">16.26%</div>
                   </div>
                   <div className="bg-white/[0.03] rounded-xl p-3 border border-white/5">
                     <div className="text-[9px] text-text-muted uppercase font-bold">Monte Carlo</div>

@@ -346,7 +346,7 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
                                                     {isBreakout ? "0 Rejilla · 1 Operación/Día (M5)" : "Escudo Techos/Suelos (M5)"}
                                                 </div>
                                                 <p className="text-[9px] text-amber-300 mt-0.5 font-medium">
-                                                    {isBreakout ? "254M ticks reales (+219% · 0% ruina)" : "Motor YANE v11.35 en cuenta DEMO"}
+                                                    {isBreakout ? "254M ticks reales (+297% · 16.26% DD · 0% ruina)" : "Validación en vivo en cuenta DEMO (30 días)"}
                                                 </p>
                                             </div>
                                             <div className="flex flex-col gap-2 w-full">
@@ -357,7 +357,7 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
                                                 </Link>
                                                 <Link href={`/bots/${bot.id}#especificaciones`} className="w-full">
                                                     <Button size="sm" variant="outline" className="w-full font-black uppercase tracking-[0.1em] text-[9px] h-8 rounded-xl border-white/20 text-white hover:text-amber-300 hover:border-amber-400/40 bg-white/[0.03]">
-                                                        Ver Backtest &amp; Monte Carlo 🔍
+                                                        {isBreakout ? "Ver Backtest & Monte Carlo 🔍" : "Ver Ficha del Bot 🔍"}
                                                     </Button>
                                                 </Link>
                                             </div>

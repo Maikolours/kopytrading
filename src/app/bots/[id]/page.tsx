@@ -342,213 +342,108 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                         </div>
 
                         {/* SECCIÓN DE AUDITORÍA VISUAL DEL BACKTEST, MONTE CARLO Y STRESS TESTING */}
-                        {bot.name.toUpperCase().includes("ASIAN") ? (
-                        <div className="glass-card p-6 sm:p-8 border border-cyan-500/20 w-full overflow-hidden space-y-6">
+                        {bot.name.toUpperCase().includes("BREAKOUT") ? (
+                        <div className="glass-card p-6 sm:p-8 border border-amber-500/25 w-full overflow-hidden space-y-6">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div>
-                                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-cyan-400">Auditoría Cuantitativa 2 Años • Sesión Asiática</div>
-                                    <h4 className="text-xl font-black text-white uppercase italic tracking-tight">Auditoría Oficial 2025–2026 (XAUUSD · M1)</h4>
+                                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-400">Auditoría Cuantitativa 2 Años · 0 Rejilla</div>
+                                    <h4 className="text-xl font-black text-white uppercase italic tracking-tight">Auditoría Oficial 2025–2026 (XAUUSD · M5)</h4>
                                 </div>
                                 <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black px-3 py-1.5 rounded-full uppercase tracking-widest">
-                                    ✓ Calidad 99% · 7.423 Operaciones
+                                    ✓ 100% Ticks Reales (254M) · 100 ms
                                 </div>
                             </div>
 
                             <p className="text-xs text-text-muted font-light leading-relaxed">
-                                Auditoría cuantitativa de 2 años completos (Enero 2025 – Noviembre 2026) operando exclusivamente en sesión asiática (02:00–10:00) sobre XAUUSD M1 con reversión de picos, cierre conjunto desde precio medio y Stop Loss progresivo (% al inicio + techo máximo fijo en $). 12 de 12 meses del calendario en positivo y 0.00% de riesgo de ruina en 1.000 simulaciones Monte Carlo.
+                                Auditoría oficial ejecutada en MetaTrader 5 sobre <strong className="text-white">254.014.525 ticks reales</strong> (Enero 2025 – Noviembre 2026) con retraso de ejecución real de <strong className="text-white">100 ms</strong>, depósito inicial de $1.000 y apalancamiento 1:200. Sistema limpio de 1 operación diaria, 0 rejilla, 0 martingala, Stop Loss real en el bróker, Break Even positivo y Trailing Stop dinámico.
                             </p>
 
                             <div className="space-y-6">
                                 <div className="space-y-2">
                                     <div className="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
                                         <span>📈 Curva de Balance y Patrimonio 2 Años (2025–2026)</span>
-                                        <span className="text-emerald-400 font-black">+$25.485,32 (LR 0.98)</span>
+                                        <span className="text-emerald-400 font-black">+297.2% Neto (+$2.971,79)</span>
                                     </div>
                                     <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/40 shadow-2xl p-1">
                                         <img
-                                            src="/images/backtests/backtest_asian_2y_curva.png"
-                                            alt="Curva 2 Años MAIKO PRO ASIAN v1 (2025-2026)"
-                                            className="w-full h-auto rounded-xl object-contain hover:scale-[1.01] transition-transform duration-300"
+                                            src="/images/backtests/backtest_breakout_pro_curva.png"
+                                            alt="Curva de Balance MAIKO ASIAN BREAKOUT PRO 2025-2026 en 254M ticks reales"
+                                            className="w-full h-auto rounded-xl object-contain"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="space-y-2">
                                     <div className="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
-                                        <span>📊 Informe Detallado MT5 (2025–2026 • 12/12 Meses en Verde)</span>
-                                        <span className="text-amber-400 font-bold">Sharpe: 26.80 | Profit Factor: 2.66</span>
+                                        <span>📊 Informe Completo de Métricas MT5 (100% Ticks Reales)</span>
+                                        <span className="text-amber-400 font-bold">Sharpe: 9.11 | Recuperación: 4.55x</span>
                                     </div>
                                     <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/40 shadow-2xl p-1">
                                         <img
-                                            src="/images/backtests/backtest_asian_2y_informe.png"
-                                            alt="Informe Oficial MT5 MAIKO PRO ASIAN v1"
-                                            className="w-full h-auto rounded-xl object-contain hover:scale-[1.01] transition-transform duration-300"
+                                            src="/images/backtests/backtest_breakout_pro_informe.png"
+                                            alt="Informe Oficial MT5 MAIKO ASIAN BREAKOUT PRO 254M ticks reales"
+                                            className="w-full h-auto rounded-xl object-contain"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="space-y-2">
                                     <div className="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
-                                        <span>🎲 Simulación Monte Carlo (1.000 Escenarios • 2.929 Cadenas)</span>
+                                        <span>🎲 Simulación Monte Carlo (5.000 Escenarios · 379 Operaciones)</span>
                                         <span className="text-cyan-400 font-bold">Riesgo de Ruina: 0.00%</span>
                                     </div>
                                     <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/40 shadow-2xl p-1">
                                         <img
-                                            src="/images/backtests/backtest_asian_monte_carlo.png"
-                                            alt="Simulación Monte Carlo MAIKO PRO ASIAN v1"
-                                            className="w-full h-auto rounded-xl object-contain hover:scale-[1.01] transition-transform duration-300"
+                                            src="/images/backtests/backtest_breakout_pro_montecarlo.png"
+                                            alt="Simulación Monte Carlo 5.000 escenarios MAIKO ASIAN BREAKOUT PRO"
+                                            className="w-full h-auto rounded-xl object-contain"
                                         />
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/5">
-                                <div className="bg-white/[0.03] p-3.5 rounded-xl border border-white/5">
-                                    <div className="text-[9px] uppercase tracking-widest text-text-muted font-bold">Beneficio 2 Años</div>
-                                    <div className="text-lg font-black text-emerald-400">+$25.485</div>
-                                    <div className="text-[9px] text-text-muted">Desde $1.000 (2025–2026)</div>
-                                </div>
-                                <div className="bg-white/[0.03] p-3.5 rounded-xl border border-white/5">
-                                    <div className="text-[9px] uppercase tracking-widest text-text-muted font-bold">Cadenas Positivas</div>
-                                    <div className="text-lg font-black text-white">98.94%</div>
-                                    <div className="text-[9px] text-text-muted">Duración media: 10m 29s</div>
-                                </div>
-                                <div className="bg-white/[0.03] p-3.5 rounded-xl border border-white/5">
-                                    <div className="text-[9px] uppercase tracking-widest text-text-muted font-bold">Recuperación</div>
-                                    <div className="text-lg font-black text-amber-400">29.66x</div>
-                                    <div className="text-[9px] text-text-muted">Profit Factor: 2.66</div>
-                                </div>
-                                <div className="bg-white/[0.03] p-3.5 rounded-xl border border-white/5">
-                                    <div className="text-[9px] uppercase tracking-widest text-text-muted font-bold">Drawdown Máx</div>
-                                    <div className="text-lg font-black text-slate-200">3.19%</div>
-                                    <div className="text-[9px] text-emerald-400/80">Riesgo Ruina: 0.00%</div>
-                                </div>
-                            </div>
-
-                            {/* Comparativa 1 Año (2026) vs 2 Años (2025-2026) */}
-                            <div className="pt-4 border-t border-white/10 space-y-3">
-                                <div className="text-[11px] font-black uppercase tracking-widest text-amber-400">📊 Comparativa Histórica: 1 Año (2026) vs 2 Años (2025–2026)</div>
-                                <div className="overflow-x-auto rounded-xl border border-white/10 bg-black/30">
-                                    <table className="w-full text-left text-xs">
-                                        <thead className="bg-white/[0.04] text-text-muted uppercase text-[10px]">
-                                            <tr>
-                                                <th className="p-3">Métrica Auditada (XAUUSD M1 · 02–10h)</th>
-                                                <th className="p-3 text-right text-cyan-300">1 Año (2026)</th>
-                                                <th className="p-3 text-right text-emerald-300">2 Años (2025–2026)</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody className="divide-y divide-white/5 text-white/90">
-                                            <tr><td className="p-3 text-text-muted">Beneficio Neto (desde $1.000)</td><td className="p-3 text-right font-bold text-emerald-400">+$19.470,34</td><td className="p-3 text-right font-bold text-emerald-400">+$25.485,32</td></tr>
-                                            <tr><td className="p-3 text-text-muted">Factor de Beneficio (Profit Factor)</td><td className="p-3 text-right font-bold">3.14</td><td className="p-3 text-right font-bold">2.66</td></tr>
-                                            <tr><td className="p-3 text-text-muted">Factor de Recuperación</td><td className="p-3 text-right font-bold text-amber-400">20.97x</td><td className="p-3 text-right font-bold text-amber-400">29.66x</td></tr>
-                                            <tr><td className="p-3 text-text-muted">Rectitud Curva (LR Correlation)</td><td className="p-3 text-right font-bold">0.96</td><td className="p-3 text-right font-bold">0.98</td></tr>
-                                            <tr><td className="p-3 text-text-muted">Drawdown Máx. Equidad</td><td className="p-3 text-right font-bold">4.43%</td><td className="p-3 text-right font-bold">3.19%</td></tr>
-                                            <tr><td className="p-3 text-text-muted">Riesgo de Ruina (Monte Carlo)</td><td className="p-3 text-right font-bold text-cyan-400">0.00%</td><td className="p-3 text-right font-bold text-cyan-400">0.00%</td></tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                        ) : (
-                        <div className="glass-card p-6 sm:p-8 border border-white/10 w-full overflow-hidden space-y-6">
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div>
-                                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-400">Auditoría Cuantitativa y Curva de Rendimiento</div>
-                                    <h4 className="text-xl font-black text-white uppercase italic tracking-tight">Auditoría Oficial 2026 (XAUUSD · M5)</h4>
-                                </div>
-                                <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black px-3 py-1.5 rounded-full uppercase tracking-widest">
-                                    ✓ Calidad de Historial 100% (Real Ticks)
-                                </div>
-                            </div>
-
-                            <p className="text-xs text-text-muted font-light leading-relaxed">
-                                Auditoría cuantitativa oficial ejecutada sobre datos reales de ticks de alta fidelidad durante 10 meses completos de 2026. La curva de balance refleja el crecimiento sostenido del algoritmo protegiendo el capital ante noticias macroeconómicas (bloqueos quirúrgicos), cerrando el mercado los viernes y operando estrictamente alineado con la tendencia institucional de marco superior.
-                            </p>
-
-                            {/* Capturas Oficiales Auditadas (Curva e Informe) */}
-                            <div className="space-y-6">
-                                <div className="space-y-2">
-                                    <div className="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
-                                        <span>📈 Curva de Crecimiento de Balance y Patrimonio (2026)</span>
-                                        <span className="text-emerald-400 font-black">+802.1% Neto (+$5.020,35)</span>
-                                    </div>
-                                    <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/40 shadow-2xl p-1">
-                                        <img 
-                                            src="/images/backtests/backtest_2026_curva.png" 
-                                            alt="Curva de Balance y Patrimonio MAIKO PRO GOLD YANE v11.35 2026" 
-                                            className="w-full h-auto rounded-xl object-contain hover:scale-[1.01] transition-transform duration-300"
-                                        />
-                                    </div>
-                                </div>
-
-                                <div className="space-y-2">
-                                    <div className="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
-                                        <span>📊 Informe Detallado de Métricas Institucionales (MT5)</span>
-                                        <span className="text-amber-400 font-bold">Sharpe: 15.96 | Profit Factor: 3.12</span>
-                                    </div>
-                                    <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/40 shadow-2xl p-1">
-                                        <img 
-                                            src="/images/backtests/backtest_2026_informe.png" 
-                                            alt="Informe de Rendimiento MAIKO PRO GOLD YANE v11.35 2026" 
-                                            className="w-full h-auto rounded-xl object-contain hover:scale-[1.01] transition-transform duration-300"
-                                        />
-                                    </div>
-                                </div>
-
-                                <div className="space-y-2">
-                                    <div className="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
-                                        <span>🎲 Auditoría Cuantitativa Monte Carlo (2.000 Simulaciones)</span>
-                                        <span className="text-cyan-400 font-bold">Riesgo de Ruina: 0.00%</span>
-                                    </div>
-                                    <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/40 shadow-2xl p-1">
-                                        <img 
-                                            src="/images/backtests/backtest_monte_carlo.png" 
-                                            alt="Simulación Monte Carlo MAIKO PRO GOLD YANE v11.35 2026" 
-                                            className="w-full h-auto rounded-xl object-contain hover:scale-[1.01] transition-transform duration-300"
-                                        />
-                                    </div>
-                                </div>
-
-                                <div className="space-y-2">
-                                    <div className="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
-                                        <span>🛡️ Pruebas de Estrés Institucional y Resistencia a Cisnes Negros</span>
-                                        <span className="text-purple-400 font-bold">Calmar: 45.29 | Sin Outliers</span>
-                                    </div>
-                                    <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/40 shadow-2xl p-1">
-                                        <img 
-                                            src="/images/backtests/backtest_stress_testing.png" 
-                                            alt="Pruebas de Estrés Institucional MAIKO PRO GOLD YANE v11.35 2026" 
-                                            className="w-full h-auto rounded-xl object-contain hover:scale-[1.01] transition-transform duration-300"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Tarjetas de Métricas Clave */}
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/5">
                                 <div className="bg-white/[0.03] p-3.5 rounded-xl border border-white/5">
                                     <div className="text-[9px] uppercase tracking-widest text-text-muted font-bold">Beneficio Neto</div>
-                                    <div className="text-lg font-black text-emerald-400">+$5.020,35</div>
-                                    <div className="text-[9px] text-text-muted">Depósito: $1.000 (Saldo: $6.020)</div>
+                                    <div className="text-lg font-black text-emerald-400">+$2.971,79</div>
+                                    <div className="text-[9px] text-text-muted">Depósito $1.000 → $3.972</div>
                                 </div>
                                 <div className="bg-white/[0.03] p-3.5 rounded-xl border border-white/5">
                                     <div className="text-[9px] uppercase tracking-widest text-text-muted font-bold">Tasa de Acierto</div>
-                                    <div className="text-lg font-black text-white">93.18%</div>
-                                    <div className="text-[9px] text-text-muted">4.410 / 4.733 ganadas</div>
+                                    <div className="text-lg font-black text-white">65.44%</div>
+                                    <div className="text-[9px] text-text-muted">248 / 379 ganadas</div>
                                 </div>
                                 <div className="bg-white/[0.03] p-3.5 rounded-xl border border-white/5">
-                                    <div className="text-[9px] uppercase tracking-widest text-text-muted font-bold">Profit Factor</div>
-                                    <div className="text-lg font-black text-amber-400">3.12</div>
-                                    <div className="text-[9px] text-text-muted">Recuperación: 15.05x</div>
+                                    <div className="text-[9px] uppercase tracking-widest text-text-muted font-bold">Ratio de Sharpe</div>
+                                    <div className="text-lg font-black text-amber-400">9.11</div>
+                                    <div className="text-[9px] text-text-muted">Recuperación: 4.55x</div>
                                 </div>
                                 <div className="bg-white/[0.03] p-3.5 rounded-xl border border-white/5">
                                     <div className="text-[9px] uppercase tracking-widest text-text-muted font-bold">Drawdown Máx</div>
-                                    <div className="text-lg font-black text-slate-200">11.61%</div>
+                                    <div className="text-lg font-black text-slate-200">16.26%</div>
                                     <div className="text-[9px] text-emerald-400/80">Riesgo Ruina: 0.00%</div>
                                 </div>
                             </div>
-                        </div>
 
+                            <p className="text-[10px] text-slate-500 italic">
+                                Aviso: Resultados históricos validados en 100% ticks reales con 100 ms de latencia. El rendimiento pasado en backtest no garantiza resultados futuros en mercado real.
+                            </p>
+                        </div>
+                        ) : (
+                        <div className="glass-card p-6 sm:p-8 border border-emerald-500/20 w-full overflow-hidden space-y-4">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-400">Transparencia y Validación en Vivo</div>
+                                    <h4 className="text-xl font-black text-white uppercase italic tracking-tight">Validación Activa en Cuenta DEMO (30 Días)</h4>
+                                </div>
+                                <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[10px] font-black px-3 py-1.5 rounded-full uppercase tracking-widest">
+                                    🔍 Auditoría Ticks Reales en Curso
+                                </div>
+                            </div>
+                            <p className="text-xs text-text-muted font-light leading-relaxed">
+                                En KopyTrading solo publicamos auditorías históricas ejecutadas al <strong className="text-white">100% sobre ticks reales</strong>. Por transparencia total, este algoritmo se ofrece actualmente en <strong className="text-emerald-300">cuenta DEMO gratuita durante 30 días</strong> para que puedas evaluar su comportamiento real en vivo directamente en tu propio terminal MetaTrader 5 antes de su fase comercial.
+                            </p>
+                        </div>
                         )}
 
                         {/* CONSEJOS DE USO Y RESUMEN DE PARÁMETROS CONFIGURABLES */}
@@ -569,7 +464,7 @@ export default async function BotDetailPage({ params }: { params: Promise<{ id: 
                                 <strong className="text-emerald-300">✅ Configuración Recomendada de Serie:</strong> Todos los parámetros ya vienen calibrados con nuestros valores oficiales auditados. <strong>No necesitas cambiar nada técnico</strong>: solo pega tu clave en <code className="px-1.5 py-0.5 rounded bg-black/40 text-amber-300 font-mono">MiLicencia</code> y deja el bot trabajar con su configuración por defecto.
                             </div>
 
-                            {bot.name.toUpperCase().includes("ASIAN") ? (
+                            {(bot.name.toUpperCase().includes("ASIAN") && !bot.name.toUpperCase().includes("BREAKOUT")) ? (
                                 <div className="grid md:grid-cols-2 gap-6">
                                     <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3">
                                         <h6 className="text-xs font-black uppercase tracking-widest text-cyan-300 flex items-center gap-2">
