@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "KopyTrading | Bots de Trading Algorítmico para MT5",
-  description: "Líderes en automatización de trading. Bots especializados en Oro (XAUUSD), Bitcoin y Forex con gestión de riesgo avanzada. Resultados reales y verificados.",
+  description: "Algoritmos cuantitativos para MetaTrader 5 especializados en Oro (XAUUSD). Prueba gratis 30 días en cuenta DEMO: MAIKO ASIAN BREAKOUT PRO y MAIKO PRO GOLD YANE v11.35.",
 };
 import { Button } from "@/components/ui/Button";
 import { ProfitCalculator } from "@/components/ProfitCalculator";
@@ -74,7 +74,7 @@ export default function Home() {
                     DISPONIBLES EN DEMO (30 DÍAS): <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500">BREAKOUT PRO &amp; YANE v11.35</span>
                   </div>
                   <p className="text-slate-300 leading-relaxed max-w-2xl text-xs sm:text-sm font-light">
-                    Ya puedes probar gratis durante <strong className="text-amber-300 font-semibold">30 días en cuenta DEMO</strong> nuestros dos motores activos en <strong className="text-amber-400 font-semibold">XAUUSD (M5)</strong>: <strong className="text-white font-semibold">MAIKO ASIAN BREAKOUT PRO</strong> (0 rejilla, 1 operación al día, validado en 254M ticks reales) y <strong className="text-emerald-300 font-semibold">MAIKO PRO GOLD YANE v11.35</strong>. <span className="text-slate-400">El resto de algoritmos (como MAIKO PRO ASIAN) y las versiones REAL siguen actualmente en producción y auditoría.</span>
+                    Ya puedes probar gratis durante <strong className="text-amber-300 font-semibold">30 días en cuenta DEMO</strong> nuestros dos motores activos en <strong className="text-amber-400 font-semibold">XAUUSD (M5)</strong>: <strong className="text-white font-semibold">MAIKO ASIAN BREAKOUT PRO</strong> (0 rejilla, 1 operación al día, validado en 254M ticks reales) y <strong className="text-emerald-300 font-semibold">MAIKO PRO GOLD YANE v11.35</strong>.
                   </p>
                 </div>
                 
@@ -131,10 +131,10 @@ export default function Home() {
               {/* Stats */}
               <div className="pt-8 flex flex-wrap justify-center lg:justify-start gap-10 border-t border-white/5">
                 {[
-                  { val: "3", label: "Algoritmos Maiko" },
+                  { val: "2", label: "Algoritmos Activos" },
                   { val: "$1.000", label: "Capital Sugerido Real" },
                   { val: "$50", label: "Mínimo Cuenta Cent" },
-                  { val: "M1/M5", label: "Gráficos Oficiales Oro" },
+                  { val: "M5", label: "Gráfico Oficial Oro" },
                 ].map((s, i) => (
                   <div key={i}>
                     <p className="text-3xl font-black text-white">{s.val}</p>
@@ -154,7 +154,7 @@ export default function Home() {
                     <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-end gap-2 sm:gap-0">
                        <div className="space-y-1">
                           <div className="text-[10px] text-brand-light font-black uppercase tracking-[0.3em]">Auditoría Algorítmica</div>
-                          <div className="text-4xl font-black text-white italic tracking-tighter uppercase">XAUUSD M1·M5</div>
+                          <div className="text-4xl font-black text-white italic tracking-tighter uppercase">XAUUSD M5</div>
                        </div>
                        <div className="sm:text-right">
                           <div className="text-success font-black text-2xl tracking-tighter">100% MT5</div>
@@ -169,7 +169,7 @@ export default function Home() {
                     <div className="grid grid-cols-2 gap-4">
                        <div className="bg-white/[0.03] border border-white/5 p-4 rounded-3xl hover:bg-white/10 transition-colors group/item">
                           <div className="text-[10px] text-white/30 uppercase font-black tracking-widest mb-1 group-hover/item:text-brand-light transition-colors">Estrategia</div>
-                          <div className="text-sm font-bold text-white uppercase italic">Precisión M1</div>
+                          <div className="text-sm font-bold text-white uppercase italic">Precisión M5</div>
                        </div>
                        <div className="bg-white/[0.03] border border-white/5 p-4 rounded-3xl hover:bg-white/10 transition-colors group/item">
                           <div className="text-[10px] text-white/30 uppercase font-black tracking-widest mb-1 group-hover/item:text-success transition-colors">Riesgo</div>
@@ -197,7 +197,7 @@ export default function Home() {
                 Disponibles Ahora en Demo: <span className="text-amber-400">BREAKOUT PRO</span> &amp; <span className="text-emerald-400">YANE</span>
               </h2>
               <p className="text-xs sm:text-sm text-text-muted max-w-2xl mx-auto">
-                Actualmente solo están abiertas estas 2 versiones <strong>DEMO de 30 días</strong> para validación en MetaTrader 5. El resto de algoritmos (como MAIKO PRO ASIAN) y las licencias para cuenta REAL se encuentran en fase de producción y auditoría.
+                Activa tu prueba gratuita de <strong>30 días en cuenta DEMO</strong> para MetaTrader 5 y observa en directo cómo operan nuestros dos algoritmos especializados en Oro (XAUUSD).
               </p>
             </div>
 
@@ -207,7 +207,7 @@ export default function Home() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <span className="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[9px] font-black uppercase tracking-widest mb-2">
-                      DISPONIBLE ? DEMO 30 DÍAS ? 0 REJILLA
+                      DISPONIBLE · DEMO 30 DÍAS · 0 REJILLA
                     </span>
                     <h3 className="text-xl sm:text-2xl font-black text-white uppercase italic">MAIKO ASIAN BREAKOUT PRO</h3>
                     <p className="text-xs text-text-muted mt-1">Rupturas limpias de caja asiática en Oro (M5). 1 sola operación al día, sin rejilla ni martingala, con SL, Break Even y Trailing en el bróker.</p>
@@ -222,7 +222,7 @@ export default function Home() {
                 <div className="grid grid-cols-3 gap-3 text-center">
                   <div className="bg-white/[0.03] rounded-xl p-3 border border-white/5">
                     <div className="text-[9px] text-text-muted uppercase font-bold">254M Ticks (100ms)</div>
-                    <div className="text-lg font-black text-emerald-400">+219.3%</div>
+                    <div className="text-lg font-black text-emerald-400">+297.2%</div>
                   </div>
                   <div className="bg-white/[0.03] rounded-xl p-3 border border-white/5">
                     <div className="text-[9px] text-text-muted uppercase font-bold">Drawdown Máx</div>

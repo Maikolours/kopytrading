@@ -10,7 +10,7 @@ import { FoundersLicenseCounter } from "@/components/FoundersLicenseCounter";
 
 export const metadata: Metadata = {
   title: "Maiko Algorithms | Marketplace de Bots de Trading MT5",
-  description: "Catálogo oficial de algoritmos cuantitativos para MetaTrader 5: MAIKO PRO GOLD YANE v11.35 (M5) y MAIKO PRO ASIAN v1 (M1) y MAIKO PRO GOLD YANE DEMO v11.35 y MAIKO PRO ASIAN DEMO v1. Alta precisión en gráfico M5.",
+  description: "Catálogo oficial de algoritmos cuantitativos activos para MetaTrader 5 en Oro (XAUUSD M5): MAIKO ASIAN BREAKOUT PRO y MAIKO PRO GOLD YANE v11.35 en prueba DEMO gratuita de 30 días.",
   alternates: {
     canonical: "https://www.kopytrading.com/bots",
   },
@@ -56,7 +56,7 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
     const isOwner = session?.user?.email === "viajaconsakura@gmail.com" || session?.user?.email === "viajaconsakura";
     const { asset } = await searchParams;
 
-    const whereClause: any = { isActive: true };
+    const whereClause: any = { isActive: true, status: "ACTIVE" };
     if (asset) {
         whereClause.instrument = { contains: asset };
     }
@@ -69,7 +69,7 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
     const categories = [
         { id: "", label: "Todos" },
         { id: "XAUUSD", label: "Maiko Gold" },
-        { id: "BTCUSD", label: "Maiko BTC" },
+
     ];
 
     const getBotAccent = (bot: any) => {
@@ -156,7 +156,7 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
                             MAIKO ASIAN BREAKOUT PRO &amp; YANE v11.35 — Disponibles en Demo (30 Días)
                         </h2>
                         <p className="text-xs sm:text-sm text-text-muted font-light leading-relaxed max-w-3xl">
-                            Prueba gratis durante <strong className="text-emerald-400 font-bold">30 días en cuenta Demo</strong> nuestros dos motores activos en <strong className="text-white">XAUUSD (M5)</strong>: <strong className="text-amber-300">MAIKO ASIAN BREAKOUT PRO</strong> y <strong className="text-emerald-300">MAIKO PRO GOLD YANE v11.35</strong>. <span className="text-slate-400">El resto de algoritmos (como MAIKO PRO ASIAN) y las versiones REAL siguen actualmente en producción y auditoría.</span>
+                            Prueba gratis durante <strong className="text-emerald-400 font-bold">30 días en cuenta Demo</strong> nuestros dos motores activos en <strong className="text-white">XAUUSD (M5)</strong>: <strong className="text-amber-300">MAIKO ASIAN BREAKOUT PRO</strong> y <strong className="text-emerald-300">MAIKO PRO GOLD YANE v11.35</strong>.
                         </p>
                     </div>
                     <div className="shrink-0 flex flex-col sm:flex-row md:flex-col gap-2.5 w-full md:w-auto">
@@ -198,12 +198,12 @@ export default async function BotsPage({ searchParams }: { searchParams: Promise
                     <Link href="/bots"><Button variant="outline" className="rounded-xl border-white/10 text-white/40">Ver todos</Button></Link>
                 </div>
             ) : (
-                <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
                     {[...bots].sort((a: any, b: any) => {
                         const rank = (x: any) => {
                             const n = (x.name || "").toUpperCase();
-                            if (n.includes("YANE") && n.includes("DEMO")) return 1;
-                            if (n.includes("ASIAN") && n.includes("DEMO")) return 2;
+                            if (n.includes("BREAKOUT")) return 1;
+                            if (n.includes("YANE")) return 2;
                             if (n.includes("YANE") && n.includes("REAL")) return 3;
                             if (n.includes("ASIAN") && n.includes("REAL")) return 4;
                             return 10;

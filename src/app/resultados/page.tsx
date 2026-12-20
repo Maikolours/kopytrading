@@ -139,7 +139,7 @@ export default function ResultadosPage() {
                         🛡️ Compromiso de Transparencia sobre Otros Algoritmos
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
-                        Motores como <strong className="text-white">MAIKO PRO GOLD YANE v11.35</strong> (disponible en prueba DEMO gratuita de 30 días) y <strong className="text-white">MAIKO PRO ASIAN</strong> (en laboratorio/producción) no muestran aquí resultados antiguos en OHLC de 1 minuto. Solo incorporamos una auditoría oficial en esta página cuando el algoritmo supera el protocolo completo de <strong className="text-white">100% ticks reales con latencia real</strong>.
+                        Motores como <strong className="text-white">MAIKO PRO GOLD YANE v11.35</strong> (disponible en prueba DEMO gratuita de 30 días) no muestran aquí resultados antiguos en OHLC de 1 minuto. Solo incorporamos una auditoría oficial en esta página cuando el algoritmo supera el protocolo completo de <strong className="text-white">100% ticks reales con latencia real</strong>.
                     </p>
                     <p className="text-[11px] text-slate-500 italic pt-1">
                         Aviso de riesgo: El trading algorítmico en CFDs y Oro (XAUUSD) conlleva un alto nivel de riesgo. Los resultados de pruebas históricas en ticks reales o simulaciones Monte Carlo no garantizan rendimientos futuros.

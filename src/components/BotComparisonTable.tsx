@@ -1,172 +1,141 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 
 const BOTS_DATA = [
     {
+        id: "breakout-pro",
+        href: "/bots/cmxgk3mhv0000vhvoqao94qeq",
+        name: "MAIKO ASIAN BREAKOUT PRO",
+        pair: "XAU/USD",
+        timeframe: "M5",
+        risk: "Bajo · 0 Rejilla",
+        minCapital: "$1,000 (Demo)",
+        frequency: "1 Operación / Día",
+        audit: "254M Ticks (+297.2%)",
+        features: [true, true, true, true, true],
+        image: "/images/maiko-breakout-pro.jpg",
+        color: "from-amber-400 to-yellow-500",
+        price: "Gratis · Demo 30 Días",
+        popular: true
+    },
+    {
         id: "yane-demo",
-        name: "MAIKO PRO GOLD YANE DEMO v11.35",
+        href: "/bots/cmn9hf8yc0000vhbcq9hbxk0j",
+        name: "MAIKO PRO GOLD YANE v11.35",
         pair: "XAU/USD",
         timeframe: "M5",
-        risk: "Bajo",
+        risk: "Controlado",
         minCapital: "$1,000 (Demo)",
         frequency: "Precisión M5",
-        amortization: "Demo 7 Días",
+        audit: "Demo Activa en Vivo",
         features: [true, true, true, true, true],
-        image: "/images/maiko-gold-demo.png",
+        image: "/images/maiko-yane-pro.jpg",
         color: "from-emerald-400 to-teal-500",
-        price: "1€ · o Gratis Academia"
-    },
-    {
-        id: "asian-demo",
-        name: "MAIKO PRO ASIAN DEMO v1",
-        pair: "XAU/USD",
-        timeframe: "M1",
-        risk: "Bajo",
-        minCapital: "$1,000 (Demo)",
-        frequency: "Alta Frecuencia M1",
-        amortization: "Demo 7 Días",
-        features: [true, true, true, true, true],
-        image: "/images/maiko-gold-demo.png",
-        color: "from-cyan-400 to-blue-500",
-        price: "1€ · o Gratis Academia"
-    },
-    {
-        id: "yane-real",
-        name: "MAIKO PRO GOLD YANE REAL v11.35",
-        pair: "XAU/USD",
-        timeframe: "M5",
-        risk: "Controlado",
-        minCapital: "$1,000",
-        frequency: "Precisión M5",
-        amortization: "Licencia Real",
-        features: [true, true, true, true, true],
-        image: "/images/maiko-gold.png",
-        color: "from-amber-400 to-amber-600",
-        price: "150€ (Antes 299€)",
-        popular: true
-    },
-    {
-        id: "asian-real",
-        name: "MAIKO PRO ASIAN REAL v1",
-        pair: "XAU/USD",
-        timeframe: "M1",
-        risk: "Controlado",
-        minCapital: "$1,000",
-        frequency: "Alta Frecuencia M1",
-        amortization: "Licencia Real",
-        features: [true, true, true, true, true],
-        image: "/images/maiko-gold.png",
-        color: "from-amber-400 to-orange-500",
-        price: "150€ (Antes 299€)",
-        popular: true
+        price: "Gratis · Demo 30 Días",
+        popular: false
     }
 ];
 
 const FEATURE_LABELS = [
-    "Stop Loss Físico Automático",
-    "Break Even Dinámico",
-    "Filtro de Horario y Noticias",
-    "Protección Anti-Drawdown Diario",
-    "Stop Loss por Equidad Ajustable"
+    "Gestión de Riesgo Automática",
+    "Break Even y Trailing en Bróker",
+    "Filtros de Horario y Tendencia",
+    "Panel HUD Ejecutivo + Historial",
+    "Dashboard Web Online 24/7"
 ];
 
 export function BotComparisonTable() {
-    const [activeTab, setActiveTab] = useState<string>("all");
-
     return (
-        <div className="w-full relative overflow-guard">
-            <div className="md:hidden flex items-center justify-center gap-2 mb-4 text-[10px] text-accent font-bold uppercase tracking-widest animate-pulse">
-                <span>←</span> Desliza para comparar <span>→</span>
+        <div className="w-full max-w-5xl mx-auto relative overflow-guard">
+            <div className="text-center mb-10 space-y-2">
+                <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[10px] font-black px-3.5 py-1 rounded-full uppercase tracking-widest">
+                    COMPARATIVA OFICIAL · MOTORES ACTIVOS
+                </div>
+                <h2 className="text-2xl sm:text-4xl font-black text-white uppercase italic tracking-tight">
+                    Compara Nuestros <span className="text-amber-400">2 Algoritmos Activos</span>
+                </h2>
             </div>
-            <div className="w-full overflow-x-auto pb-6 custom-scrollbar">
 
-                <div className="min-w-[650px] w-full glass-card border border-white/10 rounded-2xl overflow-hidden bg-bg-dark">
+            <div className="w-full overflow-x-auto pb-6 custom-scrollbar">
+                <div className="min-w-[600px] w-full glass-card border border-white/10 rounded-2xl overflow-hidden bg-bg-dark">
                     {/* Encabezado */}
-                    <div className="grid grid-cols-4 border-b border-white/10 bg-white/5">
+                    <div className="grid grid-cols-3 border-b border-white/10 bg-white/5">
                         <div className="p-4 sm:p-6 text-left m-auto w-full sticky left-0 z-20 bg-[#0a0a0a]/95 backdrop-blur-md border-r border-white/10">
                             <h3 className="text-white font-bold text-lg mb-1">Elige tu Bot</h3>
                             <p className="text-xs text-text-muted">Compara características</p>
                         </div>
 
                         {BOTS_DATA.map((bot) => (
-                            <div key={bot.id} className={`p-4 sm:p-6 text-center border-l border-white/5 relative ${bot.popular ? 'bg-brand/10' : ''}`}>
+                            <div key={bot.id} className={`p-4 sm:p-6 text-center border-l border-white/5 relative ${bot.popular ? "bg-amber-500/5" : ""}`}>
                                 {bot.popular && (
-                                    <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-brand-light to-brand"></div>
+                                    <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500"></div>
                                 )}
-                                <div className={`w-16 h-16 mx-auto rounded-full bg-gradient-to-br ${bot.color} flex items-center justify-center shadow-lg mb-3 overflow-hidden border-2 border-white/10 relative group-hover:scale-110 transition-transform duration-500`}>
-                                    <img src={bot.image} alt={bot.name} className="w-full h-full object-cover group-hover:brightness-125 transition-all duration-500" width={400} height={300} loading="lazy" />
+                                <div className={`w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br ${bot.color} flex items-center justify-center shadow-lg mb-3 overflow-hidden border-2 border-white/15 relative`}>
+                                    <img src={bot.image} alt={bot.name} className="w-full h-full object-cover object-top" width={128} height={128} loading="lazy" />
                                 </div>
                                 <p className="font-bold text-white text-sm sm:text-base leading-tight mb-1">{bot.name}</p>
-                                <p className="text-xs text-brand-light font-mono bg-white/5 inline-block px-2 py-0.5 rounded uppercase">{bot.pair}</p>
+                                <p className="text-xs text-amber-300 font-mono bg-white/5 inline-block px-2 py-0.5 rounded uppercase">{bot.pair} · {bot.timeframe}</p>
                             </div>
                         ))}
                     </div>
 
                     {/* Filas de Datos */}
                     <div className="divide-y divide-white/5">
-
-                        {/* Riesgo */}
-                        <div className="grid grid-cols-4 hover:bg-white/[0.02] transition-colors group">
-                            <div className="p-4 text-sm font-semibold text-text-muted flex items-center sticky left-0 z-10 bg-[#0a0a0a]/95 backdrop-blur-md border-r border-white/10">Nivel de Riesgo</div>
-                            {BOTS_DATA.map((bot, i) => (
-                                <div key={i} className={`p-4 text-sm font-bold text-center border-l border-white/5 flex items-center justify-center ${bot.popular ? 'bg-brand/5' : ''}`}>
-                                    <span className={`px-2 py-1 rounded-md text-xs ${bot.risk.includes('Bajo') ? 'bg-success/20 text-success' : bot.risk.includes('Alto') ? 'bg-danger/20 text-danger' : 'bg-warning/20 text-warning'}`}>
+                        <div className="grid grid-cols-3 hover:bg-white/[0.02] transition-colors">
+                            <div className="p-4 text-sm font-semibold text-text-muted flex items-center sticky left-0 z-10 bg-[#0a0a0a]/95 backdrop-blur-md border-r border-white/10">Perfil de Riesgo</div>
+                            {BOTS_DATA.map((bot) => (
+                                <div key={bot.id} className={`p-4 text-sm font-bold text-center border-l border-white/5 flex items-center justify-center ${bot.popular ? "bg-amber-500/[0.03]" : ""}`}>
+                                    <span className="px-2.5 py-1 rounded-md text-xs bg-emerald-500/15 text-emerald-300">
                                         {bot.risk}
                                     </span>
                                 </div>
                             ))}
                         </div>
 
-                        {/* Capital */}
-                        <div className="grid grid-cols-4 hover:bg-white/[0.02] transition-colors group">
-                            <div className="p-4 text-sm font-semibold text-text-muted flex items-center sticky left-0 z-10 bg-[#0a0a0a]/95 backdrop-blur-md border-r border-white/10">Capital Mínimo Recomendado</div>
-                            {BOTS_DATA.map((bot, i) => (
-                                <div key={i} className={`p-4 text-sm font-bold text-white text-center border-l border-white/5 flex items-center justify-center ${bot.popular ? 'bg-brand/5' : ''}`}>
+                        <div className="grid grid-cols-3 hover:bg-white/[0.02] transition-colors">
+                            <div className="p-4 text-sm font-semibold text-text-muted flex items-center sticky left-0 z-10 bg-[#0a0a0a]/95 backdrop-blur-md border-r border-white/10">Capital Sugerido</div>
+                            {BOTS_DATA.map((bot) => (
+                                <div key={bot.id} className={`p-4 text-sm font-bold text-white text-center border-l border-white/5 flex items-center justify-center ${bot.popular ? "bg-amber-500/[0.03]" : ""}`}>
                                     {bot.minCapital}
                                 </div>
                             ))}
                         </div>
 
-                        {/* Temporalidad */}
-                        <div className="grid grid-cols-4 hover:bg-white/[0.02] transition-colors group">
+                        <div className="grid grid-cols-3 hover:bg-white/[0.02] transition-colors">
                             <div className="p-4 text-sm font-semibold text-text-muted flex items-center sticky left-0 z-10 bg-[#0a0a0a]/95 backdrop-blur-md border-r border-white/10">Temporalidad Gráfico</div>
-                            {BOTS_DATA.map((bot, i) => (
-                                <div key={i} className={`p-4 text-sm font-bold text-white text-center border-l border-white/5 flex items-center justify-center ${bot.popular ? 'bg-brand/5' : ''}`}>
+                            {BOTS_DATA.map((bot) => (
+                                <div key={bot.id} className={`p-4 text-sm font-bold text-white text-center border-l border-white/5 flex items-center justify-center ${bot.popular ? "bg-amber-500/[0.03]" : ""}`}>
                                     {bot.timeframe}
                                 </div>
                             ))}
                         </div>
 
-                        {/* Frecuencia */}
-                        <div className="grid grid-cols-4 hover:bg-white/[0.02] transition-colors group">
-                            <div className="p-4 text-sm font-semibold text-text-muted flex items-center sticky left-0 z-10 bg-[#0a0a0a]/95 backdrop-blur-md border-r border-white/10">Frecuencia de Operaciones</div>
-                            {BOTS_DATA.map((bot, i) => (
-                                <div key={i} className={`p-4 text-xs font-medium text-text-muted text-center border-l border-white/5 flex items-center justify-center ${bot.popular ? 'bg-brand/5' : ''}`}>
+                        <div className="grid grid-cols-3 hover:bg-white/[0.02] transition-colors">
+                            <div className="p-4 text-sm font-semibold text-text-muted flex items-center sticky left-0 z-10 bg-[#0a0a0a]/95 backdrop-blur-md border-r border-white/10">Operativa</div>
+                            {BOTS_DATA.map((bot) => (
+                                <div key={bot.id} className={`p-4 text-xs font-semibold text-slate-200 text-center border-l border-white/5 flex items-center justify-center ${bot.popular ? "bg-amber-500/[0.03]" : ""}`}>
                                     {bot.frequency}
                                 </div>
                             ))}
                         </div>
 
-                        {/* Amortización */}
-                        <div className="grid grid-cols-4 hover:bg-white/[0.02] transition-colors group">
-                            <div className="p-4 text-sm font-semibold text-text-muted flex items-center sticky left-0 z-10 bg-[#0a0a0a]/95 backdrop-blur-md border-r border-white/10">Amortización Estimada (con 1.000$)</div>
-                            {BOTS_DATA.map((bot, i) => (
-                                <div key={i} className={`p-4 text-xs font-bold text-success text-center border-l border-white/5 flex items-center justify-center ${bot.popular ? 'bg-brand/5' : ''}`}>
-                                    {bot.amortization}
+                        <div className="grid grid-cols-3 hover:bg-white/[0.02] transition-colors">
+                            <div className="p-4 text-sm font-semibold text-text-muted flex items-center sticky left-0 z-10 bg-[#0a0a0a]/95 backdrop-blur-md border-r border-white/10">Auditoría / Estado</div>
+                            {BOTS_DATA.map((bot) => (
+                                <div key={bot.id} className={`p-4 text-xs font-bold text-emerald-400 text-center border-l border-white/5 flex items-center justify-center ${bot.popular ? "bg-amber-500/[0.03]" : ""}`}>
+                                    {bot.audit}
                                 </div>
                             ))}
                         </div>
 
-                        {/* Features Ticks */}
                         {FEATURE_LABELS.map((label, fIndex) => (
-                            <div key={fIndex} className="grid grid-cols-4 hover:bg-white/[0.02] transition-colors group">
+                            <div key={fIndex} className="grid grid-cols-3 hover:bg-white/[0.02] transition-colors">
                                 <div className="p-4 text-sm font-semibold text-text-muted flex items-center sticky left-0 z-10 bg-[#0a0a0a]/95 backdrop-blur-md border-r border-white/10">{label}</div>
-                                {BOTS_DATA.map((bot, i) => (
-                                    <div key={i} className={`p-4 text-center border-l border-white/5 flex items-center justify-center ${bot.popular ? 'bg-brand/5' : ''}`}>
+                                {BOTS_DATA.map((bot) => (
+                                    <div key={bot.id} className={`p-4 text-center border-l border-white/5 flex items-center justify-center ${bot.popular ? "bg-amber-500/[0.03]" : ""}`}>
                                         {bot.features[fIndex] ? (
-                                             <span className="text-success text-xl drop-shadow-[0_0_5px_rgba(34,197,94,0.5)]">✓</span>
+                                            <span className="text-emerald-400 text-xl drop-shadow-[0_0_5px_rgba(34,197,94,0.5)]">✓</span>
                                         ) : (
                                             <span className="text-text-muted/30 text-sm">--</span>
                                         )}
@@ -175,30 +144,21 @@ export function BotComparisonTable() {
                             </div>
                         ))}
 
-                        {/* Fila Precios / Botones */}
-                        <div className="grid grid-cols-4 bg-white/5 group">
-                            <div className="p-6 text-sm font-bold text-white flex items-center justify-start sticky left-0 z-10 bg-[#0a0a0a]/95 backdrop-blur-md border-r border-white/10">Estado / Licencia</div>
-                            {BOTS_DATA.map((bot, i) => (
-                                <div key={i} className={`p-6 text-center border-l border-white/5 flex flex-col justify-end gap-3 rounded-b-2xl ${bot.popular ? 'bg-brand/10 shadow-[inner_0_-10px_20px_rgba(139,92,246,0.1)]' : ''}`}>
-                                    {bot.price === "Próximamente" || bot.price === "En fabricación" ? (
-                                        <div className="flex flex-col items-center gap-1 w-full overflow-hidden">
-                                            <span className="text-xs sm:text-sm font-black text-white/30 uppercase tracking-widest italic text-center leading-tight whitespace-normal">{bot.price}</span>
-                                            <span className="text-[8px] font-black text-brand-light/40 uppercase tracking-widest text-center">✦ PRÓXIMA REVELACIÓN</span>
-                                        </div>
-                                    ) : (
-                                        <div className="text-base sm:text-lg font-extrabold text-brand-light/70 italic">{bot.price}</div>
-                                    )}
-                                    <Link href="/bots" className={`w-full py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all border ${bot.popular ? 'bg-brand hover:bg-brand-light text-white border-transparent shadow-[0_0_15px_rgba(139,92,246,0.3)] animate-pulse-glow' : 'bg-transparent text-white border-white/20 hover:bg-white/10'}`}>
-                                        Ver Detalles
+                        {/* Fila Modalidad / Botones */}
+                        <div className="grid grid-cols-3 bg-white/5">
+                            <div className="p-6 text-sm font-bold text-white flex items-center justify-start sticky left-0 z-10 bg-[#0a0a0a]/95 backdrop-blur-md border-r border-white/10">Acceso Actual</div>
+                            {BOTS_DATA.map((bot) => (
+                                <div key={bot.id} className={`p-6 text-center border-l border-white/5 flex flex-col justify-end gap-3 ${bot.popular ? "bg-amber-500/10" : ""}`}>
+                                    <div className="text-sm sm:text-base font-black text-emerald-400 uppercase">{bot.price}</div>
+                                    <Link href={bot.href} className={`w-full py-2.5 rounded-xl font-black text-xs uppercase tracking-wider transition-all border ${bot.popular ? "bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 border-transparent hover:brightness-110" : "bg-emerald-500/20 text-emerald-300 border-emerald-400/40 hover:bg-emerald-500/30"}`}>
+                                        Ver Ficha y Activar →
                                     </Link>
                                 </div>
                             ))}
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
-
     );
 }
