@@ -46,6 +46,8 @@
     "@auth/core": "^0.41.3",
     "cookie": "^0.7.2",
     "postcss": "$postcss",
-    "postal-mime": "^4.2.1"
+    "postal-mime": "^4.2.1",
+    "deepmerge-ts": "^8.0.0",
+    "effect": "^3.22.1"
   }
 }
