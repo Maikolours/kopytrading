@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { Card } from "./ui/Card";
+import { EquityCurvePanel } from "./EquityCurvePanel";
 import {
     Loader2,
     TrendingUp,
@@ -324,7 +325,7 @@ export function PerformanceSection({
                 <div className="space-y-2.5 flex-1">
                     <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight uppercase flex items-center gap-2.5">
                         <div className="w-1.5 h-7 bg-brand-light rounded-full" />
-                        Calendario de Operaciones
+                        Calendario y Trayectoria
                         {selectedBotDetails && (
                             <span className="text-brand-light text-base sm:text-lg font-extrabold">
                                 · {selectedBotDetails.botProduct?.name}
@@ -420,6 +421,15 @@ export function PerformanceSection({
                     </button>
                 </div>
             </div>
+
+            {/* GRÁFICO DE TRAYECTORIA ESTILO MYFXBOOK + RESUMEN TIPO BACKTEST */}
+            {!loading && (
+                <EquityCurvePanel
+                    data={isCentAccount ? data.map((d) => ({ ...d, profit: Number((d.profit / 100).toFixed(2)), trades: (d.trades || []).map((t) => ({ ...t, profit: Number((t.profit / 100).toFixed(2)) })) })) : data}
+                    currencySymbol="$"
+                    selectedLabel={selectedBotDetails?.botProduct?.name || "Todos los bots operativos"}
+                />
+            )}
 
             {/* RESUMEN MENSUAL (4 KPIS - Responsive Móvil / Tablet / Desktop) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
