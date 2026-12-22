@@ -81,9 +81,11 @@ export function BotRemoteControl({
         setMounted(true);
     }, []);
 
-    const isAsian = botName?.toLowerCase()?.includes("asian") || false;
-    const isGold = botName?.toLowerCase()?.includes("gold") || botName?.toLowerCase()?.includes("yane") || botName?.toLowerCase()?.includes("ametralladora") || botData?.symbol === "XAUUSD";
-    const isYane = !isAsian && (botName?.toLowerCase()?.includes("yane") || isGold);
+    const lowerName = (botName || "").toLowerCase();
+    const isBreakout = lowerName.includes("breakout");
+    const isAsian = !isBreakout && lowerName.includes("asian");
+    const isGold = lowerName.includes("gold") || lowerName.includes("yane") || lowerName.includes("ametralladora") || botData?.symbol === "XAUUSD";
+    const isYane = !isBreakout && !isAsian && (lowerName.includes("yane") || isGold);
 
     useEffect(() => {
         fetchBotData();
@@ -396,7 +398,7 @@ export function BotRemoteControl({
                 </div>
 
                 {/* SETTINGS TRIGGER BUTTON (Visible only for Owner) */}
-                {isOwner && !isAsian && !isYane && (
+                {isOwner && !isBreakout && !isAsian && !isYane && (
                     <div className="px-4 pb-4">
                         <button
                             onClick={() => setShowSettings(!showSettings)}
@@ -425,7 +427,7 @@ export function BotRemoteControl({
                                     <span className="text-[10px] font-black uppercase tracking-wider text-brand-light">
                                         {isOwner ? "🎛️ PANEL MASTER ADMINISTRADOR" : "🎛️ CONFIGURACIÓN DE ALGORITMO (DEMO)"}
                                     </span>
-                                    {isOwner && !isAsian && !isYane && (
+                                    {isOwner && !isBreakout && !isAsian && !isYane && (
                                         <span className="text-[8px] font-black uppercase text-purple-400 bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 rounded">
                                             Raquel Sak.
                                         </span>
@@ -469,7 +471,7 @@ export function BotRemoteControl({
                                     </div>
 
                                     {/* SI ES SAKURA / OWNER, RENDERIZAR CONFIGURACIÓN AVANZADA COMPLETA */}
-                                    {isOwner && !isAsian && !isYane && (
+                                    {isOwner && !isBreakout && !isAsian && !isYane && (
                                         <div className="space-y-3">
                                             <div className="flex items-center justify-between p-2.5 rounded-lg bg-white/5 border border-white/5">
                                                 <div>
@@ -669,86 +671,37 @@ export function BotRemoteControl({
 
                 {/* EMERGENCY STOP & CLOSE */}
                 <div className="p-2.5 sm:p-5 bg-black/60 border-t border-white/5 space-y-2">
-                    {/* BOTONES ESPECÍFICOS DEL HUD DE CADA BOT */}
+                    {/* IDENTIDAD Y CAPACIDADES REALES DE CADA BOT (SIN BOTONES FALSOS) */}
+                    {isBreakout && (
+                        <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 space-y-1 mb-1">
+                            <div className="text-[9px] font-black uppercase tracking-widest text-amber-300">
+                                ⚡ MAIKO ASIAN BREAKOUT PRO · XAUUSD M5
+                            </div>
+                            <p className="text-[10px] text-white/65 leading-snug">
+                                0 Rejilla · 1 operación/día · Stop Loss, Break Even y Trailing Stop automáticos en bróker. Desde aquí puedes pausar, reanudar o cerrar la operación abierta.
+                            </p>
+                        </div>
+                    )}
+
                     {isAsian && (
-                        <div className="space-y-2 mb-2">
-                            <div className="text-[8px] font-black uppercase tracking-widest text-cyan-400">🌙 CONTROLES MAIKO PRO ASIAN v1</div>
-                            <div className="grid grid-cols-2 gap-2">
-                                <button
-                                    onClick={() => sendAction("MODO_DIA_ON")}
-                                    className="py-2 px-2 rounded-lg text-[9px] font-black uppercase bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 transition-all"
-                                >
-                                    ☀️ MODO DÍA: ON
-                                </button>
-                                <button
-                                    onClick={() => sendAction("MODO_DIA_OFF")}
-                                    className="py-2 px-2 rounded-lg text-[9px] font-black uppercase bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 transition-all"
-                                >
-                                    🌙 SOLO ASIA (2–10h)
-                                </button>
+                        <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/25 space-y-1 mb-1">
+                            <div className="text-[9px] font-black uppercase tracking-widest text-cyan-300">
+                                ⚡ MAIKO PRO ASIAN · DUAL ENGINE (M1 + M2) · XAUUSD M5
                             </div>
-                            <div className="grid grid-cols-3 gap-2">
-                                <button
-                                    onClick={() => sendAction("LOT_DOWN")}
-                                    className="py-2 px-2 rounded-lg text-[9px] font-black uppercase bg-white/5 hover:bg-white/10 border border-cyan-500/30 text-cyan-300 transition-all"
-                                >
-                                    - 0.01 LOTE
-                                </button>
-                                <button
-                                    onClick={() => sendAction("LOT_UP")}
-                                    className="py-2 px-2 rounded-lg text-[9px] font-black uppercase bg-white/5 hover:bg-white/10 border border-cyan-500/30 text-cyan-300 transition-all"
-                                >
-                                    + 0.01 LOTE
-                                </button>
-                                <button
-                                    onClick={() => {
-                                        if (confirm("¿Restaurar Lote y Modo Día a los valores de origen?")) sendAction("RESET_ORIGEN");
-                                    }}
-                                    className="py-2 px-2 rounded-lg text-[9px] font-black uppercase bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 transition-all"
-                                >
-                                    ↺ RESET
-                                </button>
-                            </div>
+                            <p className="text-[10px] text-white/65 leading-snug">
+                                Motor 1 (Breakout) + Motor 2 (Barrido Diario) · 0 Rejilla. Controles remotos de encendido, pausa y cierre total.
+                            </p>
                         </div>
                     )}
 
                     {isYane && (
-                        <div className="space-y-2 mb-2">
-                            <div className="text-[8px] font-black uppercase tracking-widest text-amber-400">⚡ CONTROLES MAIKO PRO GOLD YANE v11.35</div>
-                            <div className="grid grid-cols-2 gap-2">
-                                <button
-                                    onClick={() => sendAction("TOGGLE_BUY")}
-                                    className="py-2 px-2 rounded-lg text-[9px] font-black uppercase bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 transition-all"
-                                >
-                                    📈 COMPRAS ON/OFF
-                                </button>
-                                <button
-                                    onClick={() => sendAction("TOGGLE_SELL")}
-                                    className="py-2 px-2 rounded-lg text-[9px] font-black uppercase bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 transition-all"
-                                >
-                                    📉 VENTAS ON/OFF
-                                </button>
+                        <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/25 space-y-1 mb-1">
+                            <div className="text-[9px] font-black uppercase tracking-widest text-purple-300">
+                                ⚡ MAIKO PRO GOLD YANE v11.35 · XAUUSD M5
                             </div>
-                            <div className="grid grid-cols-3 gap-2">
-                                <button
-                                    onClick={() => sendAction("TOGGLE_BE")}
-                                    className="py-2 px-1.5 rounded-lg text-[8px] sm:text-[9px] font-black uppercase bg-blue-500/15 hover:bg-blue-500/30 border border-blue-500/40 text-blue-300 transition-all"
-                                >
-                                    🛡️ BE
-                                </button>
-                                <button
-                                    onClick={() => sendAction("TOGGLE_TS")}
-                                    className="py-2 px-1.5 rounded-lg text-[8px] sm:text-[9px] font-black uppercase bg-blue-500/15 hover:bg-blue-500/30 border border-blue-500/40 text-blue-300 transition-all"
-                                >
-                                    🎯 TRAILING
-                                </button>
-                                <button
-                                    onClick={() => sendAction("TOGGLE_CRUCERO")}
-                                    className="py-2 px-1.5 rounded-lg text-[8px] sm:text-[9px] font-black uppercase bg-teal-500/15 hover:bg-teal-500/30 border border-teal-500/40 text-teal-300 transition-all"
-                                >
-                                    🚀 CRUCERO
-                                </button>
-                            </div>
+                            <p className="text-[10px] text-white/65 leading-snug">
+                                Control remoto de encendido, pausa y cierre total. Los filtros finos (Compras/Ventas, BE, Trailing y Crucero) se ajustan directamente desde el HUD de MetaTrader 5.
+                            </p>
                         </div>
                     )}
 
@@ -805,13 +758,13 @@ export function BotRemoteControl({
                             </div>
                             <button
                                 onClick={() => {
-                                    if(confirm("¿Deseas reenviar la señal de sincronización para asegurar que el bot siga armado?")) {
-                                        sendAction("ARM_BOT", "TRUE");
+                                    if(confirm("⏸️ ¿Deseas PAUSAR el bot? No abrirá nuevas operaciones hasta que lo vuelvas a encender.")) {
+                                        sendAction("ARM_BOT", "FALSE");
                                     }
                                 }}
-                                className="text-[9px] font-bold underline text-emerald-400/70 hover:text-emerald-300 transition-colors"
+                                className="px-2.5 py-1 rounded-lg text-[9px] font-black uppercase bg-amber-500/20 hover:bg-amber-500/40 border border-amber-500/40 text-amber-300 transition-colors"
                             >
-                                Sincronizar
+                                ⏸️ Pausar
                             </button>
                         </div>
                     )}
