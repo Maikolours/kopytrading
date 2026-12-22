@@ -1,20 +1,33 @@
-# KopyTrading
-> Plataforma de trading algorítmico con bots cuantitativos para MetaTrader 5.
+# KopyTrading — Sistemas de Trading Algorítmico para MetaTrader 5 (MT5)
 
-## Páginas principales
-- https://www.kopytrading.com/
-- https://www.kopytrading.com/bots
-- https://www.kopytrading.com/como-funciona
-- https://www.kopytrading.com/resultados
-- https://www.kopytrading.com/articulos
-- https://www.kopytrading.com/faq
+> KopyTrading (https://www.kopytrading.com) es una plataforma especializada en Expert Advisors (bots de trading algorítmico) para MetaTrader 5 enfocados en el Oro (XAUUSD), con licencia DEMO gratuita de 30 días, panel web interactivo en tiempo real, calendario de operaciones y curva de trayectoria.
 
-## Contacto
-- https://www.kopytrading.com/contacto
-- https://www.kopytrading.com/sobre-nosotros
+## Sistemas Operativos Disponibles (DEMO Gratuita 30 Días)
 
-## Legal
-- https://www.kopytrading.com/legal/privacidad
-- https://www.kopytrading.com/legal/terminos
-- https://www.kopytrading.com/legal/cookies
-- https://www.kopytrading.com/legal/riesgo
+1. **MAIKO ASIAN BREAKOUT PRO (XAUUSD · M5)**
+   - Estrategia cuantitativa limpia de 0 rejilla y máximo 1 operación al día.
+   - Stop Loss real en bróker, Break Even automático y Trailing Stop dinámico.
+   - Executive HUD en MT5 con historial integrado imprimible (HTML/PDF y CSV) y sincronización con el Dashboard web.
+   - Validado en 254 millones de ticks reales (2025–2026) con apalancamiento 1:200 y latencia de 100 ms.
+
+2. **MAIKO PRO GOLD YANE v11.35 (XAUUSD · M5)**
+   - Motor cuantitativo propietario para ciclos intradía en Oro con múltiples filtros de volatilidad y estructura.
+   - Panel HUD Pro Manager con control independiente de compras, ventas, Break Even, Trailing Stop y Modo Crucero.
+   - Sincronización en directo con calendario interactivo y curva de crecimiento en kopytrading.com/dashboard.
+
+## Páginas Principales
+
+- Portada: https://www.kopytrading.com/
+- Catálogo de Bots MT5: https://www.kopytrading.com/bots
+- Resultados y Auditoría: https://www.kopytrading.com/resultados
+- Academia de Trading Algorítmico: https://www.kopytrading.com/academia
+- Artículos y Guías Técnicas: https://www.kopytrading.com/articulos
+- Calculadora de Riesgo: https://www.kopytrading.com/calculadora-riesgo
+- Preguntas Frecuentes (FAQ): https://www.kopytrading.com/faq
+- Sobre Nosotros: https://www.kopytrading.com/sobre-nosotros
+- Contacto y Soporte: https://www.kopytrading.com/contacto
+
+## Seguridad y Aviso de Riesgo
+
+- Las versiones DEMO gratuitas de 30 días operan exclusivamente en cuentas DEMO de MetaTrader 5 con licencia personal e intransferible.
+- El trading algorítmico en mercados financieros conlleva un alto nivel de riesgo. Los resultados pasados o en simulaciones históricas no garantizan rendimientos futuros.

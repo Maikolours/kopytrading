@@ -28,8 +28,8 @@ export const metadata: Metadata = {
     default: "KopyTrading | Bots de Trading Avanzados para MT5",
     template: "%s | KopyTrading"
   },
-  description: "Automatiza tu trading en MetaTrader 5 con nuestros bots de alta precisión en Oro (XAUUSD), Bitcoin y Forex. Tecnología institucional accesible para todos.",
-  keywords: ["Trading Bots", "MT5", "MetaTrader 5", "Expert Advisors", "Oro", "XAUUSD", "Bitcoin Trading", "Trading Automático", "KopyTrading", "MQL5"],
+  description: "Algoritmos cuantitativos para MetaTrader 5 en Oro (XAUUSD). Prueba gratis 30 días en DEMO con gestión automática de riesgo.",
+  keywords: ["Trading Bots", "MT5", "MetaTrader 5", "Expert Advisors", "Oro", "XAUUSD", "Trading Algorítmico", "Trading Automático", "KopyTrading", "MQL5"],
   authors: [{ name: "KopyTrading Team" }],
   creator: "KopyTrading",
   publisher: "KopyTrading",
@@ -57,8 +57,8 @@ export const metadata: Metadata = {
     locale: "es_ES",
     url: "https://www.kopytrading.com",
     siteName: "KopyTrading",
-    title: "KopyTrading | Bots de Trading de Alta Precisión",
-    description: "Consigue rentabilidad algorítmica con nuestros bots especializados para MT5. Oro, BTC y más.",
+    title: "KopyTrading | Bots de Trading Algorítmico para MT5",
+    description: "Algoritmos cuantitativos especializados en Oro (XAUUSD) para MetaTrader 5. Prueba gratuita de 30 días en cuenta DEMO.",
     images: [
       {
         url: "/og-image.png",
@@ -194,21 +194,38 @@ export default function RootLayout({
                 "applicationCategory": "FinanceApplication",
                 "operatingSystem": "Windows, MetaTrader 5",
                 "url": "https://www.kopytrading.com/bots",
-                "description": "Sistemas de trading automático cuantitativo para MetaTrader 5 (MAIKO PRO GOLD YANE v11.35 y MAIKO PRO ASIAN v1).",
+                "description": "Sistemas de trading automático cuantitativo para MetaTrader 5 especializados en Oro XAUUSD (MAIKO ASIAN BREAKOUT PRO y MAIKO PRO GOLD YANE v11.35).",
                 "offers": {
                   "@type": "Offer",
-                  "price": "1.00",
+                  "price": "0.00",
                   "priceCurrency": "EUR",
                   "availability": "https://schema.org/InStock",
                   "url": "https://www.kopytrading.com/bots"
-                },
-                "aggregateRating": {
-                  "@type": "AggregateRating",
-                  "ratingValue": "4.9",
-                  "ratingCount": "28",
-                  "bestRating": "5",
-                  "worstRating": "1"
                 }
+              },
+              {
+                "@type": "BreadcrumbList",
+                "@id": "https://www.kopytrading.com/#breadcrumb",
+                "itemListElement": [
+                  {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Inicio",
+                    "item": "https://www.kopytrading.com"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Bots MT5",
+                    "item": "https://www.kopytrading.com/bots"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Resultados",
+                    "item": "https://www.kopytrading.com/resultados"
+                  }
+                ]
               }
             ]
           }) }}

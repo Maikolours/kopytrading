@@ -10,6 +10,12 @@ const nextConfig = {
     async redirects() {
         return [
             {
+                source: '/:path*',
+                has: [{ type: 'host', value: 'kopytrading.com' }],
+                destination: 'https://www.kopytrading.com/:path*',
+                permanent: true,
+            },
+            {
                 source: '/bots/cmpo1aurf0001vhdgp94zvl4m',
                 destination: '/bots',
                 permanent: true,

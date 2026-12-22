@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "KopyTrading | Bots de Trading Algorítmico para MT5",
-  description: "Algoritmos cuantitativos para MetaTrader 5 especializados en Oro (XAUUSD). Prueba gratis 30 días en cuenta DEMO: MAIKO ASIAN BREAKOUT PRO y MAIKO PRO GOLD YANE v11.35.",
+  description: "Algoritmos cuantitativos para MetaTrader 5 en Oro (XAUUSD). Prueba gratis 30 días en DEMO: MAIKO ASIAN BREAKOUT PRO y MAIKO PRO GOLD YANE v11.35.",
 };
 import { Button } from "@/components/ui/Button";
 import { ProfitCalculator } from "@/components/ProfitCalculator";
@@ -260,7 +260,7 @@ export default function Home() {
                 </div>
 
                 <div className="rounded-xl overflow-hidden border border-white/10 bg-black/50 p-1">
-                  <img src="/images/maiko-yane-pro.jpg" alt="MAIKO PRO GOLD YANE v11.35" className="w-full h-48 sm:h-56 object-cover object-top rounded-lg contrast-[1.06] saturate-[1.12]" />
+                  <img src="/images/maiko-yane-pro.jpg" alt="MAIKO PRO GOLD YANE v11.35" width={800} height={450} loading="lazy" className="w-full h-48 sm:h-56 object-cover object-top rounded-lg contrast-[1.06] saturate-[1.12]" />
                 </div>
 
                 <div className="grid grid-cols-3 gap-3 text-center">
