@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Card, CardHeader, CardContent, CardTitle, CardFooter } from "./ui/Card";
 import { Button } from "./ui/Button";
 import { BotRemoteControl } from "./BotRemoteControl";
@@ -19,7 +20,10 @@ interface DashboardContainerProps {
 
 export function DashboardContainer({ purchases }: DashboardContainerProps) {
     const { data: session } = useSession();
+    const router = useRouter();
     const isOwner = session?.user?.email === "viajaconsakura@gmail.com" || session?.user?.email === "viajaconsakura";
+    const [deletedBotIds, setDeletedBotIds] = useState<string[]>([]);
+    const [deletingBotId, setDeletingBotId] = useState<string | null>(null);
     // Helper para colores de bot (Interiorizado para evitar errores de Client Component)
     const getBotTheme = (name: string = "") => {
         const n = name.toUpperCase();
@@ -72,10 +76,10 @@ export function DashboardContainer({ purchases }: DashboardContainerProps) {
     // Memoizar la agrupación por categoría
     const categoryGroups = useMemo(() => {
         const groups: Record<string, any[]> = {
-            "🤖 MIS BOTS": purchases
+            "🤖 MIS BOTS": purchases.filter(p => !deletedBotIds.includes(p.id))
         };
         return groups;
-    }, [purchases]);
+    }, [purchases, deletedBotIds]);
 
     const categories = useMemo(() => [...Object.keys(categoryGroups), "📅 CALENDARIO", "⚙️ AJUSTES"], [categoryGroups]);
     const [activeCategory, setActiveCategory] = useState(categories[0] || "");
@@ -132,6 +136,33 @@ export function DashboardContainer({ purchases }: DashboardContainerProps) {
             }
             return next;
         });
+    };
+
+    const handleDeleteBot = async (id: string, botName: string, e?: React.MouseEvent) => {
+        if (e) e.stopPropagation();
+        if (deletingBotId) return;
+        const ok = window.confirm(`¿Seguro que quieres ELIMINAR permanentemente "${botName}" de tu panel?\n\nSe borrará esta licencia y sus datos de prueba.`);
+        if (!ok) return;
+        setDeletingBotId(id);
+        try {
+            const res = await fetch("/api/dashboard/delete-license", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ purchaseId: id })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                alert(data.error || "No se pudo eliminar la licencia");
+                return;
+            }
+            setDeletedBotIds(prev => [...prev, id]);
+            if (selectedPurchaseId === id) setSelectedPurchaseId(null);
+            router.refresh();
+        } catch {
+            alert("Error de conexión al eliminar la licencia");
+        } finally {
+            setDeletingBotId(null);
+        }
     };
 
     const handleCategoryChange = (cat: string) => {
@@ -384,6 +415,17 @@ export function DashboardContainer({ purchases }: DashboardContainerProps) {
                                                                 >
                                                                     {isManuallyHidden ? "👁️ MOSTRAR" : "✕ OCULTAR"}
                                                                 </button>
+                                                                {(isOwner || p.amount === 0 || (p.expiresAt && new Date(p.expiresAt).getTime() < Date.now())) && (
+                                                                    <button
+                                                                        type="button"
+                                                                        disabled={deletingBotId === p.id}
+                                                                        onClick={(e) => handleDeleteBot(p.id, botProduct.name, e)}
+                                                                        title="Eliminar definitivamente de tu panel"
+                                                                        className="px-1.5 py-0.5 rounded-md text-[7px] font-black tracking-wider uppercase text-red-400/70 hover:text-red-300 bg-red-950/40 hover:bg-red-900/60 border border-red-500/20 hover:border-red-500/50 transition-colors disabled:opacity-40"
+                                                                    >
+                                                                        {deletingBotId === p.id ? "..." : "🗑️ ELIMINAR"}
+                                                                    </button>
+                                                                )}
                                                             </div>
                                                         </div>
                                                         
