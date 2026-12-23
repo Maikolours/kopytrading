@@ -188,18 +188,16 @@ export default function RootLayout({
                 ]
               },
               {
-                "@type": "WebPage",
-                "@id": "https://www.kopytrading.com/#webpage",
-                "url": "https://www.kopytrading.com",
-                "name": "KopyTrading | Bots de Trading Algorítmico para MT5",
-                "inLanguage": "es-ES",
-                "isPartOf": {
-                  "@id": "https://www.kopytrading.com/#website"
-                },
-                "about": {
+                "@type": "Service",
+                "@id": "https://www.kopytrading.com/#service",
+                "name": "Bots de Trading Algorítmico para MetaTrader 5",
+                "serviceType": "Algorithmic Trading Software",
+                "url": "https://www.kopytrading.com/bots",
+                "provider": {
                   "@id": "https://www.kopytrading.com/#organization"
                 },
-                "description": "Algoritmos cuantitativos para MetaTrader 5 en Oro (XAUUSD). Prueba gratis 30 días en DEMO: MAIKO ASIAN BREAKOUT PRO y MAIKO PRO GOLD YANE v11.35."
+                "areaServed": "ES",
+                "description": "Algoritmos cuantitativos para MetaTrader 5 en Oro (XAUUSD) con licencia DEMO gratuita de 30 días y control remoto de riesgo."
               }
             ]
           }) }}
